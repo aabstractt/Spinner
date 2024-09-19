@@ -17,6 +17,6 @@ public final class MarketRetrieveItemsListener implements Listener {
 
     @EventHandler
     public void onMarketRetrieveItems(@NonNull MarketRetrieveItemsEvent ev) {
-        ev.setResults(storage.getMarketItems());
+        ev.setResults(this.storage.getMarketItems());
     }
 }
