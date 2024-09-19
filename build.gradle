@@ -20,6 +20,7 @@ repositories {
 }
 
 dependencies {
+    compileOnly libs.commandapiNukkit.get()
     compileOnly files('lib/nukkit.jar')
     compileOnly libs.annotations.get()
     compileOnly libs.menuapi.get()

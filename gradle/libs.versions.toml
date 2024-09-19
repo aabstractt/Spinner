@@ -18,4 +18,6 @@ annotations = "org.jetbrains:annotations:24.0.1"
 
 stray-server = { module = "it.bitrule.stray:server", version.ref = "stray" }
 stray-common = { module = "it.bitrule.stray:common", version.ref = "stray" }
+
+commandapiNukkit = "it.bitrule.plorex.commands:nukkitv2:2024.0106.8"
 menuapi = "it.bitrule.menuapi:menuapi:2024.0302.5"

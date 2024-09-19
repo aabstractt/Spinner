@@ -10,14 +10,15 @@ import it.bitrule.menuapi.object.buttons.ButtonDroppable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.menuapi.object.viewer.SessionMenu;
-import it.bitrule.spinner.event.RemoveMarketItemEvent;
-import it.bitrule.spinner.menu.MainMarketMenu;
-import lombok.Data;
+import it.bitrule.spinner.event.MarketRemoveItemEvent;
+import it.bitrule.spinner.menu.MainMarketEditorMenu;
+import lombok.Getter;
 import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 
 import java.util.UUID;
 
-@Data
+@RequiredArgsConstructor @Getter
 public final class MarketItemEditorButton implements Button, ButtonDroppable, ButtonClickable {
 
     private final @NonNull UUID itemId;
@@ -43,14 +44,14 @@ public final class MarketItemEditorButton implements Button, ButtonDroppable, Bu
         if (currentSessionMenu == null) return false;
 
         InventoryMenu inventoryMenu = currentSessionMenu.getInventoryMenu();
-        if (!(inventoryMenu instanceof MainMarketMenu)) return false;
+        if (!(inventoryMenu instanceof MainMarketEditorMenu)) return false;
 
-        RemoveMarketItemEvent event = new RemoveMarketItemEvent(source, this.itemId);
+        MarketRemoveItemEvent event = new MarketRemoveItemEvent(source, this.itemId);
         Server.getInstance().getPluginManager().callEvent(event);
 
         if (event.isCancelled()) return false;
 
-        ((MainMarketMenu) inventoryMenu).update();
+        ((MainMarketEditorMenu) inventoryMenu).update();
 
         Server.getInstance().getScheduler().scheduleTask(() -> inventoryMenu.open(source, 1));
 

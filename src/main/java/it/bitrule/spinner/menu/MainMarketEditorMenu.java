@@ -1,5 +1,6 @@
 package it.bitrule.spinner.menu;
 
+import cn.nukkit.Server;
 import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.inventory.PlayerInventory;
 import cn.nukkit.item.Item;
@@ -7,25 +8,24 @@ import cn.nukkit.item.enchantment.Enchantment;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.inventory.InventoryClickable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
+import it.bitrule.spinner.event.MarketCreateItemEvent;
+import it.bitrule.spinner.event.MarketRetrieveItemsEvent;
 import it.bitrule.spinner.item.MarketItem;
-import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.menu.button.MarketItemEditorButton;
 import lombok.NonNull;
 
-import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public final class MainMarketMenu extends InventoryMenu implements InventoryClickable {
+public final class MainMarketEditorMenu extends InventoryMenu implements InventoryClickable {
 
-    private final @NonNull MarketStorage storage;
-
-    public MainMarketMenu(@NonNull MarketStorage storage) {
+    public MainMarketEditorMenu() {
         super(InventoryType.DOUBLE_CHEST, "Black Market (Editor)");
-
-        this.storage = storage;
     }
 
     public void update() {
+        MarketRetrieveItemsEvent ev = new MarketRetrieveItemsEvent();
+        Server.getInstance().getPluginManager().callEvent(ev);
+
         this.refresh(() -> {
             Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
             sorroundItem.setCustomName(" ");
@@ -34,7 +34,7 @@ public final class MainMarketMenu extends InventoryMenu implements InventoryClic
             surroundInventory(this, sorroundItem);
 
             AtomicInteger slotCounter = new AtomicInteger(0);
-            for (MarketItem marketItem : this.storage.getMarketItems()) {
+            for (MarketItem marketItem : ev.getResults()) {
                 while (this.getButtonBySlot(slotCounter.get()) != null) {
                     slotCounter.incrementAndGet();
                 }
@@ -49,16 +49,8 @@ public final class MainMarketMenu extends InventoryMenu implements InventoryClic
         if (!ev.getClick().isShiftClick()) return;
         if (!(ev.getSourceInventory() instanceof PlayerInventory)) return;
 
-        AtomicInteger slotCounter = new AtomicInteger(0);
-        while (this.storage.getMarketItems().stream().anyMatch(item -> item.getSlot() == slotCounter.get())) {
-            slotCounter.incrementAndGet();
-        }
-
-        MarketItem marketItem = new MarketItem(UUID.randomUUID(), ev.getSourceItem());
-        marketItem.setSlot(slotCounter.get());
-
-        this.storage.getMarketItems().add(marketItem);
-        // TODO: Save the storage
+        MarketCreateItemEvent event = new MarketCreateItemEvent(ev.getPlayer(), ev.getSourceItem());
+        Server.getInstance().getPluginManager().callEvent(event);
 
         this.update();
     }

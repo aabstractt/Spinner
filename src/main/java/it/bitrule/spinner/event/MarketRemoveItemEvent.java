@@ -10,7 +10,7 @@ import lombok.NonNull;
 import java.util.UUID;
 
 @EqualsAndHashCode(callSuper = true) @Data
-public final class RemoveMarketItemEvent extends Event implements Cancellable {
+public final class MarketRemoveItemEvent extends Event implements Cancellable {
 
     /**
      * This is the player that removed the item
