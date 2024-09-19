@@ -20,13 +20,14 @@ repositories {
 }
 
 dependencies {
-    compileOnly(libs.annotations.get())
+    compileOnly files('lib/nukkit.jar')
+    compileOnly libs.annotations.get()
+    compileOnly libs.menuapi.get()
+    compileOnly libs.lombok.get()
 
-    compileOnly(libs.lombok.get())
-    annotationProcessor(libs.lombok.get())
-
-    testCompileOnly(libs.lombok.get())
-    testAnnotationProcessor(libs.lombok.get())
+    testAnnotationProcessor libs.lombok.get()
+    annotationProcessor libs.lombok.get()
+    testCompileOnly libs.lombok.get()
 }
 
 tasks {
