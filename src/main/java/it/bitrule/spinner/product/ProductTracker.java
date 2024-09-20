@@ -1,4 +1,4 @@
-package it.bitrule.spinner.item;
+package it.bitrule.spinner.product;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +11,7 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor @Data
-public class MarketItemTracker {
+public class ProductTracker {
 
     /**
      * The key of the item type of this market item

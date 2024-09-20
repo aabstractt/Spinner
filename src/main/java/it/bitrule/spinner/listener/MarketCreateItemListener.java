@@ -9,8 +9,8 @@ import cn.nukkit.utils.TextFormat;
 import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketCreateItemEvent;
-import it.bitrule.spinner.item.MarketItem;
-import it.bitrule.spinner.item.MarketItemTracker;
+import it.bitrule.spinner.product.Product;
+import it.bitrule.spinner.product.ProductTracker;
 import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
 import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
@@ -39,8 +39,9 @@ public final class MarketCreateItemListener implements Listener {
             throw new IllegalArgumentException("The item cannot be null");
         }
 
-        MarketItem marketItem = new MarketItem(
+        Product product = new Product(
                 UUID.randomUUID(),
+                new ProductTracker(),
                 item.getId(),
                 item.getDamage(),
                 item.getCount(),
@@ -50,15 +51,14 @@ public final class MarketCreateItemListener implements Listener {
                                 Enchantment::getLevel,
                                 (a, b) -> a,
                                 HashMap::new
-                        )),
-                new MarketItemTracker()
+                        ))
         );
-        marketItem.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty(marketItem));
+        product.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty(product));
 
-        this.storage.getMarketItems().add(marketItem);
+        this.storage.getProducts().add(product);
 
         source.sendMessage(Spinner.marketPrefix() + TextFormat.GREEN + "Item successfully added to the market!");
 
-        Promise.runAsync(() -> this.storage.save(marketItem));
+        Promise.runAsync(() -> this.storage.save(product));
     }
 }

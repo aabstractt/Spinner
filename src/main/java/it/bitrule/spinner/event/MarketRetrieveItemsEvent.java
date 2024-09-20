@@ -2,7 +2,7 @@ package it.bitrule.spinner.event;
 
 import cn.nukkit.event.Event;
 import cn.nukkit.event.HandlerList;
-import it.bitrule.spinner.item.MarketItem;
+import it.bitrule.spinner.product.Product;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -19,5 +19,5 @@ public final class MarketRetrieveItemsEvent extends Event {
     /**
      * This is the results of the market items
      */
-    private @NonNull List<MarketItem> results = new ArrayList<>();
+    private @NonNull List<Product> results = new ArrayList<>();
 }

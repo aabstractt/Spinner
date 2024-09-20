@@ -13,7 +13,7 @@ import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.editor.MarketItemUpdateEvent;
-import it.bitrule.spinner.item.MarketItemTracker;
+import it.bitrule.spinner.product.ProductTracker;
 import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -48,7 +48,7 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
     /**
      * The tracker of the market item
      */
-    private final @NonNull MarketItemTracker tracker;
+    private final @NonNull ProductTracker tracker;
     /**
      * The output item types
      */

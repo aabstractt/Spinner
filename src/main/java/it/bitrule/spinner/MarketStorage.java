@@ -4,8 +4,8 @@ import cn.nukkit.plugin.PluginBase;
 import cn.nukkit.utils.Config;
 import cn.nukkit.utils.ConfigSection;
 import com.google.common.collect.ImmutableMap;
-import it.bitrule.spinner.item.MarketItem;
-import it.bitrule.spinner.item.MarketItemTracker;
+import it.bitrule.spinner.product.Product;
+import it.bitrule.spinner.product.ProductTracker;
 import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
 import lombok.Getter;
 import lombok.NonNull;
@@ -16,7 +16,7 @@ import java.util.*;
 @Getter
 public final class MarketStorage {
 
-    private final @NonNull List<MarketItem> marketItems = new ArrayList<>();
+    private final @NonNull List<Product> products = new ArrayList<>();
 
     private @Nullable Config config;
 
@@ -34,7 +34,7 @@ public final class MarketStorage {
             ConfigSection itemSection = mainSection.getSection("item");
             if (itemSection == null) continue;
 
-            MarketItemTracker tracker = new MarketItemTracker();
+            ProductTracker tracker = new ProductTracker();
             tracker.setSlot(mainSection.getInt("slot"));
             tracker.setCost(mainSection.getInt("cost"));
 
@@ -44,38 +44,38 @@ public final class MarketStorage {
             );
             tracker.getItemTypeValues().addAll(mainSection.getStringList("type-values"));
 
-            MarketItem marketItem = new MarketItem(
+            Product product = new Product(
                     UUID.fromString(key),
+                    tracker,
                     itemSection.getInt("id"),
                     itemSection.getInt("meta"),
                     itemSection.getInt("count"),
-                    itemSection.get("enchantments", new HashMap<>()),
-                    tracker
+                    itemSection.get("enchantments", new HashMap<>())
             );
-            marketItem.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty(marketItem));
+            product.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty(product));
 
-            this.marketItems.add(marketItem);
+            this.products.add(product);
         }
     }
 
     /**
      * This method is used to save a market item
-     * @param marketItem This is the market item to save
+     * @param product This is the market item to save
      */
-    public void save(@NonNull MarketItem marketItem) {
+    public void save(@NonNull Product product) {
         if (this.config == null) {
             throw new IllegalStateException("Market items are not loaded!");
         }
 
-        this.config.set(marketItem.getUniqueId().toString(), ImmutableMap.<String, Object>builder()
+        this.config.set(product.getUniqueId().toString(), ImmutableMap.<String, Object>builder()
                 .put("item", ImmutableMap.<String, Object>builder()
-                        .put("id", marketItem.getItemId())
-                        .put("meta", marketItem.getItemMeta())
-                        .put("count", marketItem.getItemCount())
-                        .put("enchantments", marketItem.getItemEnchantments())
+                        .put("id", product.getItemId())
+                        .put("meta", product.getItemMeta())
+                        .put("count", product.getItemCount())
+                        .put("enchantments", product.getItemEnchantments())
                         .build()
                 )
-                .put("tracker", marketItem.getTracker().serialize())
+                .put("tracker", product.getTracker().serialize())
                 .build()
         );
 
@@ -96,7 +96,7 @@ public final class MarketStorage {
         this.config.remove(marketItemUniqueId.toString());
         if (this.config.save()) return;
 
-        this.marketItems.removeIf(marketItem -> marketItem.getUniqueId().equals(marketItemUniqueId));
+        this.products.removeIf(marketItem -> marketItem.getUniqueId().equals(marketItemUniqueId));
 
         throw new IllegalStateException("An error occurred while deleting the market item!");
     }

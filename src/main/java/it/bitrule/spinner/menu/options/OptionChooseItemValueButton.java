@@ -16,7 +16,7 @@ import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.editor.StartEditMarketItemEvent;
-import it.bitrule.spinner.item.MarketItemTracker;
+import it.bitrule.spinner.product.ProductTracker;
 import it.bitrule.spuffer.OutputItem;
 import it.bitrule.spuffer.SearchItemTypeValuesEvent;
 import lombok.Data;
@@ -35,7 +35,7 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
     /**
      * The tracker of the market item
      */
-    private final @NonNull MarketItemTracker tracker;
+    private final @NonNull ProductTracker tracker;
     /**
      * The slot of the button
      */

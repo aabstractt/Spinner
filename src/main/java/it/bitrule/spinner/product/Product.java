@@ -1,4 +1,4 @@
-package it.bitrule.spinner.item;
+package it.bitrule.spinner.product;
 
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
@@ -13,7 +13,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Data
-public final class MarketItem {
+public final class Product {
 
     /**
      * The unique id of this market item
@@ -22,7 +22,7 @@ public final class MarketItem {
     /**
      * The tracker of this market item
      */
-    private final @NonNull MarketItemTracker tracker;
+    private final @NonNull ProductTracker tracker;
     /**
      * The item id of this market item
      */

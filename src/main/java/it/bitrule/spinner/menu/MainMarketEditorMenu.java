@@ -10,7 +10,7 @@ import it.bitrule.menuapi.object.inventory.InventoryClickable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.spinner.event.MarketCreateItemEvent;
 import it.bitrule.spinner.event.MarketRetrieveItemsEvent;
-import it.bitrule.spinner.item.MarketItem;
+import it.bitrule.spinner.product.Product;
 import it.bitrule.spinner.menu.button.MarketItemEditorButton;
 import lombok.NonNull;
 
@@ -34,12 +34,12 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
             surroundInventory(this, sorroundItem);
 
             AtomicInteger slotCounter = new AtomicInteger(0);
-            for (MarketItem marketItem : ev.getResults()) {
+            for (Product product : ev.getResults()) {
                 while (this.getButtonBySlot(slotCounter.get()) != null) {
                     slotCounter.incrementAndGet();
                 }
 
-                this.addButton(new MarketItemEditorButton(marketItem.getUniqueId(), marketItem.toNukkitItem(), slotCounter.get()));
+                this.addButton(new MarketItemEditorButton(product.getUniqueId(), product.toNukkitItem(), slotCounter.get()));
             }
         });
     }

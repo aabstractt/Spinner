@@ -23,7 +23,7 @@ public final class MarketRemoveItemListener implements Listener {
         Player source = ev.getSource();
         if (!source.isOnline()) return;
 
-        if (this.storage.getMarketItems().removeIf(marketItem -> marketItem.getUniqueId().equals(ev.getItemId()))) {
+        if (this.storage.getProducts().removeIf(marketItem -> marketItem.getUniqueId().equals(ev.getItemId()))) {
             source.sendMessage(Spinner.marketPrefix() + TextFormat.GREEN + "Item successfully removed from the market!");
 
             this.storage.delete(ev.getItemId());
