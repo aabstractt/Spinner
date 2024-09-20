@@ -24,7 +24,7 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
 
     public void update() {
         MarketRetrieveItemsEvent ev = new MarketRetrieveItemsEvent();
-        Server.getInstance().getPluginManager().callEvent(ev);
+        ev.call();
 
         this.refresh(() -> {
             Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
@@ -39,7 +39,7 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
                     slotCounter.incrementAndGet();
                 }
 
-                this.addButton(new MarketItemEditorButton(marketItem.getUniqueId(), marketItem.getNukkitItem(), slotCounter.get()));
+                this.addButton(new MarketItemEditorButton(marketItem.getUniqueId(), marketItem.toNukkitItem(), slotCounter.get()));
             }
         });
     }

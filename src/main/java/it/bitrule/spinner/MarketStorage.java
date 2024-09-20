@@ -1,6 +1,5 @@
 package it.bitrule.spinner;
 
-import cn.nukkit.nbt.NBTIO;
 import cn.nukkit.plugin.PluginBase;
 import cn.nukkit.utils.Config;
 import cn.nukkit.utils.ConfigSection;
@@ -11,11 +10,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 public final class MarketStorage {
@@ -24,7 +19,7 @@ public final class MarketStorage {
 
     private @Nullable Config config;
 
-    public void loadAll(PluginBase plugin) throws IOException {
+    public void loadAll(PluginBase plugin) {
         if (this.config != null) {
             throw new IllegalStateException("Market items are already loaded!");
         }
@@ -34,18 +29,30 @@ public final class MarketStorage {
             ConfigSection mainSection = this.config.getSection(key);
             if (mainSection == null) continue;
 
+            ConfigSection itemSection = mainSection.getSection("item");
+            if (itemSection == null) continue;
+
             // TODO: Remove this and adapt everything with the Linkable project
             // the linkable project allow us linking everything with many plugins
             // instead of storing the item data, this allow if any item change his data
             // TODO: Fix this
             MarketItem marketItem = new MarketItem(
                     UUID.fromString(key),
-                    NBTIO.getItemHelper(NBTIO.read(mainSection.getString("item").getBytes(StandardCharsets.UTF_8)))
+                    itemSection.getInt("id"),
+                    itemSection.getInt("meta"),
+                    itemSection.getInt("count"),
+                    itemSection.get("enchantments", new HashMap<>())
             );
             marketItem.setSlot(mainSection.getInt("slot"));
             marketItem.setPointsCost(mainSection.getInt("points"));
 
-            marketItem.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty());
+            String typeKey = mainSection.getString("type-key");
+            marketItem.setItemTypeKey(Objects.equals(typeKey, "") ? null : typeKey);
+
+            String typeValue = mainSection.getString("type-value");
+            marketItem.setItemTypeValue(Objects.equals(typeValue, "") ? null : typeValue);
+
+            marketItem.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty(marketItem));
 
             this.marketItems.add(marketItem);
         }
@@ -60,16 +67,20 @@ public final class MarketStorage {
             throw new IllegalStateException("Market items are not loaded!");
         }
 
-        try {
-            this.config.set(marketItem.getUniqueId().toString(), ImmutableMap.<String, Object>builder()
-                    .put("item", new String(NBTIO.write(NBTIO.putItemHelper(marketItem.getNukkitItem()))))
-                    .put("slot", marketItem.getSlot())
-                    .put("points", marketItem.getPointsCost())
-                    .build()
-            );
-        } catch (IOException e) {
-            throw new IllegalStateException("An error occurred while saving the market item!", e);
-        }
+        this.config.set(marketItem.getUniqueId().toString(), ImmutableMap.<String, Object>builder()
+                .put("item", ImmutableMap.<String, Object>builder()
+                        .put("id", marketItem.getItemId())
+                        .put("meta", marketItem.getItemMeta())
+                        .put("count", marketItem.getItemCount())
+                        .put("enchantments", marketItem.getItemEnchantments())
+                        .build()
+                )
+                .put("type-key", Objects.requireNonNullElse(marketItem.getItemTypeKey(), ""))
+                .put("type-value", Objects.requireNonNullElse(marketItem.getItemTypeValue(), ""))
+                .put("points", marketItem.getPointsCost())
+                .put("slot", marketItem.getSlot())
+                .build()
+        );
 
         if (this.config.save()) return;
 

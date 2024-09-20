@@ -3,6 +3,7 @@ package it.bitrule.spinner.menu.options;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.ItemEmerald;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
@@ -11,20 +12,29 @@ import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.Spinner;
-import it.bitrule.spinner.event.editor.RetrieveLinkTypesEvent;
-import it.bitrule.spinner.item.MarketItem;
+import it.bitrule.spinner.event.editor.MarketItemUpdateEvent;
 import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
-import it.bitrule.spuffer.SearchItemTypesEvent;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NonNull;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
-@Data
-public final class OptionLinkTypeEditorButton implements Button, ButtonClickable {
+@AllArgsConstructor @Data
+public final class OptionChooseItemTypeEditorButton implements Button, ButtonClickable {
+
+    private final static @NonNull String[] LORE = new String[] {
+            "&7Choose the type of the item",
+            "&7that will be linked to this item",
+            "&7",
+            "<values>",
+            "&a",
+            "&a&lActions:&r",
+            "&a- &fShift + Left Click: &aToggle Line",
+            "&a- &f[Q/Drop] Key: &aSee the available values",
+            "&a- &fLeft Click: &aSelect Type"
+    };
 
     /**
      * This is the map that contains the selection of the link types from the player
@@ -32,13 +42,17 @@ public final class OptionLinkTypeEditorButton implements Button, ButtonClickable
     private final static @NonNull Map<String, Integer> TYPE_SELECTION = new HashMap<>();
 
     /**
-     * The market item that is being edited
+     * The unique identifier of the market item
      */
-    private final @NonNull MarketItem marketItem;
+    private final @NonNull UUID marketItemId;
     /**
      * The output item types
      */
     private final @NonNull List<String> outputItemTypes;
+    /**
+     * The item type key
+     */
+    private @Nullable String itemTypeKey;
 
     /**
      * The slot of the button
@@ -47,13 +61,25 @@ public final class OptionLinkTypeEditorButton implements Button, ButtonClickable
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        return null;
+        return new ItemEmerald()
+                .setCustomName(TextFormat.colorize("&r&e&lItem Link"))
+                .setLore(TextFormat.colorize("&r" + String.join("\n", LORE).replace("<values>", adaptLore(
+                        this.outputItemTypes,
+                        TYPE_SELECTION.getOrDefault(
+                                player.getLoginChainData().getXUID(),
+                                Optional.ofNullable(this.itemTypeKey)
+                                        .map(this.outputItemTypes::indexOf)
+                                        .orElse(0)
+                        )
+                ))));
     }
 
     @Override
     public boolean onClick(@NonNull MenuViewer viewer, @NonNull InventoryClickEvent ev) {
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
+
+        if (this.outputItemTypes.isEmpty()) return true;
 
         MarketItemOptionsEditorMenu menu = Optional.ofNullable(viewer.getCurrentSessionMenu())
                 .map(SessionMenu::getInventoryMenu)
@@ -62,13 +88,9 @@ public final class OptionLinkTypeEditorButton implements Button, ButtonClickable
         if (menu == null) return true;
 
         if (ev.getClick().isShiftClick()) {
-            if (this.outputItemTypes.isEmpty()) return true;
-
             TYPE_SELECTION.compute(
                     source.getLoginChainData().getXUID(),
-                    (k, v) -> v != null
-                    ? v >= this.outputItemTypes.size() - 1 ? -1 : v + 1
-                    : 0
+                    (k, v) -> v == null ? 0 : (v + 1) % this.outputItemTypes.size()
             );
 
             return true;
@@ -78,7 +100,12 @@ public final class OptionLinkTypeEditorButton implements Button, ButtonClickable
         if (selectedType == null) return true;
 
         try {
-            this.marketItem.setItemTypeKey(this.outputItemTypes.get(selectedType));
+            String selectedTypeKey = this.outputItemTypes.get(selectedType);
+            if (Objects.equals(selectedTypeKey, this.itemTypeKey)) return true;
+
+            this.itemTypeKey = selectedTypeKey;
+
+            new MarketItemUpdateEvent<>(source, this.marketItemId, "item-type-key", selectedTypeKey).call();
         } catch (Exception e) {
             source.kick(TextFormat.RED + "An error occurred while setting the item type identifier");
         }
@@ -94,16 +121,29 @@ public final class OptionLinkTypeEditorButton implements Button, ButtonClickable
             int sot,
             @NonNull InventoryClickEvent.ClickType clickType
     ) {
-        if (!clickType.isShiftClick()) return;
-
         Server.getInstance().getScheduler().scheduleDelayedTask(
                 Spinner.instance,
-                () -> MainCrateEditorMenu.updateSlot(
+                () -> Spinner.updateSlot(
                         inventoryMenu,
                         slot,
                         this::toNukkitItem
                 ),
                 3
         );
+    }
+
+    public static @NonNull String adaptLore(@NonNull List<String> lines, int index) {
+        if (lines.isEmpty()) return TextFormat.colorize("&7None");
+
+        StringBuilder stringBuilder = new StringBuilder();
+        for (int i = 0; i < lines.size(); i++) {
+            if (i != 0) stringBuilder.append("\n");
+
+            if (i == index) stringBuilder.append("&7- ");
+
+            stringBuilder.append("&r").append(lines.get(i));
+        }
+
+        return TextFormat.colorize(stringBuilder.toString());
     }
 }

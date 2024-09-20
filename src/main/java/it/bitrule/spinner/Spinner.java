@@ -1,16 +1,20 @@
 package it.bitrule.spinner;
 
+import cn.nukkit.Player;
+import cn.nukkit.item.Item;
 import cn.nukkit.plugin.PluginBase;
 import cn.nukkit.utils.TextFormat;
+import it.bitrule.menuapi.object.buttons.Button;
+import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.plorex.commands.abstraction.MainCommand;
 import it.bitrule.plorex.commands.abstraction.argument.spec.ArgumentSpec;
 import it.bitrule.plorex.commands.util.Predicates;
 import it.bitrule.spinner.command.BlackMarketEditorArgument;
-import it.bitrule.spinner.listener.MarketCreateItemListener;
-import it.bitrule.spinner.listener.MarketRemoveItemListener;
-import it.bitrule.spinner.listener.MarketRetrieveItemsListener;
+import it.bitrule.spinner.listener.*;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Function;
 
 public final class Spinner extends PluginBase {
 
@@ -27,6 +31,9 @@ public final class Spinner extends PluginBase {
         } catch (Exception e) {
             throw new RuntimeException("An error occurred while loading the market items", e);
         }
+
+        this.getServer().getPluginManager().registerEvents(new StartEditMarketItemListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketItemUpdateListener(marketStorage), this);
 
         this.getServer().getPluginManager().registerEvents(new MarketRetrieveItemsListener(marketStorage), this);
         this.getServer().getPluginManager().registerEvents(new MarketCreateItemListener(marketStorage), this);
@@ -52,6 +59,22 @@ public final class Spinner extends PluginBase {
     }
 
     public static int getSlotAtRow(int row, int column) {
-        return row * 9 + column;
+        return (row * 9) + column;
+    }
+
+    public static void updateSlot(@NonNull InventoryMenu inventoryMenu, int slot, @NonNull Function<Player, Item> item) {
+        InventoryMenu.iterateViewers(
+                inventoryMenu,
+                inventorySession -> {
+                    Player player = inventorySession.toPlayer();
+                    if (player == null) return;
+
+                    Button.setLiteralItem(
+                            inventorySession.getInventory(),
+                            slot,
+                            item.apply(player)
+                    );
+                }
+        );
     }
 }

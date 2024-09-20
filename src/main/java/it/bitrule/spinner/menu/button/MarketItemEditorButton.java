@@ -54,7 +54,7 @@ public final class MarketItemEditorButton implements Button, ButtonDroppable, Bu
         if (!(inventoryMenu instanceof MainMarketEditorMenu)) return false;
 
         MarketRemoveItemEvent event = new MarketRemoveItemEvent(source, this.itemId);
-        Server.getInstance().getPluginManager().callEvent(event);
+        event.call();
 
         if (event.isCancelled()) return false;
 
