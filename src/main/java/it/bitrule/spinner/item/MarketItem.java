@@ -3,11 +3,13 @@ package it.bitrule.spinner.item;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
 import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
+import it.bitrule.spuffer.ResolverItemTypeEvent;
 import lombok.Data;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 @Data
@@ -54,6 +56,14 @@ public final class MarketItem {
             item.addEnchantment(Enchantment.getEnchantment(entry.getKey()).setLevel(entry.getValue()));
         }
 
-        return item;
+        String itemTypeKey = this.tracker.getItemTypeKey();
+        if (itemTypeKey == null) return item;
+
+        ResolverItemTypeEvent event = new ResolverItemTypeEvent(itemTypeKey);
+        event.setOutput(item);
+
+        event.call();
+
+        return Optional.ofNullable(event.getOutput()).orElse(item);
     }
 }
