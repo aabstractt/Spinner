@@ -24,8 +24,8 @@ public final class MarketItemUpdateListener implements Listener {
                 .ifPresent(marketItem -> {
                     if (ev.getKey().equalsIgnoreCase("item-type-key")) {
                         marketItem.setItemTypeKey(ev.getValue().toString());
-                    } else if (ev.getKey().equalsIgnoreCase("item-type-value")) {
-                        marketItem.setItemTypeValue(ev.getValue().toString());
+                    } else if (ev.getKey().equalsIgnoreCase("item-type-values")) {
+                        marketItem.getItemTypeValues().add(ev.getValue().toString());
                     }
 
                     Promise.runAsync(() -> this.storage.save(marketItem));

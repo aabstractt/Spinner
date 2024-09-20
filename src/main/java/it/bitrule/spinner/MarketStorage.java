@@ -49,8 +49,7 @@ public final class MarketStorage {
             String typeKey = mainSection.getString("type-key");
             marketItem.setItemTypeKey(Objects.equals(typeKey, "") ? null : typeKey);
 
-            String typeValue = mainSection.getString("type-value");
-            marketItem.setItemTypeValue(Objects.equals(typeValue, "") ? null : typeValue);
+            marketItem.getItemTypeValues().addAll(mainSection.getStringList("type-values"));
 
             marketItem.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty(marketItem));
 
@@ -76,7 +75,7 @@ public final class MarketStorage {
                         .build()
                 )
                 .put("type-key", Objects.requireNonNullElse(marketItem.getItemTypeKey(), ""))
-                .put("type-value", Objects.requireNonNullElse(marketItem.getItemTypeValue(), ""))
+                .put("type-values", marketItem.getItemTypeValues())
                 .put("points", marketItem.getPointsCost())
                 .put("slot", marketItem.getSlot())
                 .build()
