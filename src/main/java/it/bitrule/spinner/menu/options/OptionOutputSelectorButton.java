@@ -34,6 +34,10 @@ public final class OptionOutputSelectorButton implements Button, ButtonClickable
      */
     private final @NonNull OutputItem outputItem;
     /**
+     * The max amount of values allowed
+     */
+    private final int maxAmountAllowed;
+    /**
      * The slot of the button
      */
     private final int slot;
@@ -51,6 +55,13 @@ public final class OptionOutputSelectorButton implements Button, ButtonClickable
         // TODO: Fix the values because for Abilities we only can have one value
         // So when search the values, I need let know the amount of values allowed
 
+        boolean removed = this.tracker.getItemTypeValues().remove(this.outputItem.identifier());
+        if (!removed && this.tracker.getItemTypeValues().size() >= this.maxAmountAllowed) return true; // The max amount of values allowed has been reached and the value is not removed
+
+        if (!removed) this.tracker.getItemTypeValues().add(this.outputItem.identifier());
+
+        // TODO: Fix this because I dont need update the market item again
+        // So only I need dispatch the event to update the storage and menu
         new MarketItemUpdateEvent<>(source, this.marketItemId, "item-key-value", this.outputItem.identifier()).call();
 
         return true;

@@ -21,9 +21,7 @@ import it.bitrule.spuffer.OutputItem;
 import it.bitrule.spuffer.SearchItemTypeValuesEvent;
 import lombok.Data;
 import lombok.NonNull;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -73,6 +71,7 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
                     this.marketItemId,
                     this.tracker,
                     outputItem ,
+                    event.getAllowedAmount(),
                     slotCounter.get()
             ));
         }
