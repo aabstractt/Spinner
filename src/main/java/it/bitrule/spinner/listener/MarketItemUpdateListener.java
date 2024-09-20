@@ -8,6 +8,8 @@ import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
+import java.util.Optional;
+
 @RequiredArgsConstructor
 public final class MarketItemUpdateListener implements Listener {
 
@@ -27,6 +29,8 @@ public final class MarketItemUpdateListener implements Listener {
                     } else if (ev.getKey().equalsIgnoreCase("item-type-values")) {
                         marketItem.getItemTypeValues().add(ev.getValue().toString());
                     }
+
+                    Optional.ofNullable(marketItem.getOptionsEditorMenu()).ifPresent(menu -> menu.update(marketItem));
 
                     Promise.runAsync(() -> this.storage.save(marketItem));
                 });

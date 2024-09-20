@@ -25,6 +25,7 @@ public final class MarketStorage {
         }
 
         this.config = new Config(plugin.getDataFolder() + "/market.yml", Config.YAML);
+
         for (String key : this.config.getKeys(false)) {
             ConfigSection mainSection = this.config.getSection(key);
             if (mainSection == null) continue;
@@ -32,10 +33,6 @@ public final class MarketStorage {
             ConfigSection itemSection = mainSection.getSection("item");
             if (itemSection == null) continue;
 
-            // TODO: Remove this and adapt everything with the Linkable project
-            // the linkable project allow us linking everything with many plugins
-            // instead of storing the item data, this allow if any item change his data
-            // TODO: Fix this
             MarketItem marketItem = new MarketItem(
                     UUID.fromString(key),
                     itemSection.getInt("id"),

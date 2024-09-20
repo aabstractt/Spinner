@@ -3,7 +3,7 @@ package it.bitrule.spinner.menu.options;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.item.Item;
-import cn.nukkit.item.ItemEmerald;
+import cn.nukkit.item.ItemHopper;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
@@ -61,8 +61,8 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        return new ItemEmerald()
-                .setCustomName(TextFormat.colorize("&r&e&lItem Link"))
+        return new ItemHopper()
+                .setCustomName(TextFormat.colorize("&r&e&lItem Link Type"))
                 .setLore(TextFormat.colorize("&r" + String.join("\n", LORE).replace("<values>", adaptLore(
                         this.outputItemTypes,
                         TYPE_SELECTION.getOrDefault(
