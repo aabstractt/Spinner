@@ -25,10 +25,6 @@ public final class MarketEditCategoriesLayoutButton implements Button, ButtonCli
     };
 
     /**
-     * The categories of the market
-     */
-    private final @NonNull List<String> categories;
-    /**
      * The slot of the button
      */
     private final int slot;

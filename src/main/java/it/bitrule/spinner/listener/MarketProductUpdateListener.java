@@ -14,7 +14,7 @@ import java.util.Optional;
 public final class MarketProductUpdateListener implements Listener {
 
     /**
-     * This is the storage of the market items
+     * This is the storage of the market
      */
     private final @NonNull MarketStorage storage;
 

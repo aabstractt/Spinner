@@ -14,21 +14,26 @@ import lombok.RequiredArgsConstructor;
 public class ProductTracker {
 
     /**
-     * The key of the item type of this market item
+     * The category of the product
+     */
+    private @Nullable String category = null;
+
+    /**
+     * The key of the item type of this product
      */
     private @Nullable String itemTypeKey = null;
     /**
-     * The values of the item type of this market item
+     * The values of the item type of this product
      * We allow many values because if is a type of 'Custom Enchants' we can have many values
      */
     private final @NonNull List<String> itemTypeValues = new ArrayList<>();
     /**
-     * The cost in points of this market item
+     * The cost in points of this product
      * If the cost is -1, the item is not buyable
      */
     private int cost = -1;
     /**
-     * The slot of this market item
+     * The slot of this product
      */
     private int slot = -1;
 

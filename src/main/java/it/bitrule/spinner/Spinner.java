@@ -35,8 +35,9 @@ public final class Spinner extends PluginBase {
         this.getServer().getPluginManager().registerEvents(new MarketStartEditProductListener(marketStorage), this);
         this.getServer().getPluginManager().registerEvents(new MarketProductUpdateListener(marketStorage), this);
 
-        this.getServer().getPluginManager().registerEvents(new MarketRetrieveProductsListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketSearchCategoriesListener(marketStorage), this);
         this.getServer().getPluginManager().registerEvents(new MarketCreateCategoryListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketSearchProductsListener(marketStorage), this);
         this.getServer().getPluginManager().registerEvents(new MarketCreateProductListener(marketStorage), this);
         this.getServer().getPluginManager().registerEvents(new MarketRemoveProductListener(marketStorage), this);
 

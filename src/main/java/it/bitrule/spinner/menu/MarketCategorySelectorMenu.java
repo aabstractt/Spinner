@@ -2,7 +2,7 @@ package it.bitrule.spinner.menu;
 
 import cn.nukkit.inventory.InventoryType;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
-import it.bitrule.spinner.event.MarketRetrieveProductsEvent;
+import it.bitrule.spinner.event.MarketSearchProductsEvent;
 
 public final class MarketCategorySelectorMenu extends InventoryMenu {
 
@@ -11,7 +11,7 @@ public final class MarketCategorySelectorMenu extends InventoryMenu {
     }
 
     public void update() {
-        MarketRetrieveProductsEvent ev = new MarketRetrieveProductsEvent();
+        MarketSearchProductsEvent ev = new MarketSearchProductsEvent();
         ev.call();
 
         this.refresh(() -> {

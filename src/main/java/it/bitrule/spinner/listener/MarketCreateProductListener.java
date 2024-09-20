@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 public final class MarketCreateProductListener implements Listener {
 
     /**
-     * This is the storage of the market items
+     * This is the storage of the market
      */
     private final @NonNull MarketStorage storage;
 

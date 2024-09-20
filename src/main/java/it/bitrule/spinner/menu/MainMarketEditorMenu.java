@@ -12,7 +12,8 @@ import it.bitrule.menuapi.object.inventory.InventoryClosable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.event.MarketCreateProductEvent;
-import it.bitrule.spinner.event.MarketRetrieveProductsEvent;
+import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
+import it.bitrule.spinner.event.MarketSearchProductsEvent;
 import it.bitrule.spinner.menu.button.MarketCreateCategoryButton;
 import it.bitrule.spinner.menu.button.MarketEditCategoriesLayoutButton;
 import it.bitrule.spinner.menu.button.MarketEditLayoutButton;
@@ -31,8 +32,11 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
     }
 
     public void update() {
-        MarketRetrieveProductsEvent ev = new MarketRetrieveProductsEvent();
-        ev.call();
+        MarketSearchProductsEvent searchProductsEvent = new MarketSearchProductsEvent();
+        searchProductsEvent.call();
+
+        MarketSearchCategoriesEvent searchCategoriesEvent = new MarketSearchCategoriesEvent();
+        searchCategoriesEvent.call();
 
         this.refresh(() -> {
             Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
@@ -41,12 +45,12 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
 
             surroundInventory(this, sorroundItem);
 
-            this.addButton(new MarketEditCategoriesLayoutButton(new ArrayList<>(ev.getCategories().keySet()), 3));
+            this.addButton(new MarketEditCategoriesLayoutButton(3));
             this.addButton(new MarketCreateCategoryButton(4));
-            this.addButton(new MarketEditLayoutButton(new ArrayList<>(ev.getCategories().keySet()), 5));
+            this.addButton(new MarketEditLayoutButton(new ArrayList<>(searchCategoriesEvent.getResults().keySet()), 5));
 
             AtomicInteger slotCounter = new AtomicInteger(0);
-            for (Product product : ev.getResults()) {
+            for (Product product : searchProductsEvent.getResults()) {
                 while (this.getButtonBySlot(slotCounter.get()) != null) {
                     slotCounter.incrementAndGet();
                 }
