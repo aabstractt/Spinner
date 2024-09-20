@@ -8,7 +8,7 @@ import cn.nukkit.item.enchantment.Enchantment;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.Spinner;
-import it.bitrule.spinner.event.MarketCreateItemEvent;
+import it.bitrule.spinner.event.MarketCreateProductEvent;
 import it.bitrule.spinner.product.Product;
 import it.bitrule.spinner.product.ProductTracker;
 import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
@@ -22,7 +22,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
-public final class MarketCreateItemListener implements Listener {
+public final class MarketCreateProductListener implements Listener {
 
     /**
      * This is the storage of the market items
@@ -30,7 +30,7 @@ public final class MarketCreateItemListener implements Listener {
     private final @NonNull MarketStorage storage;
 
     @EventHandler
-    public void onMarketCreateItemEvent(@NonNull MarketCreateItemEvent ev) {
+    public void onMarketCreateProductEvent(@NonNull MarketCreateProductEvent ev) {
         Player source = ev.getSource();
         if (!source.isOnline()) return;
 
@@ -57,7 +57,7 @@ public final class MarketCreateItemListener implements Listener {
 
         this.storage.getProducts().add(product);
 
-        source.sendMessage(Spinner.marketPrefix() + TextFormat.GREEN + "Item successfully added to the market!");
+        source.sendMessage(Spinner.marketPrefix() + TextFormat.GREEN + "Product successfully added to the market!");
 
         Promise.runAsync(() -> this.storage.save(product));
     }

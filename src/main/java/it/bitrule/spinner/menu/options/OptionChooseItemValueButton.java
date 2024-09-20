@@ -15,7 +15,7 @@ import it.bitrule.menuapi.object.inventory.DefaultInventoryMenu;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
-import it.bitrule.spinner.event.editor.StartEditMarketItemEvent;
+import it.bitrule.spinner.event.MarketStartEditProductEvent;
 import it.bitrule.spinner.product.ProductTracker;
 import it.bitrule.spuffer.OutputItem;
 import it.bitrule.spuffer.SearchItemTypeValuesEvent;
@@ -29,11 +29,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 public final class OptionChooseItemValueButton implements Button, ButtonClickable {
 
     /**
-     * The unique identifier of the market item
+     * The unique identifier of the product
      */
-    private final @NonNull UUID marketItemId;
+    private final @NonNull UUID productId;
     /**
-     * The tracker of the market item
+     * The tracker of the product
      */
     private final @NonNull ProductTracker tracker;
     /**
@@ -68,7 +68,7 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
             }
 
             defaultInventoryMenu.addButton(new OptionOutputSelectorButton(
-                    this.marketItemId,
+                    this.productId,
                     this.tracker,
                     outputItem ,
                     event.getAllowedAmount(),
@@ -80,7 +80,7 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
                 Spinner.getSlotAtRow(5, 4),
                 new ItemBed(DyeColor.RED.getWoolData())
                         .setCustomName(TextFormat.colorize("&r&c&lBack")),
-                player -> new StartEditMarketItemEvent(player, this.marketItemId).call()
+                player -> new MarketStartEditProductEvent(player, this.productId).call()
         ));
 
         defaultInventoryMenu.open(source, 1);

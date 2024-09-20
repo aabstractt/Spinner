@@ -9,7 +9,7 @@ import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
-import it.bitrule.spinner.event.editor.MarketItemUpdateEvent;
+import it.bitrule.spinner.event.MarketProductUpdateEvent;
 import it.bitrule.spinner.product.ProductTracker;
 import it.bitrule.spuffer.OutputItem;
 import lombok.AllArgsConstructor;
@@ -22,11 +22,11 @@ import java.util.UUID;
 public final class OptionOutputSelectorButton implements Button, ButtonClickable {
 
     /**
-     * The unique identifier of the market item
+     * The unique identifier of the product
      */
-    private final @NonNull UUID marketItemId;
+    private final @NonNull UUID productId;
     /**
-     * The tracker of the market item
+     * The tracker of the product
      */
     private final @NonNull ProductTracker tracker;
     /**
@@ -60,9 +60,7 @@ public final class OptionOutputSelectorButton implements Button, ButtonClickable
 
         if (!removed) this.tracker.getItemTypeValues().add(this.outputItem.identifier());
 
-        // TODO: Fix this because I dont need update the market item again
-        // So only I need dispatch the event to update the storage and menu
-        new MarketItemUpdateEvent<>(source, this.marketItemId, "item-key-value", this.outputItem.identifier()).call();
+        new MarketProductUpdateEvent(source, this.productId).call();
 
         return true;
     }

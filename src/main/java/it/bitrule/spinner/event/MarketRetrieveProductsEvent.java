@@ -9,15 +9,21 @@ import lombok.Getter;
 import lombok.NonNull;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @EqualsAndHashCode(callSuper = true) @Data
-public final class MarketRetrieveItemsEvent extends Event {
+public final class MarketRetrieveProductsEvent extends Event {
 
     @Getter private static final HandlerList handlers = new HandlerList();
 
     /**
-     * This is the results of the market items
+     * This is the results of the products
      */
     private @NonNull List<Product> results = new ArrayList<>();
+    /**
+     * This is the categories of the products
+     */
+    private @NonNull Map<String, Integer> categories = new HashMap<>();
 }

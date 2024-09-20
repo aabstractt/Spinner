@@ -10,8 +10,8 @@ import it.bitrule.menuapi.object.buttons.ButtonDroppable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.menuapi.object.viewer.SessionMenu;
-import it.bitrule.spinner.event.MarketRemoveItemEvent;
-import it.bitrule.spinner.event.editor.StartEditMarketItemEvent;
+import it.bitrule.spinner.event.MarketRemoveProductEvent;
+import it.bitrule.spinner.event.MarketStartEditProductEvent;
 import it.bitrule.spinner.menu.MainMarketEditorMenu;
 import lombok.Getter;
 import lombok.NonNull;
@@ -36,7 +36,7 @@ public final class MarketItemEditorButton implements Button, ButtonDroppable, Bu
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
 
-        StartEditMarketItemEvent event = new StartEditMarketItemEvent(source, this.itemId);
+        MarketStartEditProductEvent event = new MarketStartEditProductEvent(source, this.itemId);
         Server.getInstance().getPluginManager().callEvent(event);
 
         return true;
@@ -53,7 +53,7 @@ public final class MarketItemEditorButton implements Button, ButtonDroppable, Bu
         InventoryMenu inventoryMenu = currentSessionMenu.getInventoryMenu();
         if (!(inventoryMenu instanceof MainMarketEditorMenu)) return false;
 
-        MarketRemoveItemEvent event = new MarketRemoveItemEvent(source, this.itemId);
+        MarketRemoveProductEvent event = new MarketRemoveProductEvent(source, this.itemId);
         event.call();
 
         if (event.isCancelled()) return false;

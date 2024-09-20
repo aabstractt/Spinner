@@ -6,12 +6,12 @@ import cn.nukkit.event.Listener;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.Spinner;
-import it.bitrule.spinner.event.MarketRemoveItemEvent;
+import it.bitrule.spinner.event.MarketRemoveProductEvent;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-public final class MarketRemoveItemListener implements Listener {
+public final class MarketRemoveProductListener implements Listener {
 
     /**
      * This is the storage of the market items
@@ -19,14 +19,14 @@ public final class MarketRemoveItemListener implements Listener {
     private final @NonNull MarketStorage storage;
 
     @EventHandler
-    public void onRemoveMarketItem(@NonNull MarketRemoveItemEvent ev) {
+    public void onMarketRemoveProductEvent(@NonNull MarketRemoveProductEvent ev) {
         Player source = ev.getSource();
         if (!source.isOnline()) return;
 
-        if (this.storage.getProducts().removeIf(marketItem -> marketItem.getUniqueId().equals(ev.getItemId()))) {
+        if (this.storage.getProducts().removeIf(product -> product.getUniqueId().equals(ev.getProductId()))) {
             source.sendMessage(Spinner.marketPrefix() + TextFormat.GREEN + "Item successfully removed from the market!");
 
-            this.storage.delete(ev.getItemId());
+            this.storage.delete(ev.getProductId());
         } else {
             source.sendMessage(Spinner.marketPrefix() + TextFormat.RED + "An error occurred while removing the item from the market!");
         }

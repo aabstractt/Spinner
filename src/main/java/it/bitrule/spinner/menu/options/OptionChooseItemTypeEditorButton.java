@@ -10,11 +10,9 @@ import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
-import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.Spinner;
-import it.bitrule.spinner.event.editor.MarketItemUpdateEvent;
+import it.bitrule.spinner.event.MarketProductUpdateEvent;
 import it.bitrule.spinner.product.ProductTracker;
-import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NonNull;
@@ -39,12 +37,12 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
     /**
      * This is the map that contains the selection of the link types from the player
      */
-    private final static @NonNull Map<String, Integer> TYPE_SELECTION = new HashMap<>();
+    public final static @NonNull Map<String, Integer> TYPE_SELECTION = new HashMap<>();
 
     /**
-     * The unique identifier of the market item
+     * The unique identifier of the product
      */
-    private final @NonNull UUID marketItemId;
+    private final @NonNull UUID productId;
     /**
      * The tracker of the market item
      */
@@ -81,12 +79,6 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
 
         if (this.outputItemTypes.isEmpty()) return true;
 
-        MarketItemOptionsEditorMenu menu = Optional.ofNullable(viewer.getCurrentSessionMenu())
-                .map(SessionMenu::getInventoryMenu)
-                .map(MarketItemOptionsEditorMenu.class::cast)
-                .orElse(null);
-        if (menu == null) return true;
-
         if (ev.getClick().isShiftClick()) {
             TYPE_SELECTION.compute(
                     source.getLoginChainData().getXUID(),
@@ -105,7 +97,7 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
 
             this.tracker.setItemTypeKey(selectedTypeKey);
 
-            new MarketItemUpdateEvent<>(source, this.marketItemId, "item-type-key", selectedTypeKey).call();
+            new MarketProductUpdateEvent(source, this.productId).call();
         } catch (Exception e) {
             source.kick(TextFormat.RED + "An error occurred while setting the item type identifier");
         }

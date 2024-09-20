@@ -1,7 +1,6 @@
 package it.bitrule.spinner.event;
 
 import cn.nukkit.Player;
-import cn.nukkit.event.Cancellable;
 import cn.nukkit.event.Event;
 import cn.nukkit.event.HandlerList;
 import lombok.Data;
@@ -12,16 +11,16 @@ import lombok.NonNull;
 import java.util.UUID;
 
 @EqualsAndHashCode(callSuper = true) @Data
-public final class MarketRemoveItemEvent extends Event implements Cancellable {
+public final class MarketProductUpdateEvent extends Event {
 
-    @Getter private static final HandlerList handlers = new HandlerList();
+    @Getter private static final @NonNull HandlerList handlers = new HandlerList();
 
     /**
-     * This is the player that removed the item
+     * The player that is updating the market item
      */
     private final @NonNull Player source;
     /**
-     * This is the unique identifier of the item that was removed
+     * The unique identifier of the product
      */
-    private final @NonNull UUID itemId;
+    private final @NonNull UUID productId;
 }

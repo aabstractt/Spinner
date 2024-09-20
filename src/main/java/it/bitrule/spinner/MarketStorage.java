@@ -16,8 +16,18 @@ import java.util.*;
 @Getter
 public final class MarketStorage {
 
+    /**
+     * This is the available categories of the market
+     * The key is the name of the category and the value is the slot of the category
+     */
+    private final @NonNull Map<String, Integer> categories = new HashMap<>();
+    /**
+     * This is the list of the products in the market
+     */
     private final @NonNull List<Product> products = new ArrayList<>();
-
+    /**
+     * This is the configuration of the market
+     */
     private @Nullable Config config;
 
     public void loadAll(PluginBase plugin) {
@@ -27,8 +37,18 @@ public final class MarketStorage {
 
         this.config = new Config(plugin.getDataFolder() + "/market.yml", Config.YAML);
 
-        for (String key : this.config.getKeys(false)) {
-            ConfigSection mainSection = this.config.getSection(key);
+        ConfigSection categoriesSection = this.config.getSection("categories");
+        if (categoriesSection != null) {
+            for (String categoryName : categoriesSection.getKeys(false)) {
+                this.categories.put(categoryName, categoriesSection.getInt(categoryName));
+            }
+        }
+
+        ConfigSection productsSection = this.config.getSection("products");
+        if (productsSection == null) return;
+
+        for (String key : productsSection.getKeys(false)) {
+            ConfigSection mainSection = productsSection.getSection(key);
             if (mainSection == null) continue;
 
             ConfigSection itemSection = mainSection.getSection("item");
@@ -67,7 +87,7 @@ public final class MarketStorage {
             throw new IllegalStateException("Market items are not loaded!");
         }
 
-        this.config.set(product.getUniqueId().toString(), ImmutableMap.<String, Object>builder()
+        this.config.set("products." + product.getUniqueId(), ImmutableMap.<String, Object>builder()
                 .put("item", ImmutableMap.<String, Object>builder()
                         .put("id", product.getItemId())
                         .put("meta", product.getItemMeta())
@@ -93,11 +113,26 @@ public final class MarketStorage {
             throw new IllegalStateException("Market items are not loaded!");
         }
 
-        this.config.remove(marketItemUniqueId.toString());
+        this.config.remove("products." + marketItemUniqueId);
         if (this.config.save()) return;
 
         this.products.removeIf(marketItem -> marketItem.getUniqueId().equals(marketItemUniqueId));
 
         throw new IllegalStateException("An error occurred while deleting the market item!");
+    }
+
+    /**
+     * This method is used to save the categories
+     */
+    public void saveCategories() {
+        if (this.config == null) {
+            throw new IllegalStateException("Market items are not loaded!");
+        }
+
+        this.config.set("categories", this.categories);
+
+        if (this.config.save()) return;
+
+        throw new IllegalStateException("An error occurred while adding the category!");
     }
 }
