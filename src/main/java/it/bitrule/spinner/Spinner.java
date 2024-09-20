@@ -32,12 +32,13 @@ public final class Spinner extends PluginBase {
             throw new RuntimeException("An error occurred while loading the market items", e);
         }
 
-        this.getServer().getPluginManager().registerEvents(new StartEditMarketItemListener(marketStorage), this);
-        this.getServer().getPluginManager().registerEvents(new MarketItemUpdateListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketStartEditProductListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketProductUpdateListener(marketStorage), this);
 
-        this.getServer().getPluginManager().registerEvents(new MarketRetrieveItemsListener(marketStorage), this);
-        this.getServer().getPluginManager().registerEvents(new MarketCreateItemListener(marketStorage), this);
-        this.getServer().getPluginManager().registerEvents(new MarketRemoveItemListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketRetrieveProductsListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketCreateCategoryListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketCreateProductListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketRemoveProductListener(marketStorage), this);
 
         MainCommand mainCommand = new MainCommand(
                 "spinner",

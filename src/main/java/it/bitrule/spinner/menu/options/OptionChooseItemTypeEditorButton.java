@@ -3,21 +3,19 @@ package it.bitrule.spinner.menu.options;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.item.Item;
-import cn.nukkit.item.ItemEmerald;
+import cn.nukkit.item.ItemHopper;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
-import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.Spinner;
-import it.bitrule.spinner.event.editor.MarketItemUpdateEvent;
-import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
+import it.bitrule.spinner.event.MarketProductUpdateEvent;
+import it.bitrule.spinner.product.ProductTracker;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NonNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -39,20 +37,20 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
     /**
      * This is the map that contains the selection of the link types from the player
      */
-    private final static @NonNull Map<String, Integer> TYPE_SELECTION = new HashMap<>();
+    public final static @NonNull Map<String, Integer> TYPE_SELECTION = new HashMap<>();
 
     /**
-     * The unique identifier of the market item
+     * The unique identifier of the product
      */
-    private final @NonNull UUID marketItemId;
+    private final @NonNull UUID productId;
+    /**
+     * The tracker of the market item
+     */
+    private final @NonNull ProductTracker tracker;
     /**
      * The output item types
      */
     private final @NonNull List<String> outputItemTypes;
-    /**
-     * The item type key
-     */
-    private @Nullable String itemTypeKey;
 
     /**
      * The slot of the button
@@ -61,13 +59,13 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        return new ItemEmerald()
-                .setCustomName(TextFormat.colorize("&r&e&lItem Link"))
+        return new ItemHopper()
+                .setCustomName(TextFormat.colorize("&r&e&lItem Link Type"))
                 .setLore(TextFormat.colorize("&r" + String.join("\n", LORE).replace("<values>", adaptLore(
                         this.outputItemTypes,
                         TYPE_SELECTION.getOrDefault(
                                 player.getLoginChainData().getXUID(),
-                                Optional.ofNullable(this.itemTypeKey)
+                                Optional.ofNullable(this.tracker.getItemTypeKey())
                                         .map(this.outputItemTypes::indexOf)
                                         .orElse(0)
                         )
@@ -81,16 +79,10 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
 
         if (this.outputItemTypes.isEmpty()) return true;
 
-        MarketItemOptionsEditorMenu menu = Optional.ofNullable(viewer.getCurrentSessionMenu())
-                .map(SessionMenu::getInventoryMenu)
-                .map(MarketItemOptionsEditorMenu.class::cast)
-                .orElse(null);
-        if (menu == null) return true;
-
         if (ev.getClick().isShiftClick()) {
             TYPE_SELECTION.compute(
                     source.getLoginChainData().getXUID(),
-                    (k, v) -> v == null ? 0 : (v + 1) % this.outputItemTypes.size()
+                    (k, v) -> v == null ? 1 : (v + 1) % this.outputItemTypes.size()
             );
 
             return true;
@@ -101,11 +93,11 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
 
         try {
             String selectedTypeKey = this.outputItemTypes.get(selectedType);
-            if (Objects.equals(selectedTypeKey, this.itemTypeKey)) return true;
+            if (Objects.equals(selectedTypeKey, this.tracker.getItemTypeKey())) return true;
 
-            this.itemTypeKey = selectedTypeKey;
+            this.tracker.setItemTypeKey(selectedTypeKey);
 
-            new MarketItemUpdateEvent<>(source, this.marketItemId, "item-type-key", selectedTypeKey).call();
+            new MarketProductUpdateEvent(source, this.productId).call();
         } catch (Exception e) {
             source.kick(TextFormat.RED + "An error occurred while setting the item type identifier");
         }

@@ -1,6 +1,7 @@
-package it.bitrule.spinner.event.editor;
+package it.bitrule.spinner.event;
 
 import cn.nukkit.Player;
+import cn.nukkit.event.Cancellable;
 import cn.nukkit.event.Event;
 import cn.nukkit.event.HandlerList;
 import lombok.Data;
@@ -8,19 +9,17 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NonNull;
 
-import java.util.UUID;
-
 @EqualsAndHashCode(callSuper = true) @Data
-public final class StartEditMarketItemEvent extends Event {
+public final class MarketCreateCategoryEvent extends Event implements Cancellable {
 
     @Getter private static final HandlerList handlers = new HandlerList();
 
     /**
-     * The player that started editing the market item
+     * The player that is creating the category
      */
     private final @NonNull Player source;
     /**
-     * The unique id of the market item that is being edited
+     * The name of the category
      */
-    private final @NonNull UUID itemId;
+    private final @NonNull String name;
 }

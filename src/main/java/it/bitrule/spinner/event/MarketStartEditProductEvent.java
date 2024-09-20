@@ -1,23 +1,26 @@
 package it.bitrule.spinner.event;
 
+import cn.nukkit.Player;
 import cn.nukkit.event.Event;
 import cn.nukkit.event.HandlerList;
-import it.bitrule.spinner.item.MarketItem;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NonNull;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.UUID;
 
 @EqualsAndHashCode(callSuper = true) @Data
-public final class MarketRetrieveItemsEvent extends Event {
+public final class MarketStartEditProductEvent extends Event {
 
     @Getter private static final HandlerList handlers = new HandlerList();
 
     /**
-     * This is the results of the market items
+     * The player that started editing the market item
      */
-    private @NonNull List<MarketItem> results = new ArrayList<>();
+    private final @NonNull Player source;
+    /**
+     * The unique id of the market item that is being edited
+     */
+    private final @NonNull UUID itemId;
 }

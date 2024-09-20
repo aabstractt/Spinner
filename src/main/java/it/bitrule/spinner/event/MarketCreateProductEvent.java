@@ -10,7 +10,7 @@ import lombok.Getter;
 import lombok.NonNull;
 
 @EqualsAndHashCode(callSuper = true) @Data
-public final class MarketCreateItemEvent extends Event {
+public final class MarketCreateProductEvent extends Event {
 
     @Getter private static final HandlerList handlers = new HandlerList();
 

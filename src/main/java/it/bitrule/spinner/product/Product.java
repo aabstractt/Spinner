@@ -1,22 +1,28 @@
-package it.bitrule.spinner.item;
+package it.bitrule.spinner.product;
 
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
 import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
+import it.bitrule.spuffer.ResolverItemTypeEvent;
 import lombok.Data;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 @Data
-public final class MarketItem {
+public final class Product {
 
     /**
      * The unique id of this market item
      */
     private final @NonNull UUID uniqueId;
+    /**
+     * The tracker of this market item
+     */
+    private final @NonNull ProductTracker tracker;
     /**
      * The item id of this market item
      */
@@ -35,27 +41,9 @@ public final class MarketItem {
     private final @NonNull Map<Integer, Integer> itemEnchantments;
 
     /**
-     * The item type key of this market item
-     */
-    private @Nullable String itemTypeKey = null;
-    /**
-     * The item type value of this market item
-     */
-    private @Nullable String itemTypeValue = null;
-
-    /**
      * The options editor menu for this market item
      */
     private @Nullable MarketItemOptionsEditorMenu optionsEditorMenu;
-
-    /**
-     * The cost in points of this market item
-     */
-    private int pointsCost = -1;
-    /**
-     * The slot of this market item
-     */
-    private int slot = -1;
 
     /**
      * Adapt the fields to a nukkit item
@@ -68,6 +56,14 @@ public final class MarketItem {
             item.addEnchantment(Enchantment.getEnchantment(entry.getKey()).setLevel(entry.getValue()));
         }
 
-        return item;
+        String itemTypeKey = this.tracker.getItemTypeKey();
+        if (itemTypeKey == null) return item;
+
+        ResolverItemTypeEvent event = new ResolverItemTypeEvent(itemTypeKey);
+        event.setOutput(item);
+
+        event.call();
+
+        return Optional.ofNullable(event.getOutput()).orElse(item);
     }
 }
