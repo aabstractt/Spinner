@@ -11,6 +11,7 @@ import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.event.MarketRemoveItemEvent;
+import it.bitrule.spinner.event.editor.StartEditMarketItemEvent;
 import it.bitrule.spinner.menu.MainMarketEditorMenu;
 import lombok.Getter;
 import lombok.NonNull;
@@ -32,7 +33,13 @@ public final class MarketItemEditorButton implements Button, ButtonDroppable, Bu
 
     @Override
     public boolean onClick(@NonNull MenuViewer viewer, @NonNull InventoryClickEvent ev) {
-        return false;
+        Player source = viewer.toPlayer();
+        if (source == null || !source.isOnline()) return false;
+
+        StartEditMarketItemEvent event = new StartEditMarketItemEvent(source, this.itemId);
+        Server.getInstance().getPluginManager().callEvent(event);
+
+        return true;
     }
 
     @Override

@@ -65,7 +65,7 @@ java {
 }
 
 nukkit {
-    main = "it.bitrule.phoenix.Phoenix"
+    main = "it.bitrule.spinner.Spinner"
     api = ["1.0.0"]
     version = "${project.version}"
     authors = ["bitrule"]

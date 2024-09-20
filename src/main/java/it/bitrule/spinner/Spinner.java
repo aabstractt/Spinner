@@ -16,7 +16,12 @@ public final class Spinner extends PluginBase {
     @Override
     public void onEnable() {
         MarketStorage marketStorage = new MarketStorage();
-        marketStorage.loadAll(this);
+
+        try {
+            marketStorage.loadAll(this);
+        } catch (Exception e) {
+            throw new RuntimeException("An error occurred while loading the market items", e);
+        }
 
         this.getServer().getPluginManager().registerEvents(new MarketRetrieveItemsListener(marketStorage), this);
         this.getServer().getPluginManager().registerEvents(new MarketCreateItemListener(marketStorage), this);
@@ -39,5 +44,9 @@ public final class Spinner extends PluginBase {
 
     public static @NonNull String marketPrefix() {
         return TextFormat.colorize("&1&lBlack Market&8 » &r");
+    }
+
+    public static int getSlotAtRow(int row, int column) {
+        return row * 9 + column;
     }
 }

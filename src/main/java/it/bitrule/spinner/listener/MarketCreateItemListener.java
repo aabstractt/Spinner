@@ -1,7 +1,6 @@
 package it.bitrule.spinner.listener;
 
 import cn.nukkit.Player;
-import cn.nukkit.Server;
 import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
 import cn.nukkit.utils.TextFormat;
