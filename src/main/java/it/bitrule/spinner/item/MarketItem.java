@@ -18,6 +18,10 @@ public final class MarketItem {
      */
     private final @NonNull UUID uniqueId;
     /**
+     * The tracker of this market item
+     */
+    private final @NonNull MarketItemTracker tracker;
+    /**
      * The item id of this market item
      */
     private final int itemId;
@@ -33,10 +37,6 @@ public final class MarketItem {
      * The item name of this market item
      */
     private final @NonNull Map<Integer, Integer> itemEnchantments;
-    /**
-     * The tracker of this market item
-     */
-    private final @NonNull MarketItemTracker tracker;
 
     /**
      * The options editor menu for this market item

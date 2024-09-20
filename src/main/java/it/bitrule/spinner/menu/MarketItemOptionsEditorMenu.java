@@ -33,14 +33,13 @@ public final class MarketItemOptionsEditorMenu extends InventoryMenu {
 
             this.addButton(new OptionChooseItemTypeEditorButton(
                     marketItem.getUniqueId(),
+                    marketItem.getTracker(),
                     event.getResults(),
-                    marketItem.getTracker().getItemTypeKey(),
                     Spinner.getSlotAtRow(2, 5)
             ));
             this.addButton(new OptionChooseItemValueButton(
                     marketItem.getUniqueId(),
-                    marketItem.getTracker().getItemTypeKey(),
-                    marketItem.getTracker().getItemTypeValues(),
+                    marketItem.getTracker(),
                     Spinner.getSlotAtRow(3, 4)
             ));
         });

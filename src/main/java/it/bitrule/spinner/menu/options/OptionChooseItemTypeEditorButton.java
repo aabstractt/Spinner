@@ -13,11 +13,11 @@ import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.editor.MarketItemUpdateEvent;
+import it.bitrule.spinner.item.MarketItemTracker;
 import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NonNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -46,13 +46,13 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
      */
     private final @NonNull UUID marketItemId;
     /**
+     * The tracker of the market item
+     */
+    private final @NonNull MarketItemTracker tracker;
+    /**
      * The output item types
      */
     private final @NonNull List<String> outputItemTypes;
-    /**
-     * The item type key
-     */
-    private @Nullable String itemTypeKey;
 
     /**
      * The slot of the button
@@ -67,7 +67,7 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
                         this.outputItemTypes,
                         TYPE_SELECTION.getOrDefault(
                                 player.getLoginChainData().getXUID(),
-                                Optional.ofNullable(this.itemTypeKey)
+                                Optional.ofNullable(this.tracker.getItemTypeKey())
                                         .map(this.outputItemTypes::indexOf)
                                         .orElse(0)
                         )
@@ -101,9 +101,9 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
 
         try {
             String selectedTypeKey = this.outputItemTypes.get(selectedType);
-            if (Objects.equals(selectedTypeKey, this.itemTypeKey)) return true;
+            if (Objects.equals(selectedTypeKey, this.tracker.getItemTypeKey())) return true;
 
-            this.itemTypeKey = selectedTypeKey;
+            this.tracker.setItemTypeKey(selectedTypeKey);
 
             new MarketItemUpdateEvent<>(source, this.marketItemId, "item-type-key", selectedTypeKey).call();
         } catch (Exception e) {

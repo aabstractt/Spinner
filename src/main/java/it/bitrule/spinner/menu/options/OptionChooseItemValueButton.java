@@ -16,6 +16,7 @@ import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.editor.StartEditMarketItemEvent;
+import it.bitrule.spinner.item.MarketItemTracker;
 import it.bitrule.spuffer.OutputItem;
 import it.bitrule.spuffer.SearchItemTypeValuesEvent;
 import lombok.Data;
@@ -34,13 +35,9 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
      */
     private final @NonNull UUID marketItemId;
     /**
-     * The item type key
+     * The tracker of the market item
      */
-    private final @Nullable String itemTypeKey;
-    /**
-     * The values of the item type
-     */
-    private final @NonNull List<String> itemTypeValues;
+    private final @NonNull MarketItemTracker tracker;
     /**
      * The slot of the button
      */
@@ -56,20 +53,12 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
     public boolean onClick(@NonNull MenuViewer viewer, @NonNull InventoryClickEvent ev) {
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
-        if (this.itemTypeKey == null){
-            System.out.println("Null");
+        if (this.tracker.getItemTypeKey() == null) return true;
 
-            return true;
-        }
-
-        SearchItemTypeValuesEvent event = new SearchItemTypeValuesEvent(this.itemTypeKey);
+        SearchItemTypeValuesEvent event = new SearchItemTypeValuesEvent(this.tracker.getItemTypeKey());
         event.call();
 
-        if (event.getOutputs().isEmpty()) {
-            System.out.println("Empty for " + this.itemTypeKey);
-
-            return true;
-        }
+        if (event.getOutputs().isEmpty()) return true;
 
         DefaultInventoryMenu defaultInventoryMenu = new DefaultInventoryMenu(InventoryType.DOUBLE_CHEST, "Output Selector");
         InventoryMenu.surroundInventory(defaultInventoryMenu, Item.get(Item.STAINED_GLASS_PANE, 15));
@@ -82,8 +71,8 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
 
             defaultInventoryMenu.addButton(new OptionOutputSelectorButton(
                     this.marketItemId,
-                    outputItem,
-                    this.itemTypeValues.contains(outputItem.identifier()),
+                    this.tracker,
+                    outputItem ,
                     slotCounter.get()
             ));
         }
