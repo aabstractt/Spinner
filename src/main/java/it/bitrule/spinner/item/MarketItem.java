@@ -7,8 +7,6 @@ import lombok.Data;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -35,30 +33,15 @@ public final class MarketItem {
      * The item name of this market item
      */
     private final @NonNull Map<Integer, Integer> itemEnchantments;
-
     /**
-     * The item type key of this market item
+     * The tracker of this market item
      */
-    private @Nullable String itemTypeKey = null;
-    /**
-     * The values of the item type of this market item
-     * We allow many values because if is a type of 'Custom Enchants' we can have many values
-     */
-    private final @NonNull List<String> itemTypeValues = new ArrayList<>();
+    private final @NonNull MarketItemTracker tracker;
 
     /**
      * The options editor menu for this market item
      */
     private @Nullable MarketItemOptionsEditorMenu optionsEditorMenu;
-
-    /**
-     * The cost in points of this market item
-     */
-    private int pointsCost = -1;
-    /**
-     * The slot of this market item
-     */
-    private int slot = -1;
 
     /**
      * Adapt the fields to a nukkit item

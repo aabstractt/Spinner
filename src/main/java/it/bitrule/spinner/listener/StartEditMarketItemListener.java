@@ -13,6 +13,9 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public final class StartEditMarketItemListener implements Listener {
 
+    /**
+     * The storage of the market items
+     */
     private final @NonNull MarketStorage storage;
 
     @EventHandler

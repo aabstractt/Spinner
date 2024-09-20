@@ -10,6 +10,7 @@ import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketCreateItemEvent;
 import it.bitrule.spinner.item.MarketItem;
+import it.bitrule.spinner.item.MarketItemTracker;
 import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
 import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
@@ -49,7 +50,8 @@ public final class MarketCreateItemListener implements Listener {
                                 Enchantment::getLevel,
                                 (a, b) -> a,
                                 HashMap::new
-                        ))
+                        )),
+                new MarketItemTracker()
         );
         marketItem.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty(marketItem));
 

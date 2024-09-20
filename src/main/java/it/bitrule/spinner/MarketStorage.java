@@ -5,6 +5,7 @@ import cn.nukkit.utils.Config;
 import cn.nukkit.utils.ConfigSection;
 import com.google.common.collect.ImmutableMap;
 import it.bitrule.spinner.item.MarketItem;
+import it.bitrule.spinner.item.MarketItemTracker;
 import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
 import lombok.Getter;
 import lombok.NonNull;
@@ -33,21 +34,24 @@ public final class MarketStorage {
             ConfigSection itemSection = mainSection.getSection("item");
             if (itemSection == null) continue;
 
+            MarketItemTracker tracker = new MarketItemTracker();
+            tracker.setSlot(mainSection.getInt("slot"));
+            tracker.setCost(mainSection.getInt("cost"));
+
+            tracker.setItemTypeKey(Optional.ofNullable(mainSection.getString("type-key"))
+                    .filter(String::isEmpty)
+                    .orElse(null)
+            );
+            tracker.getItemTypeValues().addAll(mainSection.getStringList("type-values"));
+
             MarketItem marketItem = new MarketItem(
                     UUID.fromString(key),
                     itemSection.getInt("id"),
                     itemSection.getInt("meta"),
                     itemSection.getInt("count"),
-                    itemSection.get("enchantments", new HashMap<>())
+                    itemSection.get("enchantments", new HashMap<>()),
+                    tracker
             );
-            marketItem.setSlot(mainSection.getInt("slot"));
-            marketItem.setPointsCost(mainSection.getInt("points"));
-
-            String typeKey = mainSection.getString("type-key");
-            marketItem.setItemTypeKey(Objects.equals(typeKey, "") ? null : typeKey);
-
-            marketItem.getItemTypeValues().addAll(mainSection.getStringList("type-values"));
-
             marketItem.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty(marketItem));
 
             this.marketItems.add(marketItem);
@@ -71,10 +75,7 @@ public final class MarketStorage {
                         .put("enchantments", marketItem.getItemEnchantments())
                         .build()
                 )
-                .put("type-key", Objects.requireNonNullElse(marketItem.getItemTypeKey(), ""))
-                .put("type-values", marketItem.getItemTypeValues())
-                .put("points", marketItem.getPointsCost())
-                .put("slot", marketItem.getSlot())
+                .put("tracker", marketItem.getTracker().serialize())
                 .build()
         );
 

@@ -4,6 +4,7 @@ import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
 import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.event.editor.MarketItemUpdateEvent;
+import it.bitrule.spinner.item.MarketItemTracker;
 import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -24,11 +25,12 @@ public final class MarketItemUpdateListener implements Listener {
                 .filter(item -> item.getUniqueId().equals(ev.getItemId()))
                 .findFirst()
                 .ifPresent(marketItem -> {
+                    MarketItemTracker tracker = marketItem.getTracker();
                     if (ev.getKey().equalsIgnoreCase("item-type-key")) {
-                        marketItem.setItemTypeKey(ev.getValue().toString());
+                        tracker.setItemTypeKey(ev.getValue().toString());
                     } else if (ev.getKey().equalsIgnoreCase("item-key-value")) {
-                        if (!marketItem.getItemTypeValues().remove(ev.getValue().toString())) {
-                            marketItem.getItemTypeValues().add(ev.getValue().toString());
+                        if (!tracker.getItemTypeValues().remove(ev.getValue().toString())) {
+                            tracker.getItemTypeValues().add(ev.getValue().toString());
                         }
                     }
 
