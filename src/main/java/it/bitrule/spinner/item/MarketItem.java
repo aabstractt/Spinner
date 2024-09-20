@@ -21,6 +21,15 @@ public final class MarketItem {
     private final @NonNull Item nukkitItem;
 
     /**
+     * The item type key of this market item
+     */
+    private @Nullable String itemTypeKey = null;
+    /**
+     * The item type value of this market item
+     */
+    private @Nullable String itemTypeValue = null;
+
+    /**
      * The options editor menu for this market item
      */
     private @Nullable MarketItemOptionsEditorMenu optionsEditorMenu;

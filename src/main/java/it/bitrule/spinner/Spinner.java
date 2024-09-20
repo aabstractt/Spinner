@@ -10,11 +10,16 @@ import it.bitrule.spinner.listener.MarketCreateItemListener;
 import it.bitrule.spinner.listener.MarketRemoveItemListener;
 import it.bitrule.spinner.listener.MarketRetrieveItemsListener;
 import lombok.NonNull;
+import org.jetbrains.annotations.Nullable;
 
 public final class Spinner extends PluginBase {
 
+    public static @Nullable Spinner instance = null;
+
     @Override
     public void onEnable() {
+        instance = this;
+
         MarketStorage marketStorage = new MarketStorage();
 
         try {
