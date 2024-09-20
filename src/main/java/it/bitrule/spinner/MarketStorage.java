@@ -6,7 +6,7 @@ import cn.nukkit.utils.ConfigSection;
 import com.google.common.collect.ImmutableMap;
 import it.bitrule.spinner.product.Product;
 import it.bitrule.spinner.product.ProductTracker;
-import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
+import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
 import lombok.Getter;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
@@ -72,7 +72,7 @@ public final class MarketStorage {
                     itemSection.getInt("count"),
                     itemSection.get("enchantments", new HashMap<>())
             );
-            product.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty(product));
+            product.setOptionsEditorMenu(MarketProductOptionsEditorMenu.empty(product));
 
             this.products.add(product);
         }

@@ -24,7 +24,7 @@ public final class MarketProductUpdateListener implements Listener {
                 .filter(product -> product.getUniqueId().equals(ev.getProductId()))
                 .findFirst()
                 .ifPresent(product -> {
-                    Optional.ofNullable(product.getOptionsEditorMenu()).ifPresent(menu -> menu.update(product));
+                    Optional.ofNullable(product.getOptionsEditorMenu()).ifPresent(menu -> menu.adjustIntern(product));
 
                     Promise.runAsync(() -> this.storage.save(product));
                 });

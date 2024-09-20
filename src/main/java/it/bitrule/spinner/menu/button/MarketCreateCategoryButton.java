@@ -61,7 +61,7 @@ public final class MarketCreateCategoryButton implements Button, ButtonClickable
                     event.call();
 
                     Server.getInstance().getScheduler().scheduleDelayedTask(
-                            () -> ((MainMarketEditorMenu) inventoryMenu).update(),
+                            () -> ((MainMarketEditorMenu) inventoryMenu).adjustIntern(),
                             3
                     );
 

@@ -8,6 +8,7 @@ import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
+import it.bitrule.spinner.menu.MarketCategoryLayoutEditorMenu;
 import lombok.Data;
 import lombok.NonNull;
 
@@ -41,7 +42,10 @@ public final class MarketEditCategoriesLayoutButton implements Button, ButtonCli
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
 
-        // Open the layout editor
+        MarketCategoryLayoutEditorMenu layoutEditor = new MarketCategoryLayoutEditorMenu();
+        layoutEditor.adjustIntern();
+
+        layoutEditor.open(source, 1);
 
         return true;
     }

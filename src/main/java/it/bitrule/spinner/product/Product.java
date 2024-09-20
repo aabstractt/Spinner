@@ -2,7 +2,7 @@ package it.bitrule.spinner.product;
 
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
-import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
+import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
 import it.bitrule.spuffer.ResolverItemTypeEvent;
 import lombok.Data;
 import lombok.NonNull;
@@ -43,7 +43,7 @@ public final class Product {
     /**
      * The options editor menu for this market item
      */
-    private @Nullable MarketItemOptionsEditorMenu optionsEditorMenu;
+    private @Nullable MarketProductOptionsEditorMenu optionsEditorMenu;
 
     /**
      * Adapt the fields to a nukkit item

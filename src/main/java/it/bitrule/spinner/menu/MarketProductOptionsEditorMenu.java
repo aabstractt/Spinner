@@ -12,13 +12,23 @@ import it.bitrule.spinner.menu.options.OptionPriceEditorButton;
 import it.bitrule.spuffer.SearchItemTypesEvent;
 import lombok.NonNull;
 
-public final class MarketItemOptionsEditorMenu extends InventoryMenu {
+public final class MarketProductOptionsEditorMenu extends InventoryMenu {
 
-    public MarketItemOptionsEditorMenu() {
-        super(InventoryType.DOUBLE_CHEST, "Market Item Options");
+    public MarketProductOptionsEditorMenu() {
+        super(InventoryType.DOUBLE_CHEST, MainMarketEditorMenu.DEFAULT_TITLE);
     }
 
-    public void update(@NonNull Product product) {
+    /**
+     * Adjust the menu
+     * This will refresh the menu and adjust the buttons accordingly
+     * This will also add the buttons to edit the item type, value and price
+     *
+     * @param product the product to edit
+     */
+    public void adjustIntern(@NonNull Product product) {
+        SearchItemTypesEvent event = new SearchItemTypesEvent();
+        event.call();
+
         this.refresh(() -> {
             Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
             sorroundItem.setCustomName(" ");
@@ -27,9 +37,6 @@ public final class MarketItemOptionsEditorMenu extends InventoryMenu {
             surroundInventory(this, sorroundItem);
 
             this.addButton(new OptionPriceEditorButton(Spinner.getSlotAtRow(2, 3)));
-
-            SearchItemTypesEvent event = new SearchItemTypesEvent();
-            event.call();
 
             this.addButton(new OptionChooseItemTypeEditorButton(
                     product.getUniqueId(),
@@ -46,13 +53,13 @@ public final class MarketItemOptionsEditorMenu extends InventoryMenu {
     }
 
     /**
-     * Creates an empty market item options editor menu
-     * @param product the market item to edit
-     * @return the empty market item options editor menu
+     * Creates an empty product options editor menu
+     * @param product the product to edit
+     * @return the empty product options editor menu
      */
-    public static @NonNull MarketItemOptionsEditorMenu empty(@NonNull Product product) {
-        MarketItemOptionsEditorMenu menu = new MarketItemOptionsEditorMenu();
-        menu.update(product);
+    public static @NonNull MarketProductOptionsEditorMenu empty(@NonNull Product product) {
+        MarketProductOptionsEditorMenu menu = new MarketProductOptionsEditorMenu();
+        menu.adjustIntern(product);
 
         return menu;
     }

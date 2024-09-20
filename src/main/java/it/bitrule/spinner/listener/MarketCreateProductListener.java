@@ -11,7 +11,7 @@ import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketCreateProductEvent;
 import it.bitrule.spinner.product.Product;
 import it.bitrule.spinner.product.ProductTracker;
-import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
+import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
 import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -53,7 +53,7 @@ public final class MarketCreateProductListener implements Listener {
                                 HashMap::new
                         ))
         );
-        product.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty(product));
+        product.setOptionsEditorMenu(MarketProductOptionsEditorMenu.empty(product));
 
         this.storage.getProducts().add(product);
 

@@ -4,8 +4,6 @@ import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.inventory.PlayerInventory;
-import cn.nukkit.item.Item;
-import cn.nukkit.item.enchantment.Enchantment;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.inventory.InventoryClickable;
 import it.bitrule.menuapi.object.inventory.InventoryClosable;
@@ -27,11 +25,20 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public final class MainMarketEditorMenu extends InventoryMenu implements InventoryClickable, InventoryClosable {
 
+    public final static @NonNull String DEFAULT_TITLE = "Black Market (Editor)";
+
     public MainMarketEditorMenu() {
-        super(InventoryType.DOUBLE_CHEST, "Black Market (Editor)");
+        super(InventoryType.DOUBLE_CHEST, DEFAULT_TITLE);
     }
 
-    public void update() {
+    /**
+     * Adjust the menu
+     * This will refresh the menu and adjust the buttons accordingly
+     * This will also call the MarketSearchProductsEvent and MarketSearchCategoriesEvent
+     * to get the latest products and categories
+     * This will also add the buttons to create a new category and edit the layout
+     */
+    public void adjustIntern() {
         MarketSearchProductsEvent searchProductsEvent = new MarketSearchProductsEvent();
         searchProductsEvent.call();
 
@@ -39,11 +46,7 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
         searchCategoriesEvent.call();
 
         this.refresh(() -> {
-            Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
-            sorroundItem.setCustomName(" ");
-            sorroundItem.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_PROTECTION_ALL).setLevel(1));
-
-            surroundInventory(this, sorroundItem);
+            MarketCategorySelectorMenu.adjustIntern(this);
 
             this.addButton(new MarketEditCategoriesLayoutButton(3));
             this.addButton(new MarketCreateCategoryButton(4));
@@ -51,11 +54,12 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
 
             AtomicInteger slotCounter = new AtomicInteger(0);
             for (Product product : searchProductsEvent.getResults()) {
-                while (this.getButtonBySlot(slotCounter.get()) != null) {
-                    slotCounter.incrementAndGet();
-                }
+                int sourceSlot = product.getTracker().getSlot();
+                if (sourceSlot != -1) slotCounter.set(sourceSlot);
 
-                this.addButton(new MarketItemEditorButton(product.getUniqueId(), product.toNukkitItem(), slotCounter.get()));
+                slotCounter.set(MarketCategorySelectorMenu.adaptSlot(this, slotCounter.get()));
+
+                this.addButton(new MarketItemEditorButton(product.getUniqueId(), product.toNukkitItem(), slotCounter.getAndIncrement()));
             }
         });
     }
@@ -68,7 +72,7 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
         MarketCreateProductEvent event = new MarketCreateProductEvent(ev.getPlayer(), ev.getSourceItem());
         Server.getInstance().getPluginManager().callEvent(event);
 
-        this.update();
+        this.adjustIntern();
     }
 
     @Override
