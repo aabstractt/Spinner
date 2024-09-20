@@ -3,14 +3,19 @@ package it.bitrule.spinner.menu.options;
 import cn.nukkit.Player;
 import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.ItemBed;
 import cn.nukkit.item.ItemEmerald;
+import cn.nukkit.utils.DyeColor;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
+import it.bitrule.menuapi.object.buttons.impl.BackButton;
 import it.bitrule.menuapi.object.inventory.DefaultInventoryMenu;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
+import it.bitrule.spinner.Spinner;
+import it.bitrule.spinner.event.editor.StartEditMarketItemEvent;
 import it.bitrule.spuffer.OutputItem;
 import it.bitrule.spuffer.SearchItemTypeValuesEvent;
 import lombok.Data;
@@ -51,12 +56,20 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
     public boolean onClick(@NonNull MenuViewer viewer, @NonNull InventoryClickEvent ev) {
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
-        if (this.itemTypeKey == null) return true;
+        if (this.itemTypeKey == null){
+            System.out.println("Null");
+
+            return true;
+        }
 
         SearchItemTypeValuesEvent event = new SearchItemTypeValuesEvent(this.itemTypeKey);
         event.call();
 
-        if (event.getOutputs().isEmpty()) return true;
+        if (event.getOutputs().isEmpty()) {
+            System.out.println("Empty for " + this.itemTypeKey);
+
+            return true;
+        }
 
         DefaultInventoryMenu defaultInventoryMenu = new DefaultInventoryMenu(InventoryType.DOUBLE_CHEST, "Output Selector");
         InventoryMenu.surroundInventory(defaultInventoryMenu, Item.get(Item.STAINED_GLASS_PANE, 15));
@@ -74,6 +87,13 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
                     slotCounter.get()
             ));
         }
+
+        defaultInventoryMenu.addButton(new BackButton(
+                Spinner.getSlotAtRow(5, 4),
+                new ItemBed(DyeColor.RED.getWoolData())
+                        .setCustomName(TextFormat.colorize("&r&c&lBack")),
+                player -> new StartEditMarketItemEvent(player, this.marketItemId).call()
+        ));
 
         defaultInventoryMenu.open(source, 1);
 

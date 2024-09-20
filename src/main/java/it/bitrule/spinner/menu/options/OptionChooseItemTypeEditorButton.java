@@ -90,7 +90,7 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
         if (ev.getClick().isShiftClick()) {
             TYPE_SELECTION.compute(
                     source.getLoginChainData().getXUID(),
-                    (k, v) -> v == null ? 0 : (v + 1) % this.outputItemTypes.size()
+                    (k, v) -> v == null ? 1 : (v + 1) % this.outputItemTypes.size()
             );
 
             return true;

@@ -26,8 +26,10 @@ public final class MarketItemUpdateListener implements Listener {
                 .ifPresent(marketItem -> {
                     if (ev.getKey().equalsIgnoreCase("item-type-key")) {
                         marketItem.setItemTypeKey(ev.getValue().toString());
-                    } else if (ev.getKey().equalsIgnoreCase("item-type-values")) {
-                        marketItem.getItemTypeValues().add(ev.getValue().toString());
+                    } else if (ev.getKey().equalsIgnoreCase("item-key-value")) {
+                        if (!marketItem.getItemTypeValues().remove(ev.getValue().toString())) {
+                            marketItem.getItemTypeValues().add(ev.getValue().toString());
+                        }
                     }
 
                     Optional.ofNullable(marketItem.getOptionsEditorMenu()).ifPresent(menu -> menu.update(marketItem));

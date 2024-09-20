@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'it.bitrule.spuffer:spuffer:2024.0919.3'
+    compileOnly 'it.bitrule.spuffer:spuffer:2024.0920.5'
     compileOnly libs.commandapiNukkit.get()
     compileOnly files('lib/nukkit.jar')
     compileOnly libs.stray.common.get()
