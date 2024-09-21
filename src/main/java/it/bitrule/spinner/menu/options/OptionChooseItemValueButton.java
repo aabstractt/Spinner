@@ -63,7 +63,6 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
             }
 
             defaultInventoryMenu.addButton(new OptionOutputSelectorButton(
-                    this.product.getUniqueId(),
                     this.product,
                     outputItem ,
                     event.getAllowedAmount(),

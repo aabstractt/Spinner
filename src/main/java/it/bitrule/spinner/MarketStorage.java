@@ -63,8 +63,12 @@ public final class MarketStorage {
             product.setSlot(mainSection.getInt("slot"));
             product.setCost(mainSection.getInt("cost"));
 
+            product.setCategory(Optional.ofNullable(mainSection.getString("category"))
+                    .filter(string -> !string.isEmpty())
+                    .orElse(null)
+            );
             product.setItemTypeKey(Optional.ofNullable(mainSection.getString("type-key"))
-                    .filter(String::isEmpty)
+                    .filter(string -> !string.isEmpty())
                     .orElse(null)
             );
             product.getItemTypeValues().addAll(mainSection.getStringList("type-values"));

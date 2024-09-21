@@ -26,7 +26,7 @@ public final class MarketStartEditProductListener implements Listener {
         this.storage.getProducts().stream()
                 .filter(product -> product.getUniqueId().equals(ev.getItemId()))
                 .findFirst()
-                .map(ProductInfo::getOptionsEditorMenu)
+                .map(product -> product.getProductInfo().getOptionsEditorMenu())
                 .ifPresentOrElse(
                         productEditorMenu -> productEditorMenu.open(source, 1),
                         () -> source.sendMessage(TextFormat.DARK_RED + "This product does not have an options editor menu")
