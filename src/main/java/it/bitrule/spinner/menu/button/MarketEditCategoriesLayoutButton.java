@@ -8,7 +8,7 @@ import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
-import it.bitrule.spinner.menu.MarketCategoryLayoutEditorMenu;
+import it.bitrule.spinner.menu.category.MarketCategoryLayoutEditorMenu;
 import lombok.Data;
 import lombok.NonNull;
 

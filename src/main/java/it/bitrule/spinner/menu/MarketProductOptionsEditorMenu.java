@@ -8,22 +8,22 @@ import it.bitrule.menuapi.object.inventory.InventoryClosable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
+import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
 import it.bitrule.spinner.menu.button.MarketEditLayoutButton;
-import it.bitrule.spinner.menu.options.OptionChooseCategoryButton;
+import it.bitrule.spinner.menu.button.options.OptionChooseCategoryButton;
 import it.bitrule.spinner.product.Product;
-import it.bitrule.spinner.menu.options.OptionChooseItemTypeButton;
-import it.bitrule.spinner.menu.options.OptionChooseItemValueButton;
-import it.bitrule.spinner.menu.options.OptionPriceEditorButton;
+import it.bitrule.spinner.menu.button.options.OptionChooseItemTypeButton;
+import it.bitrule.spinner.menu.button.options.OptionChooseItemValueButton;
+import it.bitrule.spinner.menu.button.options.OptionPriceEditorButton;
 import it.bitrule.spuffer.SearchItemTypesEvent;
 import lombok.NonNull;
 
-import java.util.ArrayList;
 
 public final class MarketProductOptionsEditorMenu extends InventoryMenu implements InventoryClosable {
 
     public MarketProductOptionsEditorMenu() {
-        super(InventoryType.DOUBLE_CHEST, MainMarketEditorMenu.DEFAULT_TITLE);
+        super(InventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
     }
 
     /**
@@ -63,7 +63,10 @@ public final class MarketProductOptionsEditorMenu extends InventoryMenu implemen
             this.addButton(new OptionChooseCategoryButton(
                     product.getUniqueId(),
                     product.getProductOptions(),
-                    new ArrayList<>(searchCategoriesEvent.getResults().keySet()),
+                    searchCategoriesEvent.getResults().stream()
+                            .map(Category::getName)
+                            .toList()
+                    ,
                     Spinner.getSlotAtRow(3, 4)
             ));
         });

@@ -1,9 +1,10 @@
-package it.bitrule.spinner.event;
+package it.bitrule.spinner.event.category;
 
 import cn.nukkit.Player;
 import cn.nukkit.event.Cancellable;
 import cn.nukkit.event.Event;
 import cn.nukkit.event.HandlerList;
+import cn.nukkit.item.Item;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -22,4 +23,8 @@ public final class MarketCreateCategoryEvent extends Event implements Cancellabl
      * The name of the category
      */
     private final @NonNull String name;
+    /**
+     * The item that represents the category
+     */
+    private final @NonNull Item item;
 }

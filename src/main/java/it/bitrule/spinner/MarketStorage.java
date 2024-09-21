@@ -3,6 +3,7 @@ package it.bitrule.spinner;
 import cn.nukkit.plugin.PluginBase;
 import cn.nukkit.utils.Config;
 import cn.nukkit.utils.ConfigSection;
+import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.product.Product;
 import it.bitrule.spinner.product.ProductOptions;
 import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
@@ -19,7 +20,7 @@ public final class MarketStorage {
      * This is the available categories of the market
      * The key is the name of the category and the value is the slot of the category
      */
-    private final @NonNull Map<String, Integer> categories = new HashMap<>();
+    private final @NonNull List<Category> categories = new ArrayList<>();
     /**
      * This is the list of the products in the market
      */
@@ -39,7 +40,23 @@ public final class MarketStorage {
         ConfigSection categoriesSection = this.config.getSection("categories");
         if (categoriesSection != null) {
             for (String categoryName : categoriesSection.getKeys(false)) {
-                this.categories.put(categoryName, categoriesSection.getInt(categoryName));
+                ConfigSection categorySection = categoriesSection.getSection(categoryName);
+                if (categorySection == null) continue;
+
+                ConfigSection itemSection = categorySection.getSection("item");
+                if (itemSection == null) continue;
+
+                Category category = new Category(
+                        categoryName,
+                        itemSection.getInt("id"),
+                        itemSection.getInt("meta"),
+                        itemSection.getInt("count"),
+                        itemSection.get("enchantments", new HashMap<>())
+                );
+                category.setDisplayName(categorySection.getString("display-name"));
+                category.setSlot(categorySection.getInt("slot"));
+
+                this.categories.add(category);
             }
         }
 
@@ -117,12 +134,12 @@ public final class MarketStorage {
     /**
      * This method is used to save the categories
      */
-    public void saveCategories() {
+    public void saveCategory(@NonNull Category category) {
         if (this.config == null) {
             throw new IllegalStateException("Market items are not loaded!");
         }
 
-        this.config.set("categories", this.categories);
+        this.config.set("categories." + category.getName(), category.serialize());
 
         if (this.config.save()) return;
 

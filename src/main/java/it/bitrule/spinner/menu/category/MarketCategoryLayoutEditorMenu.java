@@ -1,17 +1,18 @@
-package it.bitrule.spinner.menu;
+package it.bitrule.spinner.menu.category;
 
 import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.item.ItemArrow;
 import it.bitrule.menuapi.object.buttons.impl.BackButton;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
+import it.bitrule.spinner.Spinner;
+import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
 
-import java.util.Map;
 
 public final class MarketCategoryLayoutEditorMenu extends InventoryMenu {
 
     public MarketCategoryLayoutEditorMenu() {
-        super(InventoryType.DOUBLE_CHEST, MainMarketEditorMenu.DEFAULT_TITLE);
+        super(InventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
     }
 
     /**
@@ -26,15 +27,14 @@ public final class MarketCategoryLayoutEditorMenu extends InventoryMenu {
         searchCategoriesEvent.call();
 
         this.refresh(() -> {
-            MarketCategorySelectorMenu.adjustIntern(this);
+            Spinner.adjustIntern(this);
 
-            int slot = 10;
-            for (Map.Entry<String, Integer> entry : searchCategoriesEvent.getResults().entrySet()) {
-                if (entry.getValue() != -1) slot = entry.getValue();
-
-                slot = MarketCategorySelectorMenu.adaptSlot(this, slot);
-
-                this.addButton(new BackButton(slot, new ItemArrow(), player -> {}));
+            for (Category category : searchCategoriesEvent.getResults()) {
+                this.addButton(new BackButton(
+                        category.getSlot() != -1 ? category.getSlot() : Spinner.safeSlot(this, 10),
+                        new ItemArrow(),
+                        player -> {}
+                ));
             }
         });
     }
