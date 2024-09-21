@@ -3,7 +3,6 @@ package it.bitrule.spinner.menu;
 import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
-import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.spinner.event.MarketSearchProductsEvent;
 import lombok.NonNull;

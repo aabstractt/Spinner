@@ -10,8 +10,8 @@ import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
+import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.Spinner;
-import it.bitrule.spinner.event.MarketProductUpdateEvent;
 import it.bitrule.spinner.product.Product;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -20,7 +20,7 @@ import lombok.NonNull;
 import java.util.*;
 
 @AllArgsConstructor @Data
-public final class OptionChooseItemTypeEditorButton implements Button, ButtonClickable {
+public final class OptionChooseItemTypeButton implements Button, ButtonClickable {
 
     private final static @NonNull String[] LORE = new String[] {
             "&7Choose the type of the item",
@@ -30,7 +30,6 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
             "&a",
             "&a&lActions:&r",
             "&a- &fShift + Left Click: &aToggle Line",
-            "&a- &f[Q/Drop] Key: &aSee the available values",
             "&a- &fLeft Click: &aSelect Type"
     };
 
@@ -73,6 +72,9 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
 
+        SessionMenu sessionMenu = viewer.getCurrentSessionMenu();
+        if (sessionMenu == null) return false;
+
         if (this.outputItemTypes.isEmpty()) return true;
 
         if (ev.getClick().isShiftClick()) {
@@ -91,9 +93,22 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
             String selectedTypeKey = this.outputItemTypes.get(selectedType);
             if (Objects.equals(selectedTypeKey, this.product.getItemTypeKey())) return true;
 
+            System.out.println("Setting item type key to " + selectedTypeKey);
             this.product.setItemTypeKey(selectedTypeKey);
 
-            new MarketProductUpdateEvent(source, this.product.getUniqueId()).call();
+            System.out.println("Calling MarketProductUpdateEvent");
+
+            Server.getInstance().getScheduler().scheduleDelayedTask(
+                    Spinner.instance,
+                    () -> Spinner.updateSlot(
+                            sessionMenu.getInventoryMenu(),
+                            this.slot,
+                            this::toNukkitItem
+                    ),
+                    3
+            );
+
+//            new MarketProductUpdateEvent(source, this.product.getUniqueId()).call();
         } catch (Exception e) {
             source.kick(TextFormat.RED + "An error occurred while setting the item type identifier");
         }
@@ -109,15 +124,6 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
             int sot,
             @NonNull InventoryClickEvent.ClickType clickType
     ) {
-        Server.getInstance().getScheduler().scheduleDelayedTask(
-                Spinner.instance,
-                () -> Spinner.updateSlot(
-                        inventoryMenu,
-                        slot,
-                        this::toNukkitItem
-                ),
-                3
-        );
     }
 
     public static @NonNull String adaptLore(@NonNull List<String> lines, int index) {

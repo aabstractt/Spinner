@@ -8,7 +8,7 @@ import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
-import it.bitrule.spinner.menu.options.OptionChooseItemTypeEditorButton;
+import it.bitrule.spinner.menu.options.OptionChooseItemTypeButton;
 import lombok.Data;
 import lombok.NonNull;
 
@@ -45,7 +45,7 @@ public final class MarketEditLayoutButton implements Button, ButtonClickable {
     public @NonNull Item toNukkitItem(@NonNull Player player) {
         return new BlockRedstoneTorch().toItem()
                 .setCustomName(TextFormat.colorize("&r&9&lEdit Products Layout"))
-                .setLore(TextFormat.colorize("&r" + String.join("\n", LORE).replace("<values>", OptionChooseItemTypeEditorButton.adaptLore(
+                .setLore(TextFormat.colorize("&r" + String.join("\n", LORE).replace("<values>", OptionChooseItemTypeButton.adaptLore(
                         this.categories,
                         TYPE_SELECTION.getOrDefault(player.getLoginChainData().getXUID(), 0)
                 ))));

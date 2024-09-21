@@ -51,6 +51,7 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
         SearchItemTypeValuesEvent event = new SearchItemTypeValuesEvent(this.product.getItemTypeKey());
         event.call();
 
+        int maxAmountAllowed = event.getAllowedAmount();
         if (event.getOutputs().isEmpty()) return true;
 
         DefaultInventoryMenu defaultInventoryMenu = new DefaultInventoryMenu(InventoryType.DOUBLE_CHEST, "Output Selector");
@@ -63,7 +64,15 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
             }
 
             defaultInventoryMenu.addButton(new OptionOutputSelectorButton(
-                    this.product,
+                    identifier -> {
+                        if (this.product.getItemTypeValues().remove(identifier)) {
+                            return maxAmountAllowed == -1 || this.product.getItemTypeValues().size() < maxAmountAllowed;
+                        }
+
+                        return this.product.getItemTypeValues().add(identifier);
+                    },
+                    identifier -> this.product.getItemTypeValues().contains(identifier),
+                    this.product.getUniqueId(),
                     outputItem ,
                     event.getAllowedAmount(),
                     slotCounter.get()

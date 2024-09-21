@@ -2,13 +2,14 @@ package it.bitrule.spinner.product;
 
 import java.util.*;
 
+import lombok.EqualsAndHashCode;
 import org.jetbrains.annotations.Nullable;
 
 import lombok.Data;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
-@RequiredArgsConstructor @Data
+@RequiredArgsConstructor @Data @EqualsAndHashCode
 public class Product {
 
     /**
@@ -55,7 +56,7 @@ public class Product {
                 "cost", this.cost,
                 "slot", this.slot,
                 "category", Objects.requireNonNullElse(this.category, ""),
-                "info", this.productInfo.serialize()
+                "item", this.productInfo.serialize()
         );
     }
 }

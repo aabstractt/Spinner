@@ -12,7 +12,6 @@ import it.bitrule.spinner.menu.MarketCategoryLayoutEditorMenu;
 import lombok.Data;
 import lombok.NonNull;
 
-import java.util.List;
 
 @Data
 public final class MarketEditCategoriesLayoutButton implements Button, ButtonClickable {

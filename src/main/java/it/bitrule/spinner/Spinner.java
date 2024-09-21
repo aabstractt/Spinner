@@ -26,12 +26,6 @@ public final class Spinner extends PluginBase {
 
         MarketStorage marketStorage = new MarketStorage();
 
-        try {
-            marketStorage.loadAll(this);
-        } catch (Exception e) {
-            throw new RuntimeException("An error occurred while loading the market items", e);
-        }
-
         this.getServer().getPluginManager().registerEvents(new MarketStartEditProductListener(marketStorage), this);
         this.getServer().getPluginManager().registerEvents(new MarketProductUpdateListener(marketStorage), this);
 
@@ -40,6 +34,12 @@ public final class Spinner extends PluginBase {
         this.getServer().getPluginManager().registerEvents(new MarketSearchProductsListener(marketStorage), this);
         this.getServer().getPluginManager().registerEvents(new MarketCreateProductListener(marketStorage), this);
         this.getServer().getPluginManager().registerEvents(new MarketRemoveProductListener(marketStorage), this);
+
+        try {
+            marketStorage.loadAll(this);
+        } catch (Exception e) {
+            throw new RuntimeException("An error occurred while loading the market items", e);
+        }
 
         MainCommand mainCommand = new MainCommand(
                 "spinner",

@@ -5,13 +5,16 @@ import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.spinner.Spinner;
+import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
+import it.bitrule.spinner.menu.options.OptionChooseCategoryButton;
 import it.bitrule.spinner.product.Product;
-import it.bitrule.spinner.product.ProductInfo;
-import it.bitrule.spinner.menu.options.OptionChooseItemTypeEditorButton;
+import it.bitrule.spinner.menu.options.OptionChooseItemTypeButton;
 import it.bitrule.spinner.menu.options.OptionChooseItemValueButton;
 import it.bitrule.spinner.menu.options.OptionPriceEditorButton;
 import it.bitrule.spuffer.SearchItemTypesEvent;
 import lombok.NonNull;
+
+import java.util.ArrayList;
 
 public final class MarketProductOptionsEditorMenu extends InventoryMenu {
 
@@ -27,8 +30,11 @@ public final class MarketProductOptionsEditorMenu extends InventoryMenu {
      * @param product the product to edit
      */
     public void adjustIntern(@NonNull Product product) {
-        SearchItemTypesEvent event = new SearchItemTypesEvent();
-        event.call();
+        MarketSearchCategoriesEvent searchCategoriesEvent = new MarketSearchCategoriesEvent();
+        searchCategoriesEvent.call();
+
+        SearchItemTypesEvent searchItemTypesEvent = new SearchItemTypesEvent();
+        searchItemTypesEvent.call();
 
         this.refresh(() -> {
             Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
@@ -37,15 +43,20 @@ public final class MarketProductOptionsEditorMenu extends InventoryMenu {
 
             surroundInventory(this, sorroundItem);
 
-            this.addButton(new OptionPriceEditorButton(Spinner.getSlotAtRow(2, 3)));
+            this.addButton(new OptionPriceEditorButton(Spinner.getSlotAtRow(1, 4)));
 
-            this.addButton(new OptionChooseItemTypeEditorButton(
+            this.addButton(new OptionChooseItemTypeButton(
                     product,
-                    event.getResults(),
-                    Spinner.getSlotAtRow(2, 5)
+                    searchItemTypesEvent.getResults(),
+                    Spinner.getSlotAtRow(2, 3)
             ));
             this.addButton(new OptionChooseItemValueButton(
                     product,
+                    Spinner.getSlotAtRow(2, 5)
+            ));
+            this.addButton(new OptionChooseCategoryButton(
+                    product,
+                    new ArrayList<>(searchCategoriesEvent.getResults().keySet()),
                     Spinner.getSlotAtRow(3, 4)
             ));
         });

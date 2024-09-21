@@ -6,7 +6,6 @@ import cn.nukkit.event.Listener;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.event.MarketStartEditProductEvent;
-import it.bitrule.spinner.product.ProductInfo;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 

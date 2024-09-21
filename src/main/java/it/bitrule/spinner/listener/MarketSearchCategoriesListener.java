@@ -16,7 +16,7 @@ public final class MarketSearchCategoriesListener implements Listener {
     private final @NonNull MarketStorage storage;
 
     @EventHandler
-    public void onMarketSearchCategoriesEvent(MarketSearchCategoriesEvent ev) {
+    public void onMarketSearchCategoriesEvent(@NonNull MarketSearchCategoriesEvent ev) {
         ev.setResults(this.storage.getCategories());
     }
 }
