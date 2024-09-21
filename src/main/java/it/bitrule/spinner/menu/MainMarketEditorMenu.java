@@ -10,10 +10,11 @@ import it.bitrule.menuapi.object.inventory.InventoryClosable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
+import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.event.MarketCreateProductEvent;
+import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
 import it.bitrule.spinner.event.MarketSearchProductsEvent;
 import it.bitrule.spinner.menu.button.MarketEditCategoriesButton;
-import it.bitrule.spinner.menu.button.MarketEditCategoriesLayoutButton;
 import it.bitrule.spinner.menu.button.MarketEditLayoutButton;
 import it.bitrule.spinner.menu.button.options.OptionChooseCategoryButton;
 import it.bitrule.spinner.menu.button.options.OptionChooseItemTypeButton;
@@ -40,12 +41,19 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
         MarketSearchProductsEvent searchProductsEvent = new MarketSearchProductsEvent();
         searchProductsEvent.call();
 
+        MarketSearchCategoriesEvent searchCategoriesEvent = new MarketSearchCategoriesEvent();
+        searchCategoriesEvent.call();
+
         this.refresh(() -> {
             Spinner.adjustIntern(this);
 
-            this.addButton(new MarketEditCategoriesLayoutButton(3));
+            this.addButton(new MarketEditLayoutButton(
+                    searchCategoriesEvent.getResults().stream()
+                            .map(Category::getName)
+                            .toList(),
+                    3
+            ));
             this.addButton(new MarketEditCategoriesButton(5));
-//            this.addButton(new MarketEditLayoutButton(new ArrayList<>(searchCategoriesEvent.getResults().keySet()), 5));
 
             for (Product product : searchProductsEvent.getResults()) {
                 this.addButton(new MarketItemEditorButton(

@@ -4,8 +4,11 @@ import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.inventory.PlayerInventory;
+import cn.nukkit.item.ItemBed;
+import cn.nukkit.utils.DyeColor;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
+import it.bitrule.menuapi.object.buttons.impl.BackButton;
 import it.bitrule.menuapi.object.input.InputWrapper;
 import it.bitrule.menuapi.object.inventory.InventoryClickable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
@@ -36,6 +39,13 @@ public final class MarketCategoriesEditorMenu extends InventoryMenu implements I
                         Spinner.safeSlot(this, 10)
                 ));
             }
+
+            this.addButton(new BackButton(
+                    Spinner.getSlotAtRow(5, 4),
+                    new ItemBed(DyeColor.RED.getWoolData())
+                            .setCustomName(TextFormat.colorize("&r&c&lBack")),
+                    player -> Server.getInstance().dispatchCommand(player, "spinner editor")
+            ));
         });
     }
 
