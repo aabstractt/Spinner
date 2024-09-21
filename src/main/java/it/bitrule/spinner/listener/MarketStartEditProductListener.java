@@ -6,6 +6,7 @@ import cn.nukkit.event.Listener;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.event.MarketStartEditProductEvent;
+import it.bitrule.spinner.product.Product;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
@@ -25,7 +26,7 @@ public final class MarketStartEditProductListener implements Listener {
         this.storage.getProducts().stream()
                 .filter(product -> product.getUniqueId().equals(ev.getItemId()))
                 .findFirst()
-                .map(product -> product.getProduct().getOptionsEditorMenu())
+                .map(Product::getOptionsEditorMenu)
                 .ifPresentOrElse(
                         productEditorMenu -> productEditorMenu.open(source, 1),
                         () -> source.sendMessage(TextFormat.DARK_RED + "This product does not have an options editor menu")

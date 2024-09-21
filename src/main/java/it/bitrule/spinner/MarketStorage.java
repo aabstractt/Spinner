@@ -50,22 +50,22 @@ public final class MarketStorage {
             ConfigSection mainSection = productsSection.getSection(key);
             if (mainSection == null) continue;
 
-            ConfigSection optionsSection = mainSection.getSection("item");
+            ConfigSection optionsSection = mainSection.getSection("options");
             if (optionsSection == null) continue;
 
             ProductOptions productOptions = new ProductOptions();
-            productOptions.setSlot(mainSection.getInt("slot"));
-            productOptions.setCost(mainSection.getInt("cost"));
+            productOptions.setSlot(optionsSection.getInt("slot"));
+            productOptions.setCost(optionsSection.getInt("cost"));
 
-            productOptions.setCategory(Optional.ofNullable(mainSection.getString("category"))
+            productOptions.setCategory(Optional.ofNullable(optionsSection.getString("category"))
                     .filter(string -> !string.isEmpty())
                     .orElse(null)
             );
-            productOptions.setItemTypeKey(Optional.ofNullable(mainSection.getString("type-key"))
+            productOptions.setItemTypeKey(Optional.ofNullable(optionsSection.getString("type-key"))
                     .filter(string -> !string.isEmpty())
                     .orElse(null)
             );
-            productOptions.getItemTypeValues().addAll(mainSection.getStringList("type-values"));
+            productOptions.getItemTypeValues().addAll(optionsSection.getStringList("type-values"));
 
             Product product = new Product(
                     UUID.fromString(key),

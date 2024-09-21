@@ -10,7 +10,6 @@ import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
-import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketProductUpdateEvent;
 import it.bitrule.spinner.product.ProductOptions;
@@ -60,15 +59,19 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
         return new ItemHopper()
-                .setCustomName(TextFormat.colorize("&r&e&lItem Link Type"))
+                .setCustomName(TextFormat.colorize("&r&b&lItem Link Type"))
                 .setLore(TextFormat.colorize("&r" + String.join("\n", LORE).replace("<values>", adaptLore(
                         this.outputItemTypes,
                         TYPE_SELECTION.getOrDefault(
                                 player.getLoginChainData().getXUID(),
                                 Optional.ofNullable(this.productOptions.getItemTypeKey())
                                         .map(this.outputItemTypes::indexOf)
+                                        .filter(i -> i != -1)
                                         .orElse(0)
-                        )
+                        ),
+                        Optional.ofNullable(this.productOptions.getItemTypeKey())
+                                .map(this.outputItemTypes::indexOf)
+                                .orElse(-1)
                 ))));
     }
 
@@ -76,9 +79,6 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
     public boolean onClick(@NonNull MenuViewer viewer, @NonNull InventoryClickEvent ev) {
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
-
-        SessionMenu sessionMenu = viewer.getCurrentSessionMenu();
-        if (sessionMenu == null) return false;
 
         if (this.outputItemTypes.isEmpty()) return true;
 
@@ -103,16 +103,6 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
 
             System.out.println("Calling MarketProductUpdateEvent");
 
-            Server.getInstance().getScheduler().scheduleDelayedTask(
-                    Spinner.instance,
-                    () -> Spinner.updateSlot(
-                            sessionMenu.getInventoryMenu(),
-                            this.slot,
-                            this::toNukkitItem
-                    ),
-                    3
-            );
-
             new MarketProductUpdateEvent(source, this.productId).call();
         } catch (Exception e) {
             source.kick(TextFormat.RED + "An error occurred while setting the item type identifier");
@@ -129,19 +119,36 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
             int sot,
             @NonNull InventoryClickEvent.ClickType clickType
     ) {
+
+        Server.getInstance().getScheduler().scheduleDelayedTask(
+                Spinner.instance,
+                () -> Spinner.updateSlot(
+                        inventoryMenu,
+                        slot,
+                        this::toNukkitItem
+                ),
+                3
+        );
     }
 
-    public static @NonNull String adaptLore(@NonNull List<String> lines, int index) {
-        if (lines.isEmpty()) return TextFormat.colorize("&7None");
+    public static @NonNull String adaptLore(@NonNull List<String> lines, int selected, int current) {
+        if (lines.isEmpty()) return TextFormat.colorize("&4None");
+
+        System.out.println("Lines: " + lines);
+        System.out.println("Selected: " + selected);
+        System.out.println("Current: " + current);
 
         StringBuilder stringBuilder = new StringBuilder();
         for (int i = 0; i < lines.size(); i++) {
             if (i != 0) stringBuilder.append("\n");
 
-            if (i == index) stringBuilder.append("&7- ");
+            if (i == selected) stringBuilder.append("&l&7- ");
 
             stringBuilder.append("&r").append(lines.get(i));
+            if (i == current) stringBuilder.append(" &a&l*&r");
         }
+
+        System.out.println("Result: " + stringBuilder);
 
         return TextFormat.colorize(stringBuilder.toString());
     }

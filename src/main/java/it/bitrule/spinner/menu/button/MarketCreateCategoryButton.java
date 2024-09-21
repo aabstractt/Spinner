@@ -13,9 +13,13 @@ import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.event.MarketCreateCategoryEvent;
+import it.bitrule.spinner.event.MarketSearchProductsEvent;
 import it.bitrule.spinner.menu.MainMarketEditorMenu;
+import it.bitrule.spinner.product.Product;
 import lombok.Data;
 import lombok.NonNull;
+
+import java.util.Optional;
 
 @Data
 public final class MarketCreateCategoryButton implements Button, ButtonClickable {
@@ -64,6 +68,14 @@ public final class MarketCreateCategoryButton implements Button, ButtonClickable
                             () -> ((MainMarketEditorMenu) inventoryMenu).adjustIntern(),
                             3
                     );
+
+                    MarketSearchProductsEvent searchProductsEvent = new MarketSearchProductsEvent();
+                    searchProductsEvent.call();
+
+                    for (Product product : searchProductsEvent.getResults()) {
+                        Optional.ofNullable(product.getOptionsEditorMenu())
+                                .ifPresent(optionsEditorMenu -> optionsEditorMenu.adjustIntern(product));
+                    }
 
                     return !event.isCancelled();
                 }

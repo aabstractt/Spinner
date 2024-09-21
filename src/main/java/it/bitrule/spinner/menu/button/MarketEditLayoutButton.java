@@ -47,7 +47,8 @@ public final class MarketEditLayoutButton implements Button, ButtonClickable {
                 .setCustomName(TextFormat.colorize("&r&9&lEdit Products Layout"))
                 .setLore(TextFormat.colorize("&r" + String.join("\n", LORE).replace("<values>", OptionChooseItemTypeButton.adaptLore(
                         this.categories,
-                        TYPE_SELECTION.getOrDefault(player.getLoginChainData().getXUID(), 0)
+                        TYPE_SELECTION.getOrDefault(player.getLoginChainData().getXUID(), 0),
+                        -1
                 ))));
     }
 

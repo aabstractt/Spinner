@@ -66,8 +66,12 @@ public final class OptionChooseCategoryButton implements Button, ButtonClickable
                                 player.getLoginChainData().getXUID(),
                                 Optional.ofNullable(this.productOptions.getCategory())
                                         .map(this.categories::indexOf)
+                                        .filter(i -> i != -1)
                                         .orElse(0)
-                        )
+                        ),
+                        Optional.ofNullable(this.productOptions.getCategory())
+                                .map(this.categories::indexOf)
+                                .orElse(-1)
                 ))));
     }
 
@@ -92,7 +96,7 @@ public final class OptionChooseCategoryButton implements Button, ButtonClickable
 
         try {
             String categorySelected = this.categories.get(selectedType);
-            if (Objects.equals(categorySelected, this.productOptions.getItemTypeKey())) return true;
+            if (Objects.equals(categorySelected, this.productOptions.getCategory())) return true;
 
             this.productOptions.setCategory(categorySelected);
 

@@ -15,6 +15,7 @@ import it.bitrule.spinner.event.MarketSearchProductsEvent;
 import it.bitrule.spinner.menu.button.MarketCreateCategoryButton;
 import it.bitrule.spinner.menu.button.MarketEditCategoriesLayoutButton;
 import it.bitrule.spinner.menu.button.MarketEditLayoutButton;
+import it.bitrule.spinner.menu.options.OptionChooseCategoryButton;
 import it.bitrule.spinner.menu.options.OptionChooseItemTypeButton;
 import it.bitrule.spinner.product.Product;
 import it.bitrule.spinner.menu.button.MarketItemEditorButton;
@@ -82,6 +83,7 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
     @Override
     public void onClose(@NonNull Player source, @NonNull MenuViewer viewer, boolean literal) {
         OptionChooseItemTypeButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
+        OptionChooseCategoryButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
         MarketEditLayoutButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
     }
 }
