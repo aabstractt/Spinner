@@ -88,6 +88,10 @@ public final class MarketStorage {
             Product product = new Product(
                     UUID.fromString(key),
                     productOptions,
+                    Optional.ofNullable(mainSection.getString("display-name"))
+                            .filter(string -> !string.isEmpty())
+                            .orElse(null),
+                    mainSection.getStringList("lore"),
                     mainSection.getInt("id"),
                     mainSection.getInt("meta"),
                     mainSection.getInt("count"),

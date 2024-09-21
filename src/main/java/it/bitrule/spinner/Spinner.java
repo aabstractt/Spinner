@@ -11,6 +11,7 @@ import it.bitrule.plorex.commands.abstraction.MainCommand;
 import it.bitrule.plorex.commands.abstraction.argument.spec.ArgumentSpec;
 import it.bitrule.plorex.commands.util.Predicates;
 import it.bitrule.spinner.command.BlackMarketEditorArgument;
+import it.bitrule.spinner.command.BlackMarketShowArgument;
 import it.bitrule.spinner.listener.*;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
@@ -21,34 +22,6 @@ public final class Spinner extends PluginBase {
 
     public final static @NonNull String DEFAULT_TITLE = "Black Market (Editor)";
     public static @Nullable Spinner instance = null;
-
-    /**
-     * Adapts the slot to the next available slot.
-     * @param inventoryMenu the inventory to adjust
-     * @param expectedSlot the expected slot
-     * @return the next available slot
-     */
-    public static int safeSlot(@NonNull InventoryMenu inventoryMenu, int expectedSlot) {
-        while (inventoryMenu.getButtonBySlot(expectedSlot) != null) {
-            expectedSlot++;
-        }
-
-        return expectedSlot;
-    }
-
-    /**
-     * Applies the adjustments to the inventory.
-     * Both GUIs use the same adjustments.
-     *
-     * @param inventoryMenu the inventory to adjust
-     */
-    public static void adjustIntern(InventoryMenu inventoryMenu) {
-        Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
-        sorroundItem.setCustomName(" ");
-        sorroundItem.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_PROTECTION_ALL).setLevel(1));
-
-        InventoryMenu.surroundInventory(inventoryMenu, sorroundItem);
-    }
 
     @Override
     public void onEnable() {
@@ -84,6 +57,7 @@ public final class Spinner extends PluginBase {
                 )
         );
         mainCommand.registerArgument(new BlackMarketEditorArgument());
+        mainCommand.registerArgument(new BlackMarketShowArgument());
         mainCommand.injectSuggestions();
 
         this.getServer().getCommandMap().register("spinner", mainCommand);
@@ -91,6 +65,34 @@ public final class Spinner extends PluginBase {
 
     public static @NonNull String marketPrefix() {
         return TextFormat.colorize("&1&lBlack Market&8 » &r");
+    }
+
+    /**
+     * Adapts the slot to the next available slot.
+     * @param inventoryMenu the inventory to adjust
+     * @param expectedSlot the expected slot
+     * @return the next available slot
+     */
+    public static int safeSlot(@NonNull InventoryMenu inventoryMenu, int expectedSlot) {
+        while (inventoryMenu.getButtonBySlot(expectedSlot) != null) {
+            expectedSlot++;
+        }
+
+        return expectedSlot;
+    }
+
+    /**
+     * Applies the adjustments to the inventory.
+     * Both GUIs use the same adjustments.
+     *
+     * @param inventoryMenu the inventory to adjust
+     */
+    public static void adjustIntern(InventoryMenu inventoryMenu) {
+        Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
+        sorroundItem.setCustomName(" ");
+        sorroundItem.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_PROTECTION_ALL).setLevel(1));
+
+        InventoryMenu.surroundInventory(inventoryMenu, sorroundItem);
     }
 
     public static int getSlotAtRow(int row, int column) {

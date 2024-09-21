@@ -42,6 +42,8 @@ public final class MarketCreateProductListener implements Listener {
         Product product = new Product(
                 UUID.randomUUID(),
                 new ProductOptions(),
+                item.getCustomName(),
+                Arrays.asList(item.getLore()),
                 item.getId(),
                 item.getDamage(),
                 item.getCount(),
