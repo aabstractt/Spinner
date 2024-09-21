@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -28,19 +29,19 @@ public final class Category {
     /**
      * The item id of this product
      */
-    private final int itemId;
+    private int itemId;
     /**
      * The item meta of this product
      */
-    private final int itemMeta;
+    private int itemMeta;
     /**
      * The item count of this product
      */
-    private final int itemCount;
+    private int itemCount;
     /**
      * The item name of this product
      */
-    private final @NonNull Map<Integer, Integer> itemEnchantments;
+    private final @NonNull Map<Integer, Integer> itemEnchantments = new HashMap<>();
 
     /**
      * Adapt the fields to a nukkit item
@@ -53,7 +54,7 @@ public final class Category {
             item.addEnchantment(Enchantment.getEnchantment(entry.getKey()).setLevel(entry.getValue()));
         }
 
-        item.setCustomName(TextFormat.colorize(Objects.requireNonNullElse(this.displayName, this.name)));
+        item.setCustomName(TextFormat.colorize("&r&9" + Objects.requireNonNullElse(this.displayName, this.name)));
 
         return item;
     }

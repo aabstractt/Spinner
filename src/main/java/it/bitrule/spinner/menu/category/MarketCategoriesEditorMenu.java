@@ -82,14 +82,6 @@ public final class MarketCategoriesEditorMenu extends InventoryMenu implements I
                             3
                     );
 
-//                    MarketSearchProductsEvent searchProductsEvent = new MarketSearchProductsEvent();
-//                    searchProductsEvent.call();
-//
-//                    for (Product product : searchProductsEvent.getResults()) {
-//                        Optional.ofNullable(product.getOptionsEditorMenu())
-//                                .ifPresent(optionsEditorMenu -> optionsEditorMenu.adjustIntern(product));
-//                    }
-
                     return !event.isCancelled();
                 }
         );

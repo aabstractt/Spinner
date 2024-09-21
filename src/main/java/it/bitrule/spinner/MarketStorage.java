@@ -46,15 +46,16 @@ public final class MarketStorage {
                 ConfigSection itemSection = categorySection.getSection("item");
                 if (itemSection == null) continue;
 
-                Category category = new Category(
-                        categoryName,
-                        itemSection.getInt("id"),
-                        itemSection.getInt("meta"),
-                        itemSection.getInt("count"),
-                        itemSection.get("enchantments", new HashMap<>())
+                Category category = new Category(categoryName);
+                category.setItemId(itemSection.getInt("id"));
+                category.setItemMeta(itemSection.getInt("meta"));
+                category.setItemCount(itemSection.getInt("count"));
+                category.setDisplayName(Optional.ofNullable(categorySection.getString("display-name"))
+                        .filter(string -> !string.isEmpty())
+                        .orElse(null)
                 );
-                category.setDisplayName(categorySection.getString("display-name"));
                 category.setSlot(categorySection.getInt("slot"));
+                category.getItemEnchantments().putAll(itemSection.get("enchantments", new HashMap<>()));
 
                 this.categories.add(category);
             }

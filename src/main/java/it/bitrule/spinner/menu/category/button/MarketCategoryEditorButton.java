@@ -3,20 +3,25 @@ package it.bitrule.spinner.menu.category.button;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.item.Item;
+import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
+import it.bitrule.menuapi.object.buttons.ButtonDraggable;
 import it.bitrule.menuapi.object.buttons.ButtonDroppable;
+import it.bitrule.menuapi.object.input.InputWrapper;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.menuapi.object.viewer.SessionMenu;
+import it.bitrule.spinner.Spinner;
+import it.bitrule.spinner.event.category.MarketUpdateCategoryEvent;
 import it.bitrule.spinner.event.category.MarketDeleteCategoryEvent;
 import it.bitrule.spinner.menu.category.MarketCategoriesEditorMenu;
 import lombok.Data;
 import lombok.NonNull;
 
 @Data
-public final class MarketCategoryEditorButton implements Button, ButtonClickable, ButtonDroppable {
+public final class MarketCategoryEditorButton implements Button, ButtonClickable, ButtonDraggable, ButtonDroppable {
 
     /**
      * The id of the product
@@ -33,7 +38,44 @@ public final class MarketCategoryEditorButton implements Button, ButtonClickable
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        return this.item.clone();
+        return this.item.clone()
+                .setLore(
+                        TextFormat.GRAY.toString(),
+                        TextFormat.colorize("&r&u&lNOTES:"),
+                        TextFormat.colorize("&r&u-&7 Use item with premade enchantments"),
+                        TextFormat.colorize("&r&u-&7 to set the representative item"),
+                        TextFormat.RED.toString(),
+                        TextFormat.colorize("&r&a&lActions:"),
+                        TextFormat.colorize("&r&a- &f[Q/Drop] Key: &cDelete Category &4[No Undo]"),
+                        TextFormat.colorize("&r&a- &fLeft Click: &aEdit Display Name"),
+                        TextFormat.colorize("&r&a- &fDrag: &aSet Representative Item")
+                );
+    }
+
+    @Override
+    public boolean onDrag(Player source, @NonNull Item sourceItem) {
+        MenuViewer menuViewer = MenuViewer.byPlayer(source);
+        if (menuViewer == null) return true;
+
+        SessionMenu currentSessionMenu = menuViewer.getCurrentSessionMenu();
+        if (currentSessionMenu == null) return true;
+
+        InventoryMenu inventoryMenu = currentSessionMenu.getInventoryMenu();
+        if (!(inventoryMenu instanceof MarketCategoriesEditorMenu)) return true;
+
+        new MarketUpdateCategoryEvent<>(
+                this.categoryName,
+                "representative-item",
+                sourceItem
+        ).call();
+
+        Server.getInstance().getScheduler().scheduleDelayedTask(
+                Spinner.instance,
+                () -> ((MarketCategoriesEditorMenu) inventoryMenu).adjustIntern(),
+                3
+        );
+
+        return true;
     }
 
     @Override
@@ -41,8 +83,34 @@ public final class MarketCategoryEditorButton implements Button, ButtonClickable
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
 
-//        MarketStartEditProductEvent event = new MarketStartEditProductEvent(source, this.productId);
-//        Server.getInstance().getPluginManager().callEvent(event);
+        InputWrapper.listenInput(
+                source,
+                TextFormat.colorize("&u&l< Editor Mode >&r\n&7Provide a name"),
+                inputHandler -> {
+                    String textRaw = inputHandler.getTextRaw().trim();
+                    if (textRaw.isEmpty()) {
+                        source.sendMessage(TextFormat.RED + "The name cannot be empty");
+
+                        return false;
+                    }
+
+                    if (textRaw.equalsIgnoreCase("cancel")) {
+                        source.sendMessage(TextFormat.DARK_RED + "The operation has been cancelled");
+
+                        return true;
+                    }
+
+                    new MarketUpdateCategoryEvent<>(
+                            this.categoryName,
+                            "display-name",
+                            inputHandler.getText()
+                    ).call();
+
+                    source.sendMessage(Spinner.marketPrefix() + TextFormat.GREEN + "The display name has been updated to " + TextFormat.WHITE + inputHandler.getText());
+
+                    return true;
+                }
+        );
 
         return true;
     }
@@ -65,7 +133,7 @@ public final class MarketCategoryEditorButton implements Button, ButtonClickable
 
         ((MarketCategoriesEditorMenu) inventoryMenu).adjustIntern();
 
-        Server.getInstance().getScheduler().scheduleTask(() -> inventoryMenu.open(source, 1));
+        Server.getInstance().getScheduler().scheduleTask(() -> ((MarketCategoriesEditorMenu) inventoryMenu).adjustIntern());
 
         return true;
     }

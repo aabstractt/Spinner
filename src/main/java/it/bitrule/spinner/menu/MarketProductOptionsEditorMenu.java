@@ -10,7 +10,7 @@ import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
-import it.bitrule.spinner.menu.button.MarketEditLayoutButton;
+import it.bitrule.spinner.menu.button.MarketEditProductLayoutButton;
 import it.bitrule.spinner.menu.button.options.OptionChooseCategoryButton;
 import it.bitrule.spinner.product.Product;
 import it.bitrule.spinner.menu.button.options.OptionChooseItemTypeButton;
@@ -76,7 +76,7 @@ public final class MarketProductOptionsEditorMenu extends InventoryMenu implemen
     public void onClose(@NonNull Player source, @NonNull MenuViewer viewer, boolean literal) {
         OptionChooseItemTypeButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
         OptionChooseCategoryButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
-        MarketEditLayoutButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
+        MarketEditProductLayoutButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
     }
 
     /**

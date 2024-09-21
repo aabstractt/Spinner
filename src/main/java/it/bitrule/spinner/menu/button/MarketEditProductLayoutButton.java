@@ -8,6 +8,7 @@ import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
+import it.bitrule.spinner.menu.EditProductLayoutMenu;
 import it.bitrule.spinner.menu.button.options.OptionChooseItemTypeButton;
 import lombok.Data;
 import lombok.NonNull;
@@ -17,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 @Data
-public final class MarketEditLayoutButton implements Button, ButtonClickable {
+public final class MarketEditProductLayoutButton implements Button, ButtonClickable {
 
     private final static @NonNull String[] LORE = new String[] {
             "&7Edit the preview layout of the selected category",
@@ -66,7 +67,17 @@ public final class MarketEditLayoutButton implements Button, ButtonClickable {
             return true;
         }
 
-        // Open the layout editor
+        Integer index = TYPE_SELECTION.getOrDefault(source.getLoginChainData().getXUID(), 0);
+        if (index == null) return true;
+
+        try {
+            EditProductLayoutMenu menu = new EditProductLayoutMenu();
+
+            menu.adjustIntern(this.categories.get(index));
+            menu.open(source, 1);
+        } catch (Exception e) {
+            source.kick(TextFormat.RED + "An error occurred while opening the layout editor");
+        }
 
         return true;
     }

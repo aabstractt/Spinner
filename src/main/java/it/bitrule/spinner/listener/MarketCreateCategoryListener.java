@@ -7,13 +7,12 @@ import cn.nukkit.item.enchantment.Enchantment;
 import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.event.category.MarketCreateCategoryEvent;
+import it.bitrule.spinner.product.Product;
 import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
 @RequiredArgsConstructor
 public final class MarketCreateCategoryListener implements Listener {
@@ -38,22 +37,22 @@ public final class MarketCreateCategoryListener implements Listener {
             return;
         }
 
-        Category category = new Category(
-                ev.getName(),
-                item.getId(),
-                item.getDamage(),
-                item.getCount(),
-                Arrays.stream(item.getEnchantments())
-                        .collect(Collectors.toMap(
-                                Enchantment::getId,
-                                Enchantment::getLevel,
-                                (a, b) -> a,
-                                HashMap::new
-                        ))
-        );
+        Category category = new Category(ev.getName());
+        category.setItemId(item.getId());
+        category.setItemMeta(item.getDamage());
+        category.setItemCount(item.getCount());
+
+        for (Enchantment enchantment : item.getEnchantments()) {
+            category.getItemEnchantments().put(enchantment.getId(), enchantment.getLevel());
+        }
 
         Promise.runAsync(() -> this.storage.saveCategory(category));
 
         this.storage.getCategories().add(category);
+
+        for (Product product : this.storage.getProducts()) {
+            Optional.ofNullable(product.getOptionsEditorMenu())
+                    .ifPresent(optionsEditorMenu -> optionsEditorMenu.adjustIntern(product));
+        }
     }
 }

@@ -15,11 +15,12 @@ import it.bitrule.spinner.event.MarketCreateProductEvent;
 import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
 import it.bitrule.spinner.event.MarketSearchProductsEvent;
 import it.bitrule.spinner.menu.button.MarketEditCategoriesButton;
-import it.bitrule.spinner.menu.button.MarketEditLayoutButton;
+import it.bitrule.spinner.menu.button.MarketEditCategoriesLayoutButton;
+import it.bitrule.spinner.menu.button.MarketEditProductLayoutButton;
 import it.bitrule.spinner.menu.button.options.OptionChooseCategoryButton;
 import it.bitrule.spinner.menu.button.options.OptionChooseItemTypeButton;
 import it.bitrule.spinner.product.Product;
-import it.bitrule.spinner.menu.button.MarketItemEditorButton;
+import it.bitrule.spinner.menu.button.MarketProductEditorButton;
 import lombok.NonNull;
 
 import java.util.Optional;
@@ -47,21 +48,20 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
         this.refresh(() -> {
             Spinner.adjustIntern(this);
 
-            this.addButton(new MarketEditLayoutButton(
+            this.addButton(new MarketEditProductLayoutButton(
                     searchCategoriesEvent.getResults().stream()
                             .map(Category::getName)
                             .toList(),
                     3
             ));
-            this.addButton(new MarketEditCategoriesButton(5));
+            this.addButton(new MarketEditCategoriesButton(4));
+            this.addButton(new MarketEditCategoriesLayoutButton(5));
 
             for (Product product : searchProductsEvent.getResults()) {
-                this.addButton(new MarketItemEditorButton(
+                this.addButton(new MarketProductEditorButton(
                         product.getUniqueId(),
                         product.toNukkitItem(),
-                        Optional.of(product.getProductOptions().getSlot())
-                                .filter(value -> value > -1)
-                                .orElse(Spinner.safeSlot(this, 10))
+                        Spinner.safeSlot(this, 10)
                 ));
             }
         });
@@ -82,6 +82,6 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
     public void onClose(@NonNull Player source, @NonNull MenuViewer viewer, boolean literal) {
         OptionChooseItemTypeButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
         OptionChooseCategoryButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
-        MarketEditLayoutButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
+        MarketEditProductLayoutButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
     }
 }

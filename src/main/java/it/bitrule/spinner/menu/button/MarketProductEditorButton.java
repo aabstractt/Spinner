@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 import java.util.UUID;
 
 @RequiredArgsConstructor @Getter
-public final class MarketItemEditorButton implements Button, ButtonDroppable, ButtonClickable {
+public final class MarketProductEditorButton implements Button, ButtonDroppable, ButtonClickable {
 
     /**
      * The id of the product

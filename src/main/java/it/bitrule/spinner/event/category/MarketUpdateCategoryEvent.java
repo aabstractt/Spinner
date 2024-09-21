@@ -8,7 +8,7 @@ import lombok.Getter;
 import lombok.NonNull;
 
 @EqualsAndHashCode(callSuper = true) @Data
-public final class MarketCategoryUpdateEvent extends Event {
+public final class MarketUpdateCategoryEvent<T> extends Event {
 
     @Getter private static final HandlerList handlers = new HandlerList();
 
@@ -17,7 +17,11 @@ public final class MarketCategoryUpdateEvent extends Event {
      */
     private final @NonNull String name;
     /**
-     * The slot that the category was moved to
+     * The key of the category that was updated
      */
-    private final int targetSlot;
+    private final @NonNull String key;
+    /**
+     * The value of the category that was updated
+     */
+    private final @NonNull T value;
 }

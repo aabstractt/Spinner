@@ -1,4 +1,4 @@
-package it.bitrule.spinner.menu.button.layout;
+package it.bitrule.spinner.menu.button;
 
 import cn.nukkit.Player;
 import cn.nukkit.item.Item;
@@ -7,15 +7,15 @@ import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.buttons.ButtonViewable;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
-import it.bitrule.spinner.category.Category;
+import it.bitrule.spinner.product.Product;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NonNull;
 
 @AllArgsConstructor @Data
-public final class EmptyCategoryLayoutButton implements Button, ButtonClickable, ButtonViewable {
+public final class EmptyProductLayoutButton implements Button, ButtonClickable, ButtonViewable {
 
-    private final @NonNull Category category;
+    private final @NonNull Product product;
 
     private int slot;
     private boolean showing;
@@ -26,7 +26,7 @@ public final class EmptyCategoryLayoutButton implements Button, ButtonClickable,
             throw new NullPointerException("Player is not online.");
         }
 
-        return this.category.toNukkitItem().clone();
+        return this.product.toNukkitItem().clone();
     }
 
     @Override

@@ -91,7 +91,7 @@ public final class OptionChooseCategoryButton implements Button, ButtonClickable
             return true;
         }
 
-        Integer selectedType = TYPE_SELECTION.get(source.getLoginChainData().getXUID());
+        Integer selectedType = TYPE_SELECTION.getOrDefault(source.getLoginChainData().getXUID(), 0);
         if (selectedType == null) return true;
 
         try {

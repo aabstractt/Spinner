@@ -16,9 +16,9 @@ import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.category.Category;
-import it.bitrule.spinner.event.category.MarketCategoryUpdateEvent;
+import it.bitrule.spinner.event.category.MarketUpdateCategoryEvent;
 import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
-import it.bitrule.spinner.menu.button.layout.EmptyCategoryLayoutButton;
+import it.bitrule.spinner.menu.category.button.EmptyCategoryLayoutButton;
 import lombok.NonNull;
 
 
@@ -100,8 +100,9 @@ public final class EditCategoryLayoutMenu extends InventoryMenu implements Inven
 
         button.setSlot(slot);
 
-        new MarketCategoryUpdateEvent(
+        new MarketUpdateCategoryEvent<>(
                 ((EmptyCategoryLayoutButton) button).getCategory().getName(),
+                "slot",
                 slot
         ).call();
 
@@ -112,9 +113,5 @@ public final class EditCategoryLayoutMenu extends InventoryMenu implements Inven
                         () -> source.getCursorInventory().clearAll(),
                         3
                 );
-
-//        EditorRegistry.getInstance()
-//                .getPreviewPrizeMenu()
-//                .adjustIntern();
     }
 }
