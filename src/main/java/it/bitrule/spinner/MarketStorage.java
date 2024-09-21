@@ -6,7 +6,7 @@ import cn.nukkit.utils.ConfigSection;
 import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.product.Product;
 import it.bitrule.spinner.product.ProductOptions;
-import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
+import it.bitrule.spinner.menu.product.MarketProductOptionsEditorMenu;
 import lombok.Getter;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;

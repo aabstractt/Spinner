@@ -14,16 +14,14 @@ import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.event.MarketCreateProductEvent;
 import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
 import it.bitrule.spinner.event.MarketSearchProductsEvent;
-import it.bitrule.spinner.menu.button.MarketEditCategoriesButton;
-import it.bitrule.spinner.menu.button.MarketEditCategoriesLayoutButton;
-import it.bitrule.spinner.menu.button.MarketEditProductLayoutButton;
-import it.bitrule.spinner.menu.button.options.OptionChooseCategoryButton;
-import it.bitrule.spinner.menu.button.options.OptionChooseItemTypeButton;
+import it.bitrule.spinner.menu.product.button.MarketEditCategoriesButton;
+import it.bitrule.spinner.menu.product.button.MarketEditCategoriesLayoutButton;
+import it.bitrule.spinner.menu.product.button.MarketEditProductLayoutButton;
+import it.bitrule.spinner.menu.product.button.options.OptionChooseCategoryButton;
+import it.bitrule.spinner.menu.product.button.options.OptionChooseItemTypeButton;
 import it.bitrule.spinner.product.Product;
-import it.bitrule.spinner.menu.button.MarketProductEditorButton;
+import it.bitrule.spinner.menu.product.button.MarketProductEditorButton;
 import lombok.NonNull;
-
-import java.util.Optional;
 
 public final class MainMarketEditorMenu extends InventoryMenu implements InventoryClickable, InventoryClosable {
 

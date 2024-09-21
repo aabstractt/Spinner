@@ -11,7 +11,7 @@ import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketCreateProductEvent;
 import it.bitrule.spinner.product.Product;
 import it.bitrule.spinner.product.ProductOptions;
-import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
+import it.bitrule.spinner.menu.product.MarketProductOptionsEditorMenu;
 import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
