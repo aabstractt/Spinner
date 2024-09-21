@@ -10,7 +10,7 @@ import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketProductUpdateEvent;
-import it.bitrule.spinner.product.ProductTracker;
+import it.bitrule.spinner.product.Product;
 import it.bitrule.spuffer.OutputItem;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -22,13 +22,9 @@ import java.util.UUID;
 public final class OptionOutputSelectorButton implements Button, ButtonClickable {
 
     /**
-     * The unique identifier of the product
-     */
-    private final @NonNull UUID productId;
-    /**
      * The tracker of the product
      */
-    private final @NonNull ProductTracker tracker;
+    private final @NonNull Product product;
     /**
      * The output item
      */
@@ -44,7 +40,7 @@ public final class OptionOutputSelectorButton implements Button, ButtonClickable
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        return (this.tracker.getItemTypeValues().contains(this.outputItem.identifier()) ? this.outputItem.addedItem() : this.outputItem.defaultItem()).clone();
+        return (this.product.getItemTypeValues().contains(this.outputItem.identifier()) ? this.outputItem.addedItem() : this.outputItem.defaultItem()).clone();
     }
 
     @Override
@@ -55,12 +51,12 @@ public final class OptionOutputSelectorButton implements Button, ButtonClickable
         // TODO: Fix the values because for Abilities we only can have one value
         // So when search the values, I need let know the amount of values allowed
 
-        boolean removed = this.tracker.getItemTypeValues().remove(this.outputItem.identifier());
-        if (!removed && this.tracker.getItemTypeValues().size() >= this.maxAmountAllowed) return true; // The max amount of values allowed has been reached and the value is not removed
+        boolean removed = this.product.getItemTypeValues().remove(this.outputItem.identifier());
+        if (!removed && this.product.getItemTypeValues().size() >= this.maxAmountAllowed) return true; // The max amount of values allowed has been reached and the value is not removed
 
-        if (!removed) this.tracker.getItemTypeValues().add(this.outputItem.identifier());
+        if (!removed) this.product.getItemTypeValues().add(this.outputItem.identifier());
 
-        new MarketProductUpdateEvent(source, this.productId).call();
+        new MarketProductUpdateEvent(source, this.product.getUniqueId()).call();
 
         return true;
     }

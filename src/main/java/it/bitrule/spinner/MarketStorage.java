@@ -3,9 +3,8 @@ package it.bitrule.spinner;
 import cn.nukkit.plugin.PluginBase;
 import cn.nukkit.utils.Config;
 import cn.nukkit.utils.ConfigSection;
-import com.google.common.collect.ImmutableMap;
+import it.bitrule.spinner.product.ProductInfo;
 import it.bitrule.spinner.product.Product;
-import it.bitrule.spinner.product.ProductTracker;
 import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
 import lombok.Getter;
 import lombok.NonNull;
@@ -54,27 +53,25 @@ public final class MarketStorage {
             ConfigSection itemSection = mainSection.getSection("item");
             if (itemSection == null) continue;
 
-            ProductTracker tracker = new ProductTracker();
-            tracker.setSlot(mainSection.getInt("slot"));
-            tracker.setCost(mainSection.getInt("cost"));
-
-            tracker.setItemTypeKey(Optional.ofNullable(mainSection.getString("type-key"))
-                    .filter(String::isEmpty)
-                    .orElse(null)
-            );
-            tracker.getItemTypeValues().addAll(mainSection.getStringList("type-values"));
-
-            Product product = new Product(
-                    UUID.fromString(key),
-                    tracker,
+            ProductInfo productInfo = new ProductInfo(
                     itemSection.getInt("id"),
                     itemSection.getInt("meta"),
                     itemSection.getInt("count"),
                     itemSection.get("enchantments", new HashMap<>())
             );
-            product.setOptionsEditorMenu(MarketProductOptionsEditorMenu.empty(product));
+            Product product = new Product(UUID.fromString(key), productInfo);
+            product.setSlot(mainSection.getInt("slot"));
+            product.setCost(mainSection.getInt("cost"));
+
+            product.setItemTypeKey(Optional.ofNullable(mainSection.getString("type-key"))
+                    .filter(String::isEmpty)
+                    .orElse(null)
+            );
+            product.getItemTypeValues().addAll(mainSection.getStringList("type-values"));
 
             this.products.add(product);
+
+            productInfo.setOptionsEditorMenu(MarketProductOptionsEditorMenu.empty(product));
         }
     }
 
@@ -87,17 +84,7 @@ public final class MarketStorage {
             throw new IllegalStateException("Market items are not loaded!");
         }
 
-        this.config.set("products." + product.getUniqueId(), ImmutableMap.<String, Object>builder()
-                .put("item", ImmutableMap.<String, Object>builder()
-                        .put("id", product.getItemId())
-                        .put("meta", product.getItemMeta())
-                        .put("count", product.getItemCount())
-                        .put("enchantments", product.getItemEnchantments())
-                        .build()
-                )
-                .put("tracker", product.getTracker().serialize())
-                .build()
-        );
+        this.config.set("products." + product.getUniqueId(), product.serialize());
 
         if (this.config.save()) return;
 

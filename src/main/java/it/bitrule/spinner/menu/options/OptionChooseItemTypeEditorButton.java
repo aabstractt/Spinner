@@ -12,7 +12,7 @@ import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketProductUpdateEvent;
-import it.bitrule.spinner.product.ProductTracker;
+import it.bitrule.spinner.product.Product;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NonNull;
@@ -40,13 +40,9 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
     public final static @NonNull Map<String, Integer> TYPE_SELECTION = new HashMap<>();
 
     /**
-     * The unique identifier of the product
-     */
-    private final @NonNull UUID productId;
-    /**
      * The tracker of the market item
      */
-    private final @NonNull ProductTracker tracker;
+    private final @NonNull Product product;
     /**
      * The output item types
      */
@@ -65,7 +61,7 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
                         this.outputItemTypes,
                         TYPE_SELECTION.getOrDefault(
                                 player.getLoginChainData().getXUID(),
-                                Optional.ofNullable(this.tracker.getItemTypeKey())
+                                Optional.ofNullable(this.product.getItemTypeKey())
                                         .map(this.outputItemTypes::indexOf)
                                         .orElse(0)
                         )
@@ -93,11 +89,11 @@ public final class OptionChooseItemTypeEditorButton implements Button, ButtonCli
 
         try {
             String selectedTypeKey = this.outputItemTypes.get(selectedType);
-            if (Objects.equals(selectedTypeKey, this.tracker.getItemTypeKey())) return true;
+            if (Objects.equals(selectedTypeKey, this.product.getItemTypeKey())) return true;
 
-            this.tracker.setItemTypeKey(selectedTypeKey);
+            this.product.setItemTypeKey(selectedTypeKey);
 
-            new MarketProductUpdateEvent(source, this.productId).call();
+            new MarketProductUpdateEvent(source, this.product.getUniqueId()).call();
         } catch (Exception e) {
             source.kick(TextFormat.RED + "An error occurred while setting the item type identifier");
         }

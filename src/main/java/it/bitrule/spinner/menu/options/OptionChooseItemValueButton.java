@@ -16,26 +16,21 @@ import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketStartEditProductEvent;
-import it.bitrule.spinner.product.ProductTracker;
+import it.bitrule.spinner.product.Product;
 import it.bitrule.spuffer.OutputItem;
 import it.bitrule.spuffer.SearchItemTypeValuesEvent;
 import lombok.Data;
 import lombok.NonNull;
 
-import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Data
 public final class OptionChooseItemValueButton implements Button, ButtonClickable {
 
     /**
-     * The unique identifier of the product
-     */
-    private final @NonNull UUID productId;
-    /**
      * The tracker of the product
      */
-    private final @NonNull ProductTracker tracker;
+    private final @NonNull Product product;
     /**
      * The slot of the button
      */
@@ -51,9 +46,9 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
     public boolean onClick(@NonNull MenuViewer viewer, @NonNull InventoryClickEvent ev) {
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
-        if (this.tracker.getItemTypeKey() == null) return true;
+        if (this.product.getItemTypeKey() == null) return true;
 
-        SearchItemTypeValuesEvent event = new SearchItemTypeValuesEvent(this.tracker.getItemTypeKey());
+        SearchItemTypeValuesEvent event = new SearchItemTypeValuesEvent(this.product.getItemTypeKey());
         event.call();
 
         if (event.getOutputs().isEmpty()) return true;
@@ -68,8 +63,8 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
             }
 
             defaultInventoryMenu.addButton(new OptionOutputSelectorButton(
-                    this.productId,
-                    this.tracker,
+                    this.product.getUniqueId(),
+                    this.product,
                     outputItem ,
                     event.getAllowedAmount(),
                     slotCounter.get()
@@ -80,7 +75,7 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
                 Spinner.getSlotAtRow(5, 4),
                 new ItemBed(DyeColor.RED.getWoolData())
                         .setCustomName(TextFormat.colorize("&r&c&lBack")),
-                player -> new MarketStartEditProductEvent(player, this.productId).call()
+                player -> new MarketStartEditProductEvent(player, this.product.getUniqueId()).call()
         ));
 
         defaultInventoryMenu.open(source, 1);

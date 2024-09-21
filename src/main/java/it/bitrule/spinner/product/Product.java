@@ -1,69 +1,61 @@
 package it.bitrule.spinner.product;
 
-import cn.nukkit.item.Item;
-import cn.nukkit.item.enchantment.Enchantment;
-import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
-import it.bitrule.spuffer.ResolverItemTypeEvent;
-import lombok.Data;
-import lombok.NonNull;
+import java.util.*;
+
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import lombok.Data;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 
-@Data
-public final class Product {
+@RequiredArgsConstructor @Data
+public class Product {
 
     /**
-     * The unique id of this market item
+     * The unique id of this product
      */
     private final @NonNull UUID uniqueId;
     /**
-     * The tracker of this market item
+     * The product info of this product
      */
-    private final @NonNull ProductTracker tracker;
-    /**
-     * The item id of this market item
-     */
-    private final int itemId;
-    /**
-     * The item meta of this market item
-     */
-    private final int itemMeta;
-    /**
-     * The item count of this market item
-     */
-    private final int itemCount;
-    /**
-     * The item name of this market item
-     */
-    private final @NonNull Map<Integer, Integer> itemEnchantments;
+    private final @NonNull ProductInfo productInfo;
 
     /**
-     * The options editor menu for this market item
+     * The category of the product
      */
-    private @Nullable MarketProductOptionsEditorMenu optionsEditorMenu;
+    private @Nullable String category = null;
 
     /**
-     * Adapt the fields to a nukkit item
-     * @return the nukkit item
+     * The key of the item type of this product
      */
-    public @NonNull Item toNukkitItem() {
-        Item item = Item.get(this.itemId, this.itemMeta, this.itemCount);
+    private @Nullable String itemTypeKey = null;
+    /**
+     * The values of the item type of this product
+     * We allow many values because if is a type of 'Custom Enchants' we can have many values
+     */
+    private final @NonNull List<String> itemTypeValues = new ArrayList<>();
+    /**
+     * The cost in points of this product
+     * If the cost is -1, the item is not buyable
+     */
+    private int cost = -1;
+    /**
+     * The slot of this product
+     */
+    private int slot = -1;
 
-        for (Map.Entry<Integer, Integer> entry : this.itemEnchantments.entrySet()) {
-            item.addEnchantment(Enchantment.getEnchantment(entry.getKey()).setLevel(entry.getValue()));
-        }
-
-        String itemTypeKey = this.tracker.getItemTypeKey();
-        if (itemTypeKey == null) return item;
-
-        ResolverItemTypeEvent event = new ResolverItemTypeEvent(itemTypeKey);
-        event.setOutput(item);
-
-        event.call();
-
-        return Optional.ofNullable(event.getOutput()).orElse(item);
+    /**
+     * This method is used to serialize the tracker
+     * @return The serialized tracker
+     */
+    public @NonNull Map<String, Object> serialize() {
+        return Map.of(
+                "type-key", Objects.requireNonNullElse(this.itemTypeKey, ""),
+                "type-values", this.itemTypeValues,
+                "cost", this.cost,
+                "slot", this.slot,
+                "category", Objects.requireNonNullElse(this.category, ""),
+                "info", this.productInfo.serialize()
+        );
     }
 }

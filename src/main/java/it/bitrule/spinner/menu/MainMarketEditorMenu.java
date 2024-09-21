@@ -54,12 +54,16 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
 
             AtomicInteger slotCounter = new AtomicInteger(0);
             for (Product product : searchProductsEvent.getResults()) {
-                int sourceSlot = product.getTracker().getSlot();
+                int sourceSlot = product.getSlot();
                 if (sourceSlot != -1) slotCounter.set(sourceSlot);
 
                 slotCounter.set(MarketCategorySelectorMenu.adaptSlot(this, slotCounter.get()));
 
-                this.addButton(new MarketItemEditorButton(product.getUniqueId(), product.toNukkitItem(), slotCounter.getAndIncrement()));
+                this.addButton(new MarketItemEditorButton(
+                        product.getUniqueId(),
+                        product.getProductInfo().toNukkitItem(product.getItemTypeKey()),
+                        slotCounter.getAndIncrement()
+                ));
             }
         });
     }

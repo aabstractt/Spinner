@@ -6,6 +6,7 @@ import cn.nukkit.item.enchantment.Enchantment;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.product.Product;
+import it.bitrule.spinner.product.ProductInfo;
 import it.bitrule.spinner.menu.options.OptionChooseItemTypeEditorButton;
 import it.bitrule.spinner.menu.options.OptionChooseItemValueButton;
 import it.bitrule.spinner.menu.options.OptionPriceEditorButton;
@@ -39,14 +40,12 @@ public final class MarketProductOptionsEditorMenu extends InventoryMenu {
             this.addButton(new OptionPriceEditorButton(Spinner.getSlotAtRow(2, 3)));
 
             this.addButton(new OptionChooseItemTypeEditorButton(
-                    product.getUniqueId(),
-                    product.getTracker(),
+                    product,
                     event.getResults(),
                     Spinner.getSlotAtRow(2, 5)
             ));
             this.addButton(new OptionChooseItemValueButton(
-                    product.getUniqueId(),
-                    product.getTracker(),
+                    product,
                     Spinner.getSlotAtRow(3, 4)
             ));
         });
