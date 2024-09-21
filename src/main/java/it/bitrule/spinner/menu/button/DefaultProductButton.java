@@ -37,7 +37,14 @@ public final class DefaultProductButton implements Button, ButtonClickable {
     public @NonNull Item toNukkitItem(@NonNull Player player) {
         int cost = this.product.getProductOptions().getCost();
 
+        Item item = this.product.toNukkitItem();
+        if (this.product.getDisplayName() != null) {
+            item.setCustomName(TextFormat.colorize("&r" + this.product.getDisplayName()));
+        }
+
         List<String> lore = new ArrayList<>(this.product.getLore());
+        if (lore.isEmpty()) lore = new ArrayList<>(Arrays.asList(item.getLore()));
+
         lore.addAll(Arrays.asList(
                 TextFormat.GRAY.toString(),
                 TextFormat.colorize("&r&u&lPrice&r: &r&7" + (cost > 0 ? cost + "$" : TextFormat.GREEN + TextFormat.BOLD.toString() + "FREE")),
@@ -49,9 +56,8 @@ public final class DefaultProductButton implements Button, ButtonClickable {
         } else {
             lore.add(TextFormat.colorize("&r&cYou can't purchase this product"));
         }
-        return this.product.toNukkitItem()
-                .setCustomName(TextFormat.colorize("&r" + this.product.getDisplayName()))
-                .setLore(lore.toArray(new String[0]));
+
+        return item.setLore(lore.toArray(new String[0]));
     }
 
     @Override
