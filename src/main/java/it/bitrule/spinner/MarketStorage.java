@@ -3,8 +3,8 @@ package it.bitrule.spinner;
 import cn.nukkit.plugin.PluginBase;
 import cn.nukkit.utils.Config;
 import cn.nukkit.utils.ConfigSection;
-import it.bitrule.spinner.product.ProductInfo;
 import it.bitrule.spinner.product.Product;
+import it.bitrule.spinner.product.ProductOptions;
 import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
 import lombok.Getter;
 import lombok.NonNull;
@@ -50,38 +50,40 @@ public final class MarketStorage {
             ConfigSection mainSection = productsSection.getSection(key);
             if (mainSection == null) continue;
 
-            ConfigSection itemSection = mainSection.getSection("item");
-            if (itemSection == null) continue;
+            ConfigSection optionsSection = mainSection.getSection("item");
+            if (optionsSection == null) continue;
 
-            ProductInfo productInfo = new ProductInfo(
-                    itemSection.getInt("id"),
-                    itemSection.getInt("meta"),
-                    itemSection.getInt("count"),
-                    itemSection.get("enchantments", new HashMap<>())
-            );
-            Product product = new Product(UUID.fromString(key), productInfo);
-            product.setSlot(mainSection.getInt("slot"));
-            product.setCost(mainSection.getInt("cost"));
+            ProductOptions productOptions = new ProductOptions();
+            productOptions.setSlot(mainSection.getInt("slot"));
+            productOptions.setCost(mainSection.getInt("cost"));
 
-            product.setCategory(Optional.ofNullable(mainSection.getString("category"))
+            productOptions.setCategory(Optional.ofNullable(mainSection.getString("category"))
                     .filter(string -> !string.isEmpty())
                     .orElse(null)
             );
-            product.setItemTypeKey(Optional.ofNullable(mainSection.getString("type-key"))
+            productOptions.setItemTypeKey(Optional.ofNullable(mainSection.getString("type-key"))
                     .filter(string -> !string.isEmpty())
                     .orElse(null)
             );
-            product.getItemTypeValues().addAll(mainSection.getStringList("type-values"));
+            productOptions.getItemTypeValues().addAll(mainSection.getStringList("type-values"));
+
+            Product product = new Product(
+                    UUID.fromString(key),
+                    productOptions,
+                    mainSection.getInt("id"),
+                    mainSection.getInt("meta"),
+                    mainSection.getInt("count"),
+                    mainSection.get("enchantments", new HashMap<>())
+            );
+            product.setOptionsEditorMenu(MarketProductOptionsEditorMenu.empty(product));
 
             this.products.add(product);
-
-            productInfo.setOptionsEditorMenu(MarketProductOptionsEditorMenu.empty(product));
         }
     }
 
     /**
-     * This method is used to save a market item
-     * @param product This is the market item to save
+     * This method is used to save a product
+     * @param product This is the product to save
      */
     public void save(@NonNull Product product) {
         if (this.config == null) {
@@ -92,24 +94,24 @@ public final class MarketStorage {
 
         if (this.config.save()) return;
 
-        throw new IllegalStateException("An error occurred while saving the market item!");
+        throw new IllegalStateException("An error occurred while saving the product!");
     }
 
     /**
-     * This method is used to delete a market item
-     * @param marketItemUniqueId This is the unique id of the market item to delete
+     * This method is used to delete a product
+     * @param productId This is the unique id of the product to delete
      */
-    public void delete(@NonNull UUID marketItemUniqueId) {
+    public void delete(@NonNull UUID productId) {
         if (this.config == null) {
             throw new IllegalStateException("Market items are not loaded!");
         }
 
-        this.config.remove("products." + marketItemUniqueId);
+        this.config.remove("products." + productId);
         if (this.config.save()) return;
 
-        this.products.removeIf(marketItem -> marketItem.getUniqueId().equals(marketItemUniqueId));
+        this.products.removeIf(product -> product.getUniqueId().equals(productId));
 
-        throw new IllegalStateException("An error occurred while deleting the market item!");
+        throw new IllegalStateException("An error occurred while deleting the product!");
     }
 
     /**

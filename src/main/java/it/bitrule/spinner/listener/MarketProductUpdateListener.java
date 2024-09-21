@@ -4,6 +4,7 @@ import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
 import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.event.MarketProductUpdateEvent;
+import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
@@ -24,8 +25,7 @@ public final class MarketProductUpdateListener implements Listener {
                 .ifPresent(product -> {
 //                    Optional.ofNullable(product.getProductInfo().getOptionsEditorMenu()).ifPresent(menu -> menu.adjustIntern(product));
 
-                    System.out.println("Product updated: " + product.getUniqueId());
-//                    Promise.runAsync(() -> this.storage.save(product));
+                    Promise.runAsync(() -> this.storage.save(product));
                 });
     }
 }

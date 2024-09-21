@@ -46,16 +46,19 @@ public final class MarketProductOptionsEditorMenu extends InventoryMenu {
             this.addButton(new OptionPriceEditorButton(Spinner.getSlotAtRow(1, 4)));
 
             this.addButton(new OptionChooseItemTypeButton(
-                    product,
+                    product.getUniqueId(),
+                    product.getProductOptions(),
                     searchItemTypesEvent.getResults(),
                     Spinner.getSlotAtRow(2, 3)
             ));
             this.addButton(new OptionChooseItemValueButton(
-                    product,
+                    product.getUniqueId(),
+                    product.getProductOptions(),
                     Spinner.getSlotAtRow(2, 5)
             ));
             this.addButton(new OptionChooseCategoryButton(
-                    product,
+                    product.getUniqueId(),
+                    product.getProductOptions(),
                     new ArrayList<>(searchCategoriesEvent.getResults().keySet()),
                     Spinner.getSlotAtRow(3, 4)
             ));

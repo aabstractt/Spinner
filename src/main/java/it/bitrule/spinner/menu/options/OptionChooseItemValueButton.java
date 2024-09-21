@@ -16,21 +16,26 @@ import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketStartEditProductEvent;
-import it.bitrule.spinner.product.Product;
+import it.bitrule.spinner.product.ProductOptions;
 import it.bitrule.spuffer.OutputItem;
 import it.bitrule.spuffer.SearchItemTypeValuesEvent;
 import lombok.Data;
 import lombok.NonNull;
 
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Data
 public final class OptionChooseItemValueButton implements Button, ButtonClickable {
 
     /**
-     * The tracker of the product
+     * The id of the product
      */
-    private final @NonNull Product product;
+    private final @NonNull UUID productId;
+    /**
+     * The options of the product
+     */
+    private final @NonNull ProductOptions productOptions;
     /**
      * The slot of the button
      */
@@ -46,12 +51,11 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
     public boolean onClick(@NonNull MenuViewer viewer, @NonNull InventoryClickEvent ev) {
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
-        if (this.product.getItemTypeKey() == null) return true;
+        if (this.productOptions.getItemTypeKey() == null) return true;
 
-        SearchItemTypeValuesEvent event = new SearchItemTypeValuesEvent(this.product.getItemTypeKey());
+        SearchItemTypeValuesEvent event = new SearchItemTypeValuesEvent(this.productOptions.getItemTypeKey());
         event.call();
 
-        int maxAmountAllowed = event.getAllowedAmount();
         if (event.getOutputs().isEmpty()) return true;
 
         DefaultInventoryMenu defaultInventoryMenu = new DefaultInventoryMenu(InventoryType.DOUBLE_CHEST, "Output Selector");
@@ -64,15 +68,8 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
             }
 
             defaultInventoryMenu.addButton(new OptionOutputSelectorButton(
-                    identifier -> {
-                        if (this.product.getItemTypeValues().remove(identifier)) {
-                            return maxAmountAllowed == -1 || this.product.getItemTypeValues().size() < maxAmountAllowed;
-                        }
-
-                        return this.product.getItemTypeValues().add(identifier);
-                    },
-                    identifier -> this.product.getItemTypeValues().contains(identifier),
-                    this.product.getUniqueId(),
+                    this.productId,
+                    this.productOptions,
                     outputItem ,
                     event.getAllowedAmount(),
                     slotCounter.get()
@@ -83,7 +80,7 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
                 Spinner.getSlotAtRow(5, 4),
                 new ItemBed(DyeColor.RED.getWoolData())
                         .setCustomName(TextFormat.colorize("&r&c&lBack")),
-                player -> new MarketStartEditProductEvent(player, this.product.getUniqueId()).call()
+                player -> new MarketStartEditProductEvent(player, this.productId).call()
         ));
 
         defaultInventoryMenu.open(source, 1);

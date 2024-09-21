@@ -3,6 +3,7 @@ package it.bitrule.spinner.event;
 import cn.nukkit.event.Event;
 import cn.nukkit.event.HandlerList;
 import it.bitrule.spinner.product.Product;
+import it.bitrule.spinner.product.ProductOptions;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

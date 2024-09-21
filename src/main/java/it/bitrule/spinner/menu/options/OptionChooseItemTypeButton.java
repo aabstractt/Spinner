@@ -12,7 +12,8 @@ import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.Spinner;
-import it.bitrule.spinner.product.Product;
+import it.bitrule.spinner.event.MarketProductUpdateEvent;
+import it.bitrule.spinner.product.ProductOptions;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NonNull;
@@ -39,9 +40,13 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
     public final static @NonNull Map<String, Integer> TYPE_SELECTION = new HashMap<>();
 
     /**
+     * The id of the product
+     */
+    private final @NonNull UUID productId;
+    /**
      * The tracker of the market item
      */
-    private final @NonNull Product product;
+    private final @NonNull ProductOptions productOptions;
     /**
      * The output item types
      */
@@ -60,7 +65,7 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
                         this.outputItemTypes,
                         TYPE_SELECTION.getOrDefault(
                                 player.getLoginChainData().getXUID(),
-                                Optional.ofNullable(this.product.getItemTypeKey())
+                                Optional.ofNullable(this.productOptions.getItemTypeKey())
                                         .map(this.outputItemTypes::indexOf)
                                         .orElse(0)
                         )
@@ -91,10 +96,10 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
 
         try {
             String selectedTypeKey = this.outputItemTypes.get(selectedType);
-            if (Objects.equals(selectedTypeKey, this.product.getItemTypeKey())) return true;
+            if (Objects.equals(selectedTypeKey, this.productOptions.getItemTypeKey())) return true;
 
             System.out.println("Setting item type key to " + selectedTypeKey);
-            this.product.setItemTypeKey(selectedTypeKey);
+            this.productOptions.setItemTypeKey(selectedTypeKey);
 
             System.out.println("Calling MarketProductUpdateEvent");
 
@@ -108,7 +113,7 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
                     3
             );
 
-//            new MarketProductUpdateEvent(source, this.product.getUniqueId()).call();
+            new MarketProductUpdateEvent(source, this.productId).call();
         } catch (Exception e) {
             source.kick(TextFormat.RED + "An error occurred while setting the item type identifier");
         }
