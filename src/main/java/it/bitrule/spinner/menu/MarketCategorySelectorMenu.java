@@ -4,8 +4,10 @@ import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
-import it.bitrule.spinner.event.MarketSearchProductsEvent;
-import lombok.NonNull;
+import it.bitrule.spinner.Spinner;
+import it.bitrule.spinner.category.Category;
+import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
+import it.bitrule.spinner.menu.button.DefaultCategoryButton;
 
 public final class MarketCategorySelectorMenu extends InventoryMenu {
 
@@ -13,43 +15,24 @@ public final class MarketCategorySelectorMenu extends InventoryMenu {
         super(InventoryType.DOUBLE_CHEST, "Black Market");
     }
 
-    public void update() {
-        MarketSearchProductsEvent ev = new MarketSearchProductsEvent();
+    public void adjustIntern() {
+        MarketSearchCategoriesEvent ev = new MarketSearchCategoriesEvent();
         ev.call();
 
         this.refresh(() -> {
-            // TODO: Fill with the item specified at config
+            for (Category category : ev.getResults()) {
+                this.addButton(new DefaultCategoryButton(
+                        category,
+                        category.getSlot() != -1 ? category.getSlot() : Spinner.safeSlot(this, 10)
+                ));
+            }
 
-            // TODO: Filter all products by category so only retrieve one product per category
+            Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
+            sorroundItem.setCustomName(" ");
+            sorroundItem.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_PROTECTION_ALL).setLevel(1));
 
+            InventoryMenu.fillInventory(this, sorroundItem);
         });
     }
 
-    /**
-     * Applies the adjustments to the inventory.
-     * Both GUIs use the same adjustments.
-     *
-     * @param inventoryMenu the inventory to adjust
-     */
-    public static void adjustIntern(InventoryMenu inventoryMenu) {
-        Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
-        sorroundItem.setCustomName(" ");
-        sorroundItem.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_PROTECTION_ALL).setLevel(1));
-
-        surroundInventory(inventoryMenu, sorroundItem);
-    }
-
-    /**
-     * Adapts the slot to the next available slot.
-     * @param inventoryMenu the inventory to adjust
-     * @param expectedSlot the expected slot
-     * @return the next available slot
-     */
-    public static int adaptSlot(@NonNull InventoryMenu inventoryMenu, int expectedSlot) {
-        while (inventoryMenu.getButtonBySlot(expectedSlot) != null) {
-            expectedSlot++;
-        }
-
-        return expectedSlot;
-    }
 }

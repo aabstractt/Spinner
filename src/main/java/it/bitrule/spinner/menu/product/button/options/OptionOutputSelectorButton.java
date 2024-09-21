@@ -1,4 +1,4 @@
-package it.bitrule.spinner.menu.options;
+package it.bitrule.spinner.menu.product.button.options;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;

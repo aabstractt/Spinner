@@ -2,12 +2,13 @@ package it.bitrule.spinner.product;
 
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
-import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
+import it.bitrule.spinner.menu.product.MarketProductOptionsEditorMenu;
 import it.bitrule.spuffer.ResolverItemTypeEvent;
 import lombok.Data;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -23,6 +24,14 @@ public final class Product {
      * The options of this product
      */
     private final @NonNull ProductOptions productOptions;
+    /**
+     * The display name of this product
+     */
+    private final @Nullable String displayName;
+    /**
+     * The lore of this product
+     */
+    private final @NonNull List<String> lore;
     /**
      * The item id of this product
      */
@@ -59,7 +68,7 @@ public final class Product {
         String itemTypeKey = this.productOptions.getItemTypeKey();
         if (itemTypeKey == null) return item;
 
-        ResolverItemTypeEvent event = new ResolverItemTypeEvent(itemTypeKey);
+        ResolverItemTypeEvent event = new ResolverItemTypeEvent(itemTypeKey, this.productOptions.getItemTypeValues());
         event.setOutput(item);
 
         event.call();

@@ -2,11 +2,17 @@ package it.bitrule.spinner.listener;
 
 import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
+import cn.nukkit.item.Item;
+import cn.nukkit.item.enchantment.Enchantment;
 import it.bitrule.spinner.MarketStorage;
-import it.bitrule.spinner.event.MarketCreateCategoryEvent;
+import it.bitrule.spinner.category.Category;
+import it.bitrule.spinner.event.category.MarketCreateCategoryEvent;
+import it.bitrule.spinner.product.Product;
 import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+
+import java.util.Optional;
 
 @RequiredArgsConstructor
 public final class MarketCreateCategoryListener implements Listener {
@@ -18,15 +24,35 @@ public final class MarketCreateCategoryListener implements Listener {
 
     @EventHandler
     public void onMarketCreateCategoryEvent(@NonNull MarketCreateCategoryEvent ev) {
-        ev.setCancelled(this.storage.getCategories().keySet()
-                .stream()
-                .anyMatch(categoryName -> categoryName.equalsIgnoreCase(ev.getName()))
+        ev.setCancelled(this.storage.getCategories().stream()
+                .anyMatch(category -> category.getName().equalsIgnoreCase(ev.getName()))
         );
 
         if (ev.isCancelled()) return;
 
-        this.storage.getCategories().put(ev.getName(), -1);
+        Item item = ev.getItem();
+        if (item.isNull()) {
+            ev.setCancelled(true);
 
-        Promise.runAsync(this.storage::saveCategories);
+            return;
+        }
+
+        Category category = new Category(ev.getName());
+        category.setItemId(item.getId());
+        category.setItemMeta(item.getDamage());
+        category.setItemCount(item.getCount());
+
+        for (Enchantment enchantment : item.getEnchantments()) {
+            category.getItemEnchantments().put(enchantment.getId(), enchantment.getLevel());
+        }
+
+        Promise.runAsync(() -> this.storage.saveCategory(category));
+
+        this.storage.getCategories().add(category);
+
+        for (Product product : this.storage.getProducts()) {
+            Optional.ofNullable(product.getOptionsEditorMenu())
+                    .ifPresent(optionsEditorMenu -> optionsEditorMenu.adjustIntern(product));
+        }
     }
 }

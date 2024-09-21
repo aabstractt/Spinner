@@ -1,4 +1,4 @@
-package it.bitrule.spinner.menu.button;
+package it.bitrule.spinner.menu.product.button;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
@@ -20,10 +20,19 @@ import lombok.RequiredArgsConstructor;
 import java.util.UUID;
 
 @RequiredArgsConstructor @Getter
-public final class MarketItemEditorButton implements Button, ButtonDroppable, ButtonClickable {
+public final class MarketProductEditorButton implements Button, ButtonDroppable, ButtonClickable {
 
-    private final @NonNull UUID itemId;
+    /**
+     * The id of the product
+     */
+    private final @NonNull UUID productId;
+    /**
+     * The item that represents the product
+     */
     private final @NonNull Item item;
+    /**
+     * The slot of the button
+     */
     private final int slot;
 
     @Override
@@ -36,7 +45,7 @@ public final class MarketItemEditorButton implements Button, ButtonDroppable, Bu
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
 
-        MarketStartEditProductEvent event = new MarketStartEditProductEvent(source, this.itemId);
+        MarketStartEditProductEvent event = new MarketStartEditProductEvent(source, this.productId);
         Server.getInstance().getPluginManager().callEvent(event);
 
         return true;
@@ -53,7 +62,7 @@ public final class MarketItemEditorButton implements Button, ButtonDroppable, Bu
         InventoryMenu inventoryMenu = currentSessionMenu.getInventoryMenu();
         if (!(inventoryMenu instanceof MainMarketEditorMenu)) return false;
 
-        MarketRemoveProductEvent event = new MarketRemoveProductEvent(source, this.itemId);
+        MarketRemoveProductEvent event = new MarketRemoveProductEvent(source, this.productId);
         event.call();
 
         if (event.isCancelled()) return false;
