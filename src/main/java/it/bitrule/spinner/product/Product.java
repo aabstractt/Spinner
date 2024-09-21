@@ -2,7 +2,7 @@ package it.bitrule.spinner.product;
 
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
-import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
+import it.bitrule.spinner.menu.product.MarketProductOptionsEditorMenu;
 import it.bitrule.spuffer.ResolverItemTypeEvent;
 import lombok.Data;
 import lombok.NonNull;

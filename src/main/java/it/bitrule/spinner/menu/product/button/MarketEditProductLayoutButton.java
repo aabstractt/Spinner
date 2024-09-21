@@ -1,4 +1,4 @@
-package it.bitrule.spinner.menu.button;
+package it.bitrule.spinner.menu.product.button;
 
 import cn.nukkit.Player;
 import cn.nukkit.block.BlockRedstoneTorch;
@@ -8,8 +8,8 @@ import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
-import it.bitrule.spinner.menu.EditProductLayoutMenu;
-import it.bitrule.spinner.menu.button.options.OptionChooseItemTypeButton;
+import it.bitrule.spinner.menu.product.EditProductLayoutMenu;
+import it.bitrule.spinner.menu.product.button.options.OptionChooseItemTypeButton;
 import lombok.Data;
 import lombok.NonNull;
 

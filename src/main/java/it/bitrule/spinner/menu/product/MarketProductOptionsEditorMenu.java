@@ -1,4 +1,4 @@
-package it.bitrule.spinner.menu;
+package it.bitrule.spinner.menu.product;
 
 import cn.nukkit.Player;
 import cn.nukkit.inventory.InventoryType;
@@ -10,12 +10,12 @@ import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
-import it.bitrule.spinner.menu.button.MarketEditProductLayoutButton;
-import it.bitrule.spinner.menu.button.options.OptionChooseCategoryButton;
+import it.bitrule.spinner.menu.product.button.MarketEditProductLayoutButton;
+import it.bitrule.spinner.menu.product.button.options.OptionChooseCategoryButton;
 import it.bitrule.spinner.product.Product;
-import it.bitrule.spinner.menu.button.options.OptionChooseItemTypeButton;
-import it.bitrule.spinner.menu.button.options.OptionChooseItemValueButton;
-import it.bitrule.spinner.menu.button.options.OptionPriceEditorButton;
+import it.bitrule.spinner.menu.product.button.options.OptionChooseItemTypeButton;
+import it.bitrule.spinner.menu.product.button.options.OptionChooseItemValueButton;
+import it.bitrule.spinner.menu.product.button.options.OptionPriceEditorButton;
 import it.bitrule.spuffer.SearchItemTypesEvent;
 import lombok.NonNull;
 

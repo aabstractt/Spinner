@@ -1,4 +1,4 @@
-package it.bitrule.spinner.menu.button.options;
+package it.bitrule.spinner.menu.product.button.options;
 
 import cn.nukkit.Player;
 import cn.nukkit.inventory.InventoryType;

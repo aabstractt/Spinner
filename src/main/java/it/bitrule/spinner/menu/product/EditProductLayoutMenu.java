@@ -1,4 +1,4 @@
-package it.bitrule.spinner.menu;
+package it.bitrule.spinner.menu.product;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
@@ -17,7 +17,7 @@ import it.bitrule.menuapi.object.viewer.SessionMenu;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketProductUpdateEvent;
 import it.bitrule.spinner.event.MarketSearchProductsEvent;
-import it.bitrule.spinner.menu.button.EmptyProductLayoutButton;
+import it.bitrule.spinner.menu.product.button.EmptyProductLayoutButton;
 import it.bitrule.spinner.product.Product;
 import lombok.NonNull;
 
