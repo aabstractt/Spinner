@@ -14,7 +14,7 @@ import lombok.RequiredArgsConstructor;
 public final class MarketRemoveProductListener implements Listener {
 
     /**
-     * This is the storage of the market items
+     * This is the storage of the market
      */
     private final @NonNull MarketStorage storage;
 

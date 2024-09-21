@@ -58,7 +58,7 @@ public final class MarketItemEditorButton implements Button, ButtonDroppable, Bu
 
         if (event.isCancelled()) return false;
 
-        ((MainMarketEditorMenu) inventoryMenu).update();
+        ((MainMarketEditorMenu) inventoryMenu).adjustIntern();
 
         Server.getInstance().getScheduler().scheduleTask(() -> inventoryMenu.open(source, 1));
 

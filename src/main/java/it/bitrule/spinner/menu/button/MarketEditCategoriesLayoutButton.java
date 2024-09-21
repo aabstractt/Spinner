@@ -8,10 +8,10 @@ import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
+import it.bitrule.spinner.menu.MarketCategoryLayoutEditorMenu;
 import lombok.Data;
 import lombok.NonNull;
 
-import java.util.List;
 
 @Data
 public final class MarketEditCategoriesLayoutButton implements Button, ButtonClickable {
@@ -24,10 +24,6 @@ public final class MarketEditCategoriesLayoutButton implements Button, ButtonCli
             "&a- &fLeft Click: &aStart Editing"
     };
 
-    /**
-     * The categories of the market
-     */
-    private final @NonNull List<String> categories;
     /**
      * The slot of the button
      */
@@ -45,7 +41,10 @@ public final class MarketEditCategoriesLayoutButton implements Button, ButtonCli
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
 
-        // Open the layout editor
+        MarketCategoryLayoutEditorMenu layoutEditor = new MarketCategoryLayoutEditorMenu();
+        layoutEditor.adjustIntern();
+
+        layoutEditor.open(source, 1);
 
         return true;
     }

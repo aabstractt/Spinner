@@ -16,7 +16,7 @@ import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketStartEditProductEvent;
-import it.bitrule.spinner.product.ProductTracker;
+import it.bitrule.spinner.product.ProductOptions;
 import it.bitrule.spuffer.OutputItem;
 import it.bitrule.spuffer.SearchItemTypeValuesEvent;
 import lombok.Data;
@@ -29,13 +29,13 @@ import java.util.concurrent.atomic.AtomicInteger;
 public final class OptionChooseItemValueButton implements Button, ButtonClickable {
 
     /**
-     * The unique identifier of the product
+     * The id of the product
      */
     private final @NonNull UUID productId;
     /**
-     * The tracker of the product
+     * The options of the product
      */
-    private final @NonNull ProductTracker tracker;
+    private final @NonNull ProductOptions productOptions;
     /**
      * The slot of the button
      */
@@ -51,9 +51,9 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
     public boolean onClick(@NonNull MenuViewer viewer, @NonNull InventoryClickEvent ev) {
         Player source = viewer.toPlayer();
         if (source == null || !source.isOnline()) return false;
-        if (this.tracker.getItemTypeKey() == null) return true;
+        if (this.productOptions.getItemTypeKey() == null) return true;
 
-        SearchItemTypeValuesEvent event = new SearchItemTypeValuesEvent(this.tracker.getItemTypeKey());
+        SearchItemTypeValuesEvent event = new SearchItemTypeValuesEvent(this.productOptions.getItemTypeKey());
         event.call();
 
         if (event.getOutputs().isEmpty()) return true;
@@ -69,7 +69,7 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
 
             defaultInventoryMenu.addButton(new OptionOutputSelectorButton(
                     this.productId,
-                    this.tracker,
+                    this.productOptions,
                     outputItem ,
                     event.getAllowedAmount(),
                     slotCounter.get()

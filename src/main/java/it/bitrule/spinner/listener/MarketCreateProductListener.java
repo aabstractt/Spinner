@@ -10,8 +10,8 @@ import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketCreateProductEvent;
 import it.bitrule.spinner.product.Product;
-import it.bitrule.spinner.product.ProductTracker;
-import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
+import it.bitrule.spinner.product.ProductOptions;
+import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
 import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 public final class MarketCreateProductListener implements Listener {
 
     /**
-     * This is the storage of the market items
+     * This is the storage of the market
      */
     private final @NonNull MarketStorage storage;
 
@@ -41,7 +41,7 @@ public final class MarketCreateProductListener implements Listener {
 
         Product product = new Product(
                 UUID.randomUUID(),
-                new ProductTracker(),
+                new ProductOptions(),
                 item.getId(),
                 item.getDamage(),
                 item.getCount(),
@@ -53,12 +53,11 @@ public final class MarketCreateProductListener implements Listener {
                                 HashMap::new
                         ))
         );
-        product.setOptionsEditorMenu(MarketItemOptionsEditorMenu.empty(product));
+        product.setOptionsEditorMenu(MarketProductOptionsEditorMenu.empty(product));
 
         this.storage.getProducts().add(product);
+        Promise.runAsync(() -> this.storage.save(product));
 
         source.sendMessage(Spinner.marketPrefix() + TextFormat.GREEN + "Product successfully added to the market!");
-
-        Promise.runAsync(() -> this.storage.save(product));
     }
 }

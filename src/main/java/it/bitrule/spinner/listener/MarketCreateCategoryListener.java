@@ -11,6 +11,9 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public final class MarketCreateCategoryListener implements Listener {
 
+    /**
+     * This is the storage of the market
+     */
     private final @NonNull MarketStorage storage;
 
     @EventHandler

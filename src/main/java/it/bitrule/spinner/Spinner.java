@@ -26,19 +26,20 @@ public final class Spinner extends PluginBase {
 
         MarketStorage marketStorage = new MarketStorage();
 
+        this.getServer().getPluginManager().registerEvents(new MarketStartEditProductListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketProductUpdateListener(marketStorage), this);
+
+        this.getServer().getPluginManager().registerEvents(new MarketSearchCategoriesListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketCreateCategoryListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketSearchProductsListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketCreateProductListener(marketStorage), this);
+        this.getServer().getPluginManager().registerEvents(new MarketRemoveProductListener(marketStorage), this);
+
         try {
             marketStorage.loadAll(this);
         } catch (Exception e) {
             throw new RuntimeException("An error occurred while loading the market items", e);
         }
-
-        this.getServer().getPluginManager().registerEvents(new MarketStartEditProductListener(marketStorage), this);
-        this.getServer().getPluginManager().registerEvents(new MarketProductUpdateListener(marketStorage), this);
-
-        this.getServer().getPluginManager().registerEvents(new MarketRetrieveProductsListener(marketStorage), this);
-        this.getServer().getPluginManager().registerEvents(new MarketCreateCategoryListener(marketStorage), this);
-        this.getServer().getPluginManager().registerEvents(new MarketCreateProductListener(marketStorage), this);
-        this.getServer().getPluginManager().registerEvents(new MarketRemoveProductListener(marketStorage), this);
 
         MainCommand mainCommand = new MainCommand(
                 "spinner",

@@ -2,7 +2,7 @@ package it.bitrule.spinner.product;
 
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
-import it.bitrule.spinner.menu.MarketItemOptionsEditorMenu;
+import it.bitrule.spinner.menu.MarketProductOptionsEditorMenu;
 import it.bitrule.spuffer.ResolverItemTypeEvent;
 import lombok.Data;
 import lombok.NonNull;
@@ -16,34 +16,34 @@ import java.util.UUID;
 public final class Product {
 
     /**
-     * The unique id of this market item
+     * The unique id of this product
      */
     private final @NonNull UUID uniqueId;
     /**
-     * The tracker of this market item
+     * The options of this product
      */
-    private final @NonNull ProductTracker tracker;
+    private final @NonNull ProductOptions productOptions;
     /**
-     * The item id of this market item
+     * The item id of this product
      */
     private final int itemId;
     /**
-     * The item meta of this market item
+     * The item meta of this product
      */
     private final int itemMeta;
     /**
-     * The item count of this market item
+     * The item count of this product
      */
     private final int itemCount;
     /**
-     * The item name of this market item
+     * The item name of this product
      */
     private final @NonNull Map<Integer, Integer> itemEnchantments;
 
     /**
-     * The options editor menu for this market item
+     * The options editor menu for this product
      */
-    private @Nullable MarketItemOptionsEditorMenu optionsEditorMenu;
+    private @Nullable MarketProductOptionsEditorMenu optionsEditorMenu;
 
     /**
      * Adapt the fields to a nukkit item
@@ -56,7 +56,7 @@ public final class Product {
             item.addEnchantment(Enchantment.getEnchantment(entry.getKey()).setLevel(entry.getValue()));
         }
 
-        String itemTypeKey = this.tracker.getItemTypeKey();
+        String itemTypeKey = this.productOptions.getItemTypeKey();
         if (itemTypeKey == null) return item;
 
         ResolverItemTypeEvent event = new ResolverItemTypeEvent(itemTypeKey);
@@ -65,5 +65,19 @@ public final class Product {
         event.call();
 
         return Optional.ofNullable(event.getOutput()).orElse(item);
+    }
+
+    /**
+     * This method is used to serialize the product info
+     * @return The serialized product info
+     */
+    public @NonNull Map<String, Object> serialize() {
+        return Map.of(
+                "id", this.itemId,
+                "meta", this.itemMeta,
+                "count", this.itemCount,
+                "enchantments", this.itemEnchantments,
+                "options", this.productOptions.serialize()
+        );
     }
 }
