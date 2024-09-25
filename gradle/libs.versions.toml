@@ -14,7 +14,7 @@ gson = "com.google.code.gson:gson:2.10.1"
 jedis = "redis.clients:jedis:2.10.2"
 googleCollections = "com.google.collections:google-collections:1.0"
 apacheCommons = "org.apache.commons:commons-lang3:3.0"
-annotations = "org.jetbrains:annotations:24.0.1"
+annotations = "org.jetbrains:annotations:24.1.0"
 
 stray-server = { module = "it.bitrule.stray:server", version.ref = "stray" }
 stray-common = { module = "it.bitrule.stray:common", version.ref = "stray" }
