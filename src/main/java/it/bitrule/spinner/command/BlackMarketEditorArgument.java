@@ -31,7 +31,7 @@ public final class BlackMarketEditorArgument extends Argument {
         commandActor.toPlayer().ifPresentOrElse(
                 source -> {
                     MainMarketEditorMenu menu = new MainMarketEditorMenu();
-                    menu.adjustIntern();
+                    menu.adjustIntern(null);
 
                     menu.open(source, 1);
                 },

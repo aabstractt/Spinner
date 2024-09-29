@@ -21,6 +21,8 @@ public final class OptionPriceEditorButton implements Button, ButtonClickable {
 
     private final static @NonNull String[] LORE = new String[] {
             "&7Set the price of the product",
+            "&7",
+            "&u&lCurrent&r&7: &r&b<price>",
             "&a",
             "&a&lActions:&r",
             "&a- &fLeft Click: &aEdit Price"

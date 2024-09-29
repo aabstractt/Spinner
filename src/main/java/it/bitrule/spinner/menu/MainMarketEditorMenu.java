@@ -14,14 +14,12 @@ import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.event.MarketCreateProductEvent;
 import it.bitrule.spinner.event.MarketSearchCategoriesEvent;
 import it.bitrule.spinner.event.MarketSearchProductsEvent;
-import it.bitrule.spinner.menu.product.button.MarketEditCategoriesButton;
-import it.bitrule.spinner.menu.product.button.MarketEditCategoriesLayoutButton;
-import it.bitrule.spinner.menu.product.button.MarketEditProductLayoutButton;
+import it.bitrule.spinner.menu.product.button.*;
 import it.bitrule.spinner.menu.product.button.options.OptionChooseCategoryButton;
 import it.bitrule.spinner.menu.product.button.options.OptionChooseItemTypeButton;
 import it.bitrule.spinner.product.Product;
-import it.bitrule.spinner.menu.product.button.MarketProductEditorButton;
 import lombok.NonNull;
+import org.jetbrains.annotations.Nullable;
 
 public final class MainMarketEditorMenu extends InventoryMenu implements InventoryClickable, InventoryClosable {
 
@@ -36,7 +34,7 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
      * to get the latest products and categories
      * This will also add the buttons to create a new category and edit the layout
      */
-    public void adjustIntern() {
+    public void adjustIntern(@Nullable String categoryName) {
         MarketSearchProductsEvent searchProductsEvent = new MarketSearchProductsEvent();
         searchProductsEvent.call();
 
@@ -56,12 +54,22 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
             this.addButton(new MarketEditCategoriesLayoutButton(5));
 
             for (Product product : searchProductsEvent.getResults()) {
+                String productCategory = product.getProductOptions().getCategory();
+                if (productCategory != null && categoryName != null && !productCategory.equals(categoryName)) continue;
+
                 this.addButton(new MarketProductEditorButton(
                         product.getUniqueId(),
                         product.toNukkitItem(),
                         Spinner.safeSlot(this, 10)
                 ));
             }
+
+            this.addButton(new FilterProductsButton(
+                    searchCategoriesEvent.getResults().stream()
+                            .map(Category::getName)
+                            .toList(),
+                    Spinner.getSlotAtRow(5, 4)
+            ));
         });
     }
 
@@ -73,7 +81,7 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
         MarketCreateProductEvent event = new MarketCreateProductEvent(ev.getPlayer(), ev.getSourceItem());
         Server.getInstance().getPluginManager().callEvent(event);
 
-        this.adjustIntern();
+        this.adjustIntern(null);
     }
 
     @Override

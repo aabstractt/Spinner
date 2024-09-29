@@ -1,13 +1,16 @@
 package it.bitrule.spinner.menu.product.button;
 
 import cn.nukkit.Player;
+import cn.nukkit.Server;
 import cn.nukkit.block.BlockRedstoneTorch;
 import cn.nukkit.item.Item;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
+import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
+import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.menu.product.EditProductLayoutMenu;
 import it.bitrule.spinner.menu.product.button.options.OptionChooseItemTypeButton;
 import lombok.Data;
@@ -80,5 +83,24 @@ public final class MarketEditProductLayoutButton implements Button, ButtonClicka
         }
 
         return true;
+    }
+
+    @Override
+    public void onUpdateAfterClick(
+            @NonNull MenuViewer menuViewer,
+            @NonNull InventoryMenu inventoryMenu,
+            boolean clickCancelled,
+            int sot,
+            @NonNull InventoryClickEvent.ClickType clickType
+    ) {
+        Server.getInstance().getScheduler().scheduleDelayedTask(
+                Spinner.instance,
+                () -> Spinner.updateSlot(
+                        inventoryMenu,
+                        slot,
+                        this::toNukkitItem
+                ),
+                3
+        );
     }
 }
