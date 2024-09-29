@@ -3,6 +3,7 @@ package it.bitrule.spinner.menu.product.button.options;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.item.Item;
+import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
@@ -16,6 +17,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NonNull;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 
@@ -45,7 +48,16 @@ public final class OptionOutputSelectorButton implements Button, ButtonClickable
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        return (this.productOptions.getItemTypeValues().contains(this.outputItem.identifier()) ? this.outputItem.addedItem() : this.outputItem.defaultItem()).clone();
+        Item item = (this.productOptions.getItemTypeValues().contains(this.outputItem.identifier()) ? this.outputItem.addedItem() : this.outputItem.defaultItem()).clone();
+
+        List<String> lore = new ArrayList<>(List.of(item.getLore()));
+        lore.add(TextFormat.colorize("&7&l&c"));
+        lore.add(TextFormat.colorize("&a&lActions:&r"));
+        lore.add(TextFormat.colorize("&a- &fLeft Click: &aSelect Item"));
+
+        item.setLore(lore.toArray(new String[0]));
+
+        return item;
     }
 
     @Override

@@ -7,9 +7,7 @@ import lombok.Data;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 @Data
 public final class Category {
@@ -41,7 +39,7 @@ public final class Category {
     /**
      * The item name of this product
      */
-    private final @NonNull Map<Integer, Integer> itemEnchantments = new HashMap<>();
+    private final @NonNull List<Map<String, Integer>> itemEnchantments = new ArrayList<>();
 
     /**
      * Adapt the fields to a nukkit item
@@ -50,8 +48,8 @@ public final class Category {
     public @NonNull Item toNukkitItem() {
         Item item = Item.get(this.itemId, this.itemMeta, this.itemCount);
 
-        for (Map.Entry<Integer, Integer> entry : this.itemEnchantments.entrySet()) {
-            item.addEnchantment(Enchantment.getEnchantment(entry.getKey()).setLevel(entry.getValue()));
+        for (Map<String, Integer> enchantment : this.itemEnchantments) {
+            item.addEnchantment(Enchantment.getEnchantment(enchantment.get("id")).setLevel(enchantment.get("level")));
         }
 
         item.setCustomName(TextFormat.colorize("&r&9" + Objects.requireNonNullElse(this.displayName, this.name)));

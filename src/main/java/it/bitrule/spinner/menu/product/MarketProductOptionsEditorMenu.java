@@ -47,7 +47,11 @@ public final class MarketProductOptionsEditorMenu extends InventoryMenu implemen
 
             surroundInventory(this, sorroundItem);
 
-            this.addButton(new OptionPriceEditorButton(Spinner.getSlotAtRow(1, 4)));
+            this.addButton(new OptionPriceEditorButton(
+                    product.getUniqueId(),
+                    product.getProductOptions(),
+                    Spinner.getSlotAtRow(1, 4)
+            ));
 
             this.addButton(new OptionChooseItemTypeButton(
                     product.getUniqueId(),

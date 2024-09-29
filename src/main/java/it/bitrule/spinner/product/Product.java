@@ -8,10 +8,7 @@ import lombok.Data;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @Data
 public final class Product {
@@ -47,7 +44,7 @@ public final class Product {
     /**
      * The item name of this product
      */
-    private final @NonNull Map<Integer, Integer> itemEnchantments;
+    private final @NonNull List<Map<String, Integer>> itemEnchantments;
 
     /**
      * The options editor menu for this product
@@ -61,9 +58,11 @@ public final class Product {
     public @NonNull Item toNukkitItem() {
         Item item = Item.get(this.itemId, this.itemMeta, this.itemCount);
 
-        for (Map.Entry<Integer, Integer> entry : this.itemEnchantments.entrySet()) {
-            item.addEnchantment(Enchantment.getEnchantment(entry.getKey()).setLevel(entry.getValue()));
+        for (Map<String, Integer> enchantment : this.itemEnchantments) {
+            item.addEnchantment(Enchantment.getEnchantment(enchantment.get("id")).setLevel(enchantment.get("level")));
         }
+
+        item.setLore(this.lore.toArray(new String[0]));
 
         String itemTypeKey = this.productOptions.getItemTypeKey();
         if (itemTypeKey == null) return item;

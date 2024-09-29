@@ -4,7 +4,6 @@ import cn.nukkit.Player;
 import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
 import cn.nukkit.item.Item;
-import cn.nukkit.item.enchantment.Enchantment;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.Spinner;
@@ -48,12 +47,11 @@ public final class MarketCreateProductListener implements Listener {
                 item.getDamage(),
                 item.getCount(),
                 Arrays.stream(item.getEnchantments())
-                        .collect(Collectors.toMap(
-                                Enchantment::getId,
-                                Enchantment::getLevel,
-                                (a, b) -> a,
-                                HashMap::new
-                        ))
+                        .map(enchantment -> new HashMap<String, Integer>() {{
+                            put("id", enchantment.getId());
+                            put("level", enchantment.getLevel());
+                        }})
+                        .collect(Collectors.toList())
         );
         product.setOptionsEditorMenu(MarketProductOptionsEditorMenu.empty(product));
 

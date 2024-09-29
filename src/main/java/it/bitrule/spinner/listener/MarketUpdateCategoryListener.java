@@ -4,6 +4,7 @@ import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
+import com.google.common.collect.ImmutableMap;
 import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.event.category.MarketUpdateCategoryEvent;
@@ -41,7 +42,11 @@ public final class MarketUpdateCategoryListener implements Listener {
             category.getItemEnchantments().clear();
 
             for (Enchantment enchantment : item.getEnchantments()) {
-                category.getItemEnchantments().put(enchantment.getId(), enchantment.getLevel());
+                category.getItemEnchantments().add(ImmutableMap.<String, Integer>builder()
+                        .put("id", enchantment.getId())
+                        .put("level", enchantment.getLevel())
+                        .build()
+                );
             }
         }
 

@@ -28,6 +28,14 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Data
 public final class OptionChooseItemValueButton implements Button, ButtonClickable {
 
+    private final static @NonNull String[] LORE = new String[] {
+            "&7Choose an output item",
+            "&7that will be linked to this product",
+            "&a",
+            "&a&lActions:&r",
+            "&a- &fLeft Click: &aSelect Type"
+    };
+
     /**
      * The id of the product
      */
@@ -44,7 +52,7 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
         return new ItemEmerald()
-                .setCustomName(TextFormat.colorize("&r&e&lItem Link Value"));
+                .setCustomName(TextFormat.colorize("&r&b&lItem Link Value"));
     }
 
     @Override

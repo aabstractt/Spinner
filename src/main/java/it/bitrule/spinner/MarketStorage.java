@@ -35,7 +35,7 @@ public final class MarketStorage {
             throw new IllegalStateException("Market items are already loaded!");
         }
 
-        this.config = new Config(plugin.getDataFolder() + "/market.yml", Config.YAML);
+        this.config = new Config(plugin.getDataFolder() + "/market.yml");
 
         ConfigSection categoriesSection = this.config.getSection("categories");
         if (categoriesSection != null) {
@@ -55,7 +55,7 @@ public final class MarketStorage {
                         .orElse(null)
                 );
                 category.setSlot(categorySection.getInt("slot"));
-                category.getItemEnchantments().putAll(itemSection.get("enchantments", new HashMap<>()));
+                category.getItemEnchantments().addAll(itemSection.getList("enchantments", new ArrayList<>()));
 
                 this.categories.add(category);
             }
@@ -95,7 +95,7 @@ public final class MarketStorage {
                     mainSection.getInt("id"),
                     mainSection.getInt("meta"),
                     mainSection.getInt("count"),
-                    mainSection.get("enchantments", new HashMap<>())
+                    mainSection.getList("enchantments", new ArrayList<>())
             );
             product.setOptionsEditorMenu(MarketProductOptionsEditorMenu.empty(product));
 
