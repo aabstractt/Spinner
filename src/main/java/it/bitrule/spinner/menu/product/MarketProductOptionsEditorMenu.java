@@ -1,9 +1,14 @@
 package it.bitrule.spinner.menu.product;
 
 import cn.nukkit.Player;
+import cn.nukkit.Server;
 import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.ItemBed;
 import cn.nukkit.item.enchantment.Enchantment;
+import cn.nukkit.utils.DyeColor;
+import cn.nukkit.utils.TextFormat;
+import it.bitrule.menuapi.object.buttons.impl.BackButton;
 import it.bitrule.menuapi.object.inventory.InventoryClosable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
@@ -72,6 +77,13 @@ public final class MarketProductOptionsEditorMenu extends InventoryMenu implemen
                             .toList()
                     ,
                     Spinner.getSlotAtRow(3, 4)
+            ));
+
+            this.addButton(new BackButton(
+                    Spinner.getSlotAtRow(5, 4),
+                    new ItemBed(DyeColor.RED.getWoolData())
+                            .setCustomName(TextFormat.colorize("&r&c&lBack")),
+                    player -> Server.getInstance().dispatchCommand(player, "spinner editor")
             ));
         });
     }

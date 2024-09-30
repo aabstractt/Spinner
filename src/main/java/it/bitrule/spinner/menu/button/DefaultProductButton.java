@@ -35,19 +35,14 @@ public final class DefaultProductButton implements Button, ButtonClickable {
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        int cost = this.product.getProductOptions().getCost();
-
         Item item = this.product.toNukkitItem();
-        if (this.product.getDisplayName() != null) {
-            item.setCustomName(TextFormat.colorize("&r" + this.product.getDisplayName()));
-        }
+        List<String> lore = new ArrayList<>(Arrays.asList(item.getLore()));
 
-        List<String> lore = new ArrayList<>(this.product.getLore());
-        if (lore.isEmpty()) lore = new ArrayList<>(Arrays.asList(item.getLore()));
-
+        int cost = this.product.getProductOptions().getCost();
         lore.addAll(Arrays.asList(
                 TextFormat.GRAY.toString(),
-                TextFormat.colorize("&r&u&lPrice&r: &r&7" + (cost > 0 ? cost + "$" : TextFormat.GREEN + TextFormat.BOLD.toString() + "FREE")),
+                TextFormat.colorize("&r&g&lCurrent:&r"),
+                TextFormat.colorize("&r&7- &fPrice: &r&g" + (cost > 0 ? cost + "$" : TextFormat.GREEN + TextFormat.BOLD.toString() + "FREE")),
                 TextFormat.GRAY.toString()
         ));
 

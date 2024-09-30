@@ -134,10 +134,6 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
     public static @NonNull String adaptLore(@NonNull List<String> lines, int selected, int current) {
         if (lines.isEmpty()) return TextFormat.colorize("&4None");
 
-        System.out.println("Lines: " + lines);
-        System.out.println("Selected: " + selected);
-        System.out.println("Current: " + current);
-
         StringBuilder stringBuilder = new StringBuilder();
         for (int i = 0; i < lines.size(); i++) {
             if (i != 0) stringBuilder.append("\n");
@@ -147,8 +143,6 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
             stringBuilder.append("&r").append(lines.get(i));
             if (i == current) stringBuilder.append(" &a&l*&r");
         }
-
-        System.out.println("Result: " + stringBuilder);
 
         return TextFormat.colorize(stringBuilder.toString());
     }

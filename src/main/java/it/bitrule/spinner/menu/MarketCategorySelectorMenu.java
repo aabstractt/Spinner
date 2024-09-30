@@ -23,7 +23,7 @@ public final class MarketCategorySelectorMenu extends InventoryMenu {
             for (Category category : ev.getResults()) {
                 this.addButton(new DefaultCategoryButton(
                         category,
-                        category.getSlot() != -1 ? category.getSlot() : Spinner.safeSlot(this, 10)
+                        category.getSlot() != -1 ? category.getSlot() : Spinner.safeSlot(this, 9)
                 ));
             }
 
@@ -34,5 +34,4 @@ public final class MarketCategorySelectorMenu extends InventoryMenu {
             InventoryMenu.fillInventory(this, sorroundItem);
         });
     }
-
 }

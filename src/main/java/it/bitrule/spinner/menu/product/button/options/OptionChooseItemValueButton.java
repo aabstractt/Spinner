@@ -22,8 +22,10 @@ import it.bitrule.spuffer.SearchItemTypeValuesEvent;
 import lombok.Data;
 import lombok.NonNull;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
 
 @Data
 public final class OptionChooseItemValueButton implements Button, ButtonClickable {
@@ -31,6 +33,8 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
     private final static @NonNull String[] LORE = new String[] {
             "&7Choose an output item",
             "&7that will be linked to this product",
+            "&7",
+            "<values>",
             "&a",
             "&a&lActions:&r",
             "&a- &fLeft Click: &aSelect Type"
@@ -51,8 +55,17 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
+        List<String> values = this.productOptions.getItemTypeValues();
+
         return new ItemEmerald()
-                .setCustomName(TextFormat.colorize("&r&b&lItem Link Value"));
+                .setCustomName(TextFormat.colorize("&r&b&lItem Link Value"))
+                .setLore(TextFormat.colorize("&r" + String.join("\n", LORE)
+                        .replace("<values>", values.isEmpty() ? "&4- &cNo values available" : values
+                                .stream()
+                                .map(string -> "&u&l- &r&e" + string)
+                                .collect(Collectors.joining("\n"))
+                        )
+                ));
     }
 
     @Override

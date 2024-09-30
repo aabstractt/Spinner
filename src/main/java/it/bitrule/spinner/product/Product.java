@@ -2,6 +2,7 @@ package it.bitrule.spinner.product;
 
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
+import cn.nukkit.utils.TextFormat;
 import it.bitrule.spinner.menu.product.MarketProductOptionsEditorMenu;
 import it.bitrule.spuffer.ResolverItemTypeEvent;
 import lombok.Data;
@@ -63,6 +64,8 @@ public final class Product {
         }
 
         item.setLore(this.lore.toArray(new String[0]));
+
+        if (this.displayName != null) item.setCustomName(TextFormat.colorize("&r" + this.displayName));
 
         String itemTypeKey = this.productOptions.getItemTypeKey();
         if (itemTypeKey == null) return item;

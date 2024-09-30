@@ -1,8 +1,11 @@
 package it.bitrule.spinner.menu;
 
+import cn.nukkit.Server;
 import cn.nukkit.inventory.InventoryType;
-import cn.nukkit.item.Item;
-import cn.nukkit.item.enchantment.Enchantment;
+import cn.nukkit.item.ItemBed;
+import cn.nukkit.utils.DyeColor;
+import cn.nukkit.utils.TextFormat;
+import it.bitrule.menuapi.object.buttons.impl.BackButton;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import it.bitrule.spinner.Spinner;
 import it.bitrule.spinner.event.MarketSearchProductsEvent;
@@ -28,16 +31,16 @@ public final class MarketProductSelectorMenu extends InventoryMenu {
 
                 this.addButton(new DefaultProductButton(
                         product,
-                        product.getProductOptions().getSlot() != -1 ? product.getProductOptions().getSlot() : Spinner.safeSlot(this, 10)
+                        product.getProductOptions().getSlot() != -1 ? product.getProductOptions().getSlot() : Spinner.safeSlot(this, 0)
                 ));
             }
 
-            Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
-            sorroundItem.setCustomName(" ");
-            sorroundItem.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_PROTECTION_ALL).setLevel(1));
-
-            InventoryMenu.fillInventory(this, sorroundItem);
+            this.addButton(new BackButton(
+                    Spinner.getSlotAtRow(5, 4),
+                    new ItemBed(DyeColor.RED.getWoolData())
+                            .setCustomName(TextFormat.colorize("&r&c&lBack")),
+                    player -> Server.getInstance().dispatchCommand(Server.getInstance().getConsoleSender(), "spinner show " + player.getName())
+            ));
         });
     }
-
 }

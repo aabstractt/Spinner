@@ -48,12 +48,19 @@ public final class OptionOutputSelectorButton implements Button, ButtonClickable
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        Item item = (this.productOptions.getItemTypeValues().contains(this.outputItem.identifier()) ? this.outputItem.addedItem() : this.outputItem.defaultItem()).clone();
+        boolean selected = this.productOptions.getItemTypeValues().contains(this.outputItem.identifier());
+
+        Item item = (selected ? this.outputItem.addedItem() : this.outputItem.defaultItem()).clone();
 
         List<String> lore = new ArrayList<>(List.of(item.getLore()));
-        lore.add(TextFormat.colorize("&7&l&c"));
-        lore.add(TextFormat.colorize("&a&lActions:&r"));
-        lore.add(TextFormat.colorize("&a- &fLeft Click: &aSelect Item"));
+        if (selected) {
+            lore.add(TextFormat.colorize("&r&7&l&c"));
+            lore.add(TextFormat.colorize("&r&u&lNOTE:&r &cThis item is already selected"));
+        }
+
+        lore.add(TextFormat.colorize("&r&7&l&c"));
+        lore.add(TextFormat.colorize("&r&a&lActions:&r"));
+        lore.add(TextFormat.colorize("&r&a- &fLeft Click: &a" + (selected ? "Uns" : "S") + "elect Item"));
 
         item.setLore(lore.toArray(new String[0]));
 

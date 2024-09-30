@@ -21,6 +21,8 @@ import it.bitrule.spinner.product.Product;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 public final class MainMarketEditorMenu extends InventoryMenu implements InventoryClickable, InventoryClosable {
 
     public MainMarketEditorMenu() {
@@ -41,17 +43,24 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
         MarketSearchCategoriesEvent searchCategoriesEvent = new MarketSearchCategoriesEvent();
         searchCategoriesEvent.call();
 
+        List<String> categoriesName = searchCategoriesEvent.getResults().stream()
+                .map(Category::getName)
+                .toList();
+
         this.refresh(() -> {
-            Spinner.adjustIntern(this);
+//            Spinner.adjustIntern(this);
 
             this.addButton(new MarketEditProductLayoutButton(
-                    searchCategoriesEvent.getResults().stream()
-                            .map(Category::getName)
-                            .toList(),
+                    categoriesName,
                     3
             ));
             this.addButton(new MarketEditCategoriesButton(4));
             this.addButton(new MarketEditCategoriesLayoutButton(5));
+
+            this.addButton(new FilterProductsButton(
+                    categoriesName,
+                    Spinner.getSlotAtRow(5, 4)
+            ));
 
             for (Product product : searchProductsEvent.getResults()) {
                 String productCategory = product.getProductOptions().getCategory();
@@ -59,17 +68,12 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
 
                 this.addButton(new MarketProductEditorButton(
                         product.getUniqueId(),
+                        categoriesName,
                         product.toNukkitItem(),
-                        Spinner.safeSlot(this, 10)
+                        product.getProductOptions().getCost(),
+                        Spinner.safeSlot(this, 9)
                 ));
             }
-
-            this.addButton(new FilterProductsButton(
-                    searchCategoriesEvent.getResults().stream()
-                            .map(Category::getName)
-                            .toList(),
-                    Spinner.getSlotAtRow(5, 4)
-            ));
         });
     }
 
@@ -86,8 +90,9 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
 
     @Override
     public void onClose(@NonNull Player source, @NonNull MenuViewer viewer, boolean literal) {
+        MarketEditProductLayoutButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
         OptionChooseItemTypeButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
         OptionChooseCategoryButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
-        MarketEditProductLayoutButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
+        FilterProductsButton.TYPE_SELECTION.remove(source.getLoginChainData().getXUID());
     }
 }

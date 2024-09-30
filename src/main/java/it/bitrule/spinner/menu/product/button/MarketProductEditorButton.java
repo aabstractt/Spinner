@@ -3,6 +3,7 @@ package it.bitrule.spinner.menu.product.button;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.item.Item;
+import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
@@ -17,6 +18,9 @@ import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 
 @RequiredArgsConstructor @Getter
@@ -27,9 +31,15 @@ public final class MarketProductEditorButton implements Button, ButtonDroppable,
      */
     private final @NonNull UUID productId;
     /**
+     * The categories of the market
+     */
+    private final @NonNull List<String> categories;
+    /**
      * The item that represents the product
      */
     private final @NonNull Item item;
+
+    private final int cost;
     /**
      * The slot of the button
      */
@@ -37,7 +47,23 @@ public final class MarketProductEditorButton implements Button, ButtonDroppable,
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        return this.item.clone();
+        Item item = this.item.clone();
+        item.setCustomName(item.getCustomName() + TextFormat.colorize("&r&7 (ID: &f" + this.productId.toString().substring(0, 8) + "&7)"));
+        List<String> lore = new ArrayList<>(Arrays.asList(item.getLore()));
+
+        lore.addAll(Arrays.asList(
+                TextFormat.GRAY.toString(),
+                TextFormat.colorize("&r&g&lCurrent:&r"),
+                TextFormat.colorize("&r&g- &fPrice: &r&g" + (this.cost > 0 ? this.cost + "$" : TextFormat.GREEN + TextFormat.BOLD.toString() + "FREE")),
+                TextFormat.RED.toString(),
+                TextFormat.colorize("&r&a&lActions:&r"),
+                TextFormat.colorize("&r&a- &fLeft Click: &aEdit"),
+                TextFormat.colorize("&r&a- &f[Q/Drop] Key: &aDelete &4(No Undo)")
+        ));
+
+        item.setLore(lore.toArray(new String[0]));
+
+        return item;
     }
 
     @Override
@@ -66,6 +92,12 @@ public final class MarketProductEditorButton implements Button, ButtonDroppable,
         event.call();
 
         if (event.isCancelled()) return false;
+
+        try {
+            ((MainMarketEditorMenu) inventoryMenu).adjustIntern(this.categories.get(FilterProductsButton.TYPE_SELECTION.getOrDefault(source.getLoginChainData().getXUID(), 0)));
+        } catch (Exception e) {
+            e.printStackTrace(System.err);
+        }
 
         ((MainMarketEditorMenu) inventoryMenu).adjustIntern(null);
 
