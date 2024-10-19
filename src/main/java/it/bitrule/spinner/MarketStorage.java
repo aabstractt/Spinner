@@ -122,18 +122,13 @@ public final class MarketStorage {
     /**
      * This method is used to delete a product
      */
-    public void pushProductsUpdate() {
+    public void delete(UUID productId) {
         if (this.config == null) {
             throw new IllegalStateException("Market items are not loaded!");
         }
 
-        this.config.set("products", this.products.stream()
-                .collect(
-                        HashMap::new,
-                        (map, product) -> map.put(product.getUniqueId().toString(), product.serialize()),
-                        HashMap::putAll
-                )
-        );
+        this.config.set("products." + productId.toString(), null);
+
         if (this.config.save()) return;
 
         throw new IllegalStateException("An error occurred while deleting the product!");

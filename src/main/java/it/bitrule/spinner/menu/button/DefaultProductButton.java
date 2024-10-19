@@ -20,6 +20,7 @@ import lombok.NonNull;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 @Data
 public final class DefaultProductButton implements Button, ButtonClickable {
@@ -46,7 +47,11 @@ public final class DefaultProductButton implements Button, ButtonClickable {
                 TextFormat.GRAY.toString()
         ));
 
-        if (this.canPurchase(player)) {
+        if (FactionRegistry.getInstance()
+                .getFactionByPlayer(player)
+                .map(faction -> faction.getFactionData().getPoints() >= cost)
+                .orElse(cost <= 0)
+        ) {
             lore.add(TextFormat.colorize("&r&aClick to purchase"));
         } else {
             lore.add(TextFormat.colorize("&r&cYou can't purchase this product"));
@@ -68,8 +73,25 @@ public final class DefaultProductButton implements Button, ButtonClickable {
             throw new IllegalStateException("The product " + this.product.getUniqueId() + " has no item type key");
         }
 
-        if (!this.canPurchase(source)) {
+        int cost = this.product.getProductOptions().getCost();
+
+        Faction faction = FactionRegistry.getInstance()
+                .getFactionByPlayer(source)
+                .orElse(null);
+        if (cost > 0 && faction == null) {
             source.sendMessage(TextFormat.RED + "You can't purchase this product");
+
+            return true;
+        }
+
+        if (cost > 0 && faction.getFactionData().getPoints() < cost) {
+            source.sendMessage(TextFormat.RED + "You don't have enough points to purchase this product");
+
+            return true;
+        }
+
+        if (cost > 0 && !Objects.equals(faction.getFactionData().getOwnershipXuid(), source.getLoginChainData().getXUID())) {
+            source.sendMessage(TextFormat.RED + "Only the owner of the faction can purchase this product");
 
             return true;
         }
@@ -85,7 +107,7 @@ public final class DefaultProductButton implements Button, ButtonClickable {
             source.dropItem(event.getOutput());
         }
 
-        if (this.product.getProductOptions().getCost() <= 0) return true;
+        if (cost <= 0) return true;
 
         FactionRegistry.getInstance()
                 .getFactionByPlayer(source)
@@ -102,19 +124,5 @@ public final class DefaultProductButton implements Button, ButtonClickable {
         );
 
         return true;
-    }
-
-    /**
-     * Check if the player can purchase the product
-     * @param source The player that wants to purchase the product
-     * @return True if the player can purchase the product, false otherwise
-     */
-    private boolean canPurchase(@NonNull Player source) {
-        if (this.product.getProductOptions().getCost() <= 0) return true;
-
-        return FactionRegistry.getInstance()
-                .getFactionByPlayer(source)
-                .filter(faction -> faction.getFactionData().getPoints() >= this.product.getProductOptions().getCost())
-                .isPresent();
     }
 }

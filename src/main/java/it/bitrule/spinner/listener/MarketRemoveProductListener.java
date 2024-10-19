@@ -26,7 +26,7 @@ public final class MarketRemoveProductListener implements Listener {
         if (this.storage.getProducts().removeIf(product -> product.getUniqueId().equals(ev.getProductId()))) {
             source.sendMessage(Spinner.marketPrefix() + TextFormat.GREEN + "Item successfully removed from the market!");
 
-            this.storage.pushProductsUpdate();
+            this.storage.delete(ev.getProductId());
         } else {
             source.sendMessage(Spinner.marketPrefix() + TextFormat.RED + "An error occurred while removing the item from the market!");
         }
