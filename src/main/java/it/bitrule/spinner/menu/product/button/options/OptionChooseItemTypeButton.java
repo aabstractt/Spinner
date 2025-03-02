@@ -2,8 +2,8 @@ package it.bitrule.spinner.menu.product.button.options;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
+import cn.nukkit.block.BlockHopper;
 import cn.nukkit.item.Item;
-import cn.nukkit.item.ItemHopper;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
@@ -58,7 +58,7 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        return new ItemHopper()
+        return new BlockHopper().toItem()
                 .setCustomName(TextFormat.colorize("&r&b&lItem Link Type"))
                 .setLore(TextFormat.colorize("&r" + String.join("\n", LORE).replace("<values>", adaptLore(
                         this.outputItemTypes,
@@ -103,7 +103,7 @@ public final class OptionChooseItemTypeButton implements Button, ButtonClickable
 
             System.out.println("Calling MarketProductUpdateEvent");
 
-            new MarketProductUpdateEvent(source, this.productId).call();
+            Server.getInstance().getPluginManager().callEvent(new MarketProductUpdateEvent(source, this.productId));
         } catch (Exception e) {
             source.kick(TextFormat.RED + "An error occurred while setting the item type identifier");
         }

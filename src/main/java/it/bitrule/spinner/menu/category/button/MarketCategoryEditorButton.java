@@ -63,11 +63,11 @@ public final class MarketCategoryEditorButton implements Button, ButtonClickable
         InventoryMenu inventoryMenu = currentSessionMenu.getInventoryMenu();
         if (!(inventoryMenu instanceof MarketCategoriesEditorMenu)) return true;
 
-        new MarketUpdateCategoryEvent<>(
+        Server.getInstance().getPluginManager().callEvent(new MarketUpdateCategoryEvent<>(
                 this.categoryName,
                 "representative-item",
                 sourceItem
-        ).call();
+        ));
 
         Server.getInstance().getScheduler().scheduleDelayedTask(
                 Spinner.instance,
@@ -100,11 +100,11 @@ public final class MarketCategoryEditorButton implements Button, ButtonClickable
                         return true;
                     }
 
-                    new MarketUpdateCategoryEvent<>(
+                    Server.getInstance().getPluginManager().callEvent(new MarketUpdateCategoryEvent<>(
                             this.categoryName,
                             "display-name",
                             inputHandler.getText()
-                    ).call();
+                    ));
 
                     source.sendMessage(Spinner.marketPrefix() + TextFormat.GREEN + "The display name has been updated to " + TextFormat.WHITE + inputHandler.getText());
 
@@ -127,7 +127,7 @@ public final class MarketCategoryEditorButton implements Button, ButtonClickable
         if (!(inventoryMenu instanceof MarketCategoriesEditorMenu)) return false;
 
         MarketDeleteCategoryEvent event = new MarketDeleteCategoryEvent(source, this.categoryName);
-        event.call();
+        Server.getInstance().getPluginManager().callEvent(event);
 
         if (event.isCancelled()) return false;
 

@@ -1,7 +1,9 @@
 package it.bitrule.spinner.menu.product.button.options;
 
 import cn.nukkit.Player;
+import cn.nukkit.Server;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.ItemGoldIngot;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
@@ -41,7 +43,7 @@ public final class OptionPriceEditorButton implements Button, ButtonClickable {
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        return new Item(Item.GOLD_INGOT)
+        return new ItemGoldIngot()
                 .setCustomName(TextFormat.colorize("&r&b&lPrice"))
                 .setLore(TextFormat.colorize(String.join("\n", LORE)));
     }
@@ -77,7 +79,7 @@ public final class OptionPriceEditorButton implements Button, ButtonClickable {
 
                     this.productOptions.setCost(price);
 
-                    new MarketProductUpdateEvent(source, this.productId).call();
+                    Server.getInstance().getPluginManager().callEvent(new MarketProductUpdateEvent(source, this.productId));
 
                     return true;
                 }

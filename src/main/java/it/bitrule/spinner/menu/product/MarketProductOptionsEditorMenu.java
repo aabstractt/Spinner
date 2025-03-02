@@ -2,7 +2,7 @@ package it.bitrule.spinner.menu.product;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
-import cn.nukkit.inventory.InventoryType;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.ItemBed;
 import cn.nukkit.item.enchantment.Enchantment;
@@ -28,7 +28,7 @@ import lombok.NonNull;
 public final class MarketProductOptionsEditorMenu extends InventoryMenu implements InventoryClosable {
 
     public MarketProductOptionsEditorMenu() {
-        super(InventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
+        super(FakeInventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
     }
 
     /**
@@ -40,10 +40,10 @@ public final class MarketProductOptionsEditorMenu extends InventoryMenu implemen
      */
     public void adjustIntern(@NonNull Product product) {
         MarketSearchCategoriesEvent searchCategoriesEvent = new MarketSearchCategoriesEvent();
-        searchCategoriesEvent.call();
+        Server.getInstance().getPluginManager().callEvent(searchCategoriesEvent);
 
         SearchItemTypesEvent searchItemTypesEvent = new SearchItemTypesEvent();
-        searchItemTypesEvent.call();
+        Server.getInstance().getPluginManager().callEvent(searchItemTypesEvent);
 
         this.refresh(() -> {
             Item sorroundItem = Item.get(Item.STAINED_GLASS_PANE, 15);
@@ -83,7 +83,7 @@ public final class MarketProductOptionsEditorMenu extends InventoryMenu implemen
                     Spinner.getSlotAtRow(5, 4),
                     new ItemBed(DyeColor.RED.getWoolData())
                             .setCustomName(TextFormat.colorize("&r&c&lBack")),
-                    player -> Server.getInstance().dispatchCommand(player, "spinner editor")
+                    player -> Server.getInstance().executeCommand(player, "spinner editor")
             ));
         });
     }

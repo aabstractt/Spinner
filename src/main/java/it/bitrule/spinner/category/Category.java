@@ -27,7 +27,7 @@ public final class Category {
     /**
      * The item id of this product
      */
-    private int itemId;
+    private @NonNull String itemId;
     /**
      * The item meta of this product
      */

@@ -1,7 +1,8 @@
 package it.bitrule.spinner.menu.product.button.options;
 
 import cn.nukkit.Player;
-import cn.nukkit.inventory.InventoryType;
+import cn.nukkit.Server;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.ItemBed;
 import cn.nukkit.item.ItemEmerald;
@@ -75,11 +76,11 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
         if (this.productOptions.getItemTypeKey() == null) return true;
 
         SearchItemTypeValuesEvent event = new SearchItemTypeValuesEvent(this.productOptions.getItemTypeKey());
-        event.call();
+        Server.getInstance().getPluginManager().callEvent(event);
 
         if (event.getOutputs().isEmpty()) return true;
 
-        DefaultInventoryMenu defaultInventoryMenu = new DefaultInventoryMenu(InventoryType.DOUBLE_CHEST, "Output Selector");
+        DefaultInventoryMenu defaultInventoryMenu = new DefaultInventoryMenu(FakeInventoryType.DOUBLE_CHEST, "Output Selector");
         InventoryMenu.surroundInventory(defaultInventoryMenu, Item.get(Item.STAINED_GLASS_PANE, 15));
 
         AtomicInteger slotCounter = new AtomicInteger(10);
@@ -101,7 +102,7 @@ public final class OptionChooseItemValueButton implements Button, ButtonClickabl
                 Spinner.getSlotAtRow(5, 4),
                 new ItemBed(DyeColor.RED.getWoolData())
                         .setCustomName(TextFormat.colorize("&r&c&lBack")),
-                player -> new MarketStartEditProductEvent(player, this.productId).call()
+                player -> Server.getInstance().getPluginManager().callEvent(new MarketStartEditProductEvent(player, this.productId))
         ));
 
         defaultInventoryMenu.open(source, 1);

@@ -3,12 +3,11 @@ stray = "2024.0301.1"
 
 [plugins]
 shadow = "com.github.johnrengelman.shadow:8.1.1"
-spotless = "com.diffplug.spotless:6.17.0"
-bukkitPluginYAML = "net.minecrell.plugin-yml.bukkit:0.5.1"
+spotless = "com.diffplug.spotless:7.0.0.BETA4"
 nukkitPluginYAML = "net.minecrell.plugin-yml.nukkit:0.5.1"
 
 [libraries]
-lombok = "org.projectlombok:lombok:1.18.24"
+lombok = "org.projectlombok:lombok:1.18.30"
 mongodb = "org.mongodb:mongodb-driver-sync:5.2.0"
 gson = "com.google.code.gson:gson:2.10.1"
 jedis = "redis.clients:jedis:5.1.5"
@@ -21,4 +20,4 @@ stray-common = { module = "it.bitrule.stray:common", version.ref = "stray" }
 
 commandapiNukkit = "it.bitrule.plorex.commands:nukkitv2:2024.0106.8"
 miwiklark = "it.bitrule.miwiklark:miwiklark-core:2024.0115.8"
-menuapi = "it.bitrule.menuapi:menuapi:2024.0302.5"
+menuapi = "it.bitrule.menuapi:menuapi:2025.0301.6"

@@ -98,8 +98,7 @@ public final class DefaultProductButton implements Button, ButtonClickable {
 
         ResolverItemTypeEvent event = new ResolverItemTypeEvent(itemTypeKey, this.product.getProductOptions().getItemTypeValues());
         event.setOutput(this.product.toNukkitItem()); // Assign the product as default output,
-
-        event.call();
+        Server.getInstance().getPluginManager().callEvent(event);
 
         if (source.getInventory().canAddItem(event.getOutput())) {
             source.getInventory().addItem(event.getOutput());

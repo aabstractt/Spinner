@@ -81,7 +81,7 @@ public final class OptionOutputSelectorButton implements Button, ButtonClickable
             this.productOptions.getItemTypeValues().add(this.outputItem.identifier());
         }
 
-        new MarketProductUpdateEvent(source, this.productId).call();
+        Server.getInstance().getPluginManager().callEvent(new MarketProductUpdateEvent(source, this.productId));
 
         return true;
     }

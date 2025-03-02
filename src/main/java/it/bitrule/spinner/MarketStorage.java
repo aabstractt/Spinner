@@ -46,8 +46,11 @@ public final class MarketStorage {
                 ConfigSection itemSection = categorySection.getSection("item");
                 if (itemSection == null) continue;
 
-                Category category = new Category(categoryName);
-                category.setItemId(itemSection.getInt("id"));
+                if (!itemSection.isString("id")) {
+                    throw new IllegalStateException("The item id is not set for the category " + categoryName);
+                }
+
+                Category category = new Category(categoryName, itemSection.getString("id"));
                 category.setItemMeta(itemSection.getInt("meta"));
                 category.setItemCount(itemSection.getInt("count"));
                 category.setDisplayName(Optional.ofNullable(categorySection.getString("display-name"))
@@ -55,7 +58,9 @@ public final class MarketStorage {
                         .orElse(null)
                 );
                 category.setSlot(categorySection.getInt("slot"));
-                category.getItemEnchantments().addAll(itemSection.getList("enchantments", new ArrayList<>()));
+
+                List<Map<String, Integer>> enchantsSection = (List<Map<String, Integer>>) itemSection.getList("enchantments", new ArrayList<ConfigSection>());
+                category.getItemEnchantments().addAll(enchantsSection);
 
                 this.categories.add(category);
             }
@@ -67,6 +72,10 @@ public final class MarketStorage {
         for (String key : productsSection.getKeys(false)) {
             ConfigSection mainSection = productsSection.getSection(key);
             if (mainSection == null) continue;
+
+            if (!mainSection.isString("id")) {
+                throw new IllegalStateException("The item id is not set for the product " + key);
+            }
 
             ConfigSection optionsSection = mainSection.getSection("options");
             if (optionsSection == null) continue;
@@ -92,11 +101,15 @@ public final class MarketStorage {
                             .filter(string -> !string.isEmpty())
                             .orElse(null),
                     mainSection.getStringList("lore"),
-                    mainSection.getInt("id"),
+                    mainSection.getString("id"),
                     mainSection.getInt("meta"),
                     mainSection.getInt("count"),
-                    mainSection.getList("enchantments", new ArrayList<>())
+                    new ArrayList<>()
             );
+
+            List<Map<String, Integer>> enchantsSection = (List<Map<String, Integer>>) mainSection.getList("enchantments", new ArrayList<ConfigSection>());
+            product.getItemEnchantments().addAll(enchantsSection);
+
             product.setOptionsEditorMenu(MarketProductOptionsEditorMenu.empty(product));
 
             this.products.add(product);

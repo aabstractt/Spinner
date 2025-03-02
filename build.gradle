@@ -23,7 +23,7 @@ dependencies {
     compileOnly 'it.bitrule.spuffer:spuffer:2024.0921.7'
     compileOnly 'it.bitrule.chorpi:chorpi:2024.0903.49'
     compileOnly libs.commandapiNukkit.get()
-    compileOnly files('lib/nukkit.jar')
+    compileOnly files('lib/powernukkitx.jar')
     compileOnly libs.stray.common.get()
     compileOnly libs.annotations.get()
     compileOnly(libs.miwiklark.get())

@@ -1,5 +1,6 @@
 package it.bitrule.spinner.product;
 
+import cn.nukkit.Server;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
 import cn.nukkit.utils.TextFormat;
@@ -33,7 +34,7 @@ public final class Product {
     /**
      * The item id of this product
      */
-    private final int itemId;
+    private final @NonNull String itemId;
     /**
      * The item meta of this product
      */
@@ -73,7 +74,7 @@ public final class Product {
         ResolverItemTypeEvent event = new ResolverItemTypeEvent(itemTypeKey, this.productOptions.getItemTypeValues());
         event.setOutput(item);
 
-        event.call();
+        Server.getInstance().getPluginManager().callEvent(event);
 
         return Optional.ofNullable(event.getOutput()).orElse(item);
     }

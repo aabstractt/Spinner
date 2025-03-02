@@ -2,8 +2,8 @@ package it.bitrule.spinner.menu.category;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
-import cn.nukkit.inventory.InventoryType;
-import cn.nukkit.inventory.PlayerInventory;
+import cn.nukkit.inventory.HumanInventory;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.item.ItemBed;
 import cn.nukkit.utils.DyeColor;
 import cn.nukkit.utils.TextFormat;
@@ -22,12 +22,12 @@ import lombok.NonNull;
 public final class MarketCategoriesEditorMenu extends InventoryMenu implements InventoryClickable {
 
     public MarketCategoriesEditorMenu() {
-        super(InventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
+        super(FakeInventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
     }
 
     public void adjustIntern() {
         MarketSearchCategoriesEvent searchCategoriesEvent = new MarketSearchCategoriesEvent();
-        searchCategoriesEvent.call();
+        Server.getInstance().getPluginManager().callEvent(searchCategoriesEvent);
 
         this.refresh(() -> {
             Spinner.adjustIntern(this);
@@ -44,7 +44,7 @@ public final class MarketCategoriesEditorMenu extends InventoryMenu implements I
                     Spinner.getSlotAtRow(5, 4),
                     new ItemBed(DyeColor.RED.getWoolData())
                             .setCustomName(TextFormat.colorize("&r&c&lBack")),
-                    player -> Server.getInstance().dispatchCommand(player, "spinner editor")
+                    player -> Server.getInstance().executeCommand(player, "spinner editor")
             ));
         });
     }
@@ -52,7 +52,7 @@ public final class MarketCategoriesEditorMenu extends InventoryMenu implements I
     @Override
     public void onInventoryClickEvent(@NonNull InventoryClickEvent ev) {
         if (!ev.getClick().isShiftClick()) return;
-        if (!(ev.getSourceInventory() instanceof PlayerInventory)) return;
+        if (!(ev.getSourceInventory() instanceof HumanInventory)) return;
 
         Player source = ev.getPlayer();
         if (!source.isOnline()) return;
@@ -75,7 +75,7 @@ public final class MarketCategoriesEditorMenu extends InventoryMenu implements I
                     }
 
                     MarketCreateCategoryEvent event = new MarketCreateCategoryEvent(source, textRaw, ev.getSourceItem());
-                    event.call();
+                    Server.getInstance().getPluginManager().callEvent(event);
 
                     Server.getInstance().getScheduler().scheduleDelayedTask(
                             this::adjustIntern,

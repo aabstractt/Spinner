@@ -2,7 +2,7 @@ package it.bitrule.spinner.menu.category;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
-import cn.nukkit.inventory.InventoryType;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.ItemBed;
 import cn.nukkit.utils.DyeColor;
@@ -25,7 +25,7 @@ import lombok.NonNull;
 public final class EditCategoryLayoutMenu extends InventoryMenu implements InventoryClickable {
 
     public EditCategoryLayoutMenu() {
-        super(InventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
+        super(FakeInventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
     }
 
     /**
@@ -33,7 +33,7 @@ public final class EditCategoryLayoutMenu extends InventoryMenu implements Inven
      */
     public void adjustIntern() {
         MarketSearchCategoriesEvent ev = new MarketSearchCategoriesEvent();
-        ev.call();
+        Server.getInstance().getPluginManager().callEvent(ev);
 
         this.refresh(() -> {
             Spinner.adjustIntern(this);
@@ -50,7 +50,7 @@ public final class EditCategoryLayoutMenu extends InventoryMenu implements Inven
                     Spinner.getSlotAtRow(5, 4),
                     new ItemBed(DyeColor.RED.getWoolData())
                             .setCustomName(TextFormat.colorize("&r&c&lBack")),
-                    player -> Server.getInstance().dispatchCommand(player, "spinner editor")
+                    player -> Server.getInstance().executeCommand(player, "spinner editor")
             ));
         });
     }
@@ -88,7 +88,7 @@ public final class EditCategoryLayoutMenu extends InventoryMenu implements Inven
                             Spinner.updateSlot(
                                     currentSessionMenu.getInventoryMenu(),
                                     slot,
-                                    viewer -> ((EmptyCategoryLayoutButton) button).isShowing() ? button.toNukkitItem(viewer) : Item.AIR_ITEM
+                                    viewer -> ((EmptyCategoryLayoutButton) button).isShowing() ? button.toNukkitItem(viewer) : Item.AIR
                             );
 
                             source.getCursorInventory().setItem(0, button.toNukkitItem(source));
@@ -100,11 +100,11 @@ public final class EditCategoryLayoutMenu extends InventoryMenu implements Inven
 
         button.setSlot(slot);
 
-        new MarketUpdateCategoryEvent<>(
+        Server.getInstance().getPluginManager().callEvent(new MarketUpdateCategoryEvent<>(
                 ((EmptyCategoryLayoutButton) button).getCategory().getName(),
                 "slot",
                 slot
-        ).call();
+        ));
 
         Server.getInstance()
                 .getScheduler()

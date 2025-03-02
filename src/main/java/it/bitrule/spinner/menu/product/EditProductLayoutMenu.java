@@ -2,7 +2,7 @@ package it.bitrule.spinner.menu.product;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
-import cn.nukkit.inventory.InventoryType;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.ItemBed;
 import cn.nukkit.utils.DyeColor;
@@ -28,7 +28,7 @@ import java.util.Optional;
 public final class EditProductLayoutMenu extends InventoryMenu implements InventoryClickable {
 
     public EditProductLayoutMenu() {
-        super(InventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
+        super(FakeInventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
     }
 
     /**
@@ -36,7 +36,7 @@ public final class EditProductLayoutMenu extends InventoryMenu implements Invent
      */
     public void adjustIntern(@NonNull String categoryName) {
         MarketSearchProductsEvent searchProductsEvent = new MarketSearchProductsEvent();
-        searchProductsEvent.call();
+        Server.getInstance().getPluginManager().callEvent(searchProductsEvent);
 
         this.refresh(() -> {
             Spinner.adjustIntern(this);
@@ -57,7 +57,7 @@ public final class EditProductLayoutMenu extends InventoryMenu implements Invent
                     Spinner.getSlotAtRow(5, 4),
                     new ItemBed(DyeColor.RED.getWoolData())
                             .setCustomName(TextFormat.colorize("&r&c&lBack")),
-                    player -> Server.getInstance().dispatchCommand(player, "spinner editor")
+                    player -> Server.getInstance().executeCommand(player, "spinner editor")
             ));
         });
     }
@@ -95,7 +95,7 @@ public final class EditProductLayoutMenu extends InventoryMenu implements Invent
                             Spinner.updateSlot(
                                     currentSessionMenu.getInventoryMenu(),
                                     slot,
-                                    viewer -> ((EmptyProductLayoutButton) button).isShowing() ? button.toNukkitItem(viewer) : Item.AIR_ITEM
+                                    viewer -> ((EmptyProductLayoutButton) button).isShowing() ? button.toNukkitItem(viewer) : Item.AIR
                             );
 
                             source.getCursorInventory().setItem(0, button.toNukkitItem(source));
@@ -110,7 +110,7 @@ public final class EditProductLayoutMenu extends InventoryMenu implements Invent
         Product product = ((EmptyProductLayoutButton) button).getProduct();
         product.getProductOptions().setSlot(slot);
 
-        new MarketProductUpdateEvent(source, product.getUniqueId()).call();
+        Server.getInstance().getPluginManager().callEvent(new MarketProductUpdateEvent(source, product.getUniqueId()));
 
         Server.getInstance()
                 .getScheduler()

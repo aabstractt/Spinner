@@ -100,7 +100,7 @@ public final class OptionChooseCategoryButton implements Button, ButtonClickable
 
             this.productOptions.setCategory(categorySelected);
 
-            new MarketProductUpdateEvent(source, this.productId).call();
+            Server.getInstance().getPluginManager().callEvent(new MarketProductUpdateEvent(source, this.productId));
         } catch (Exception e) {
             source.kick(TextFormat.RED + "An error occurred while setting the item type identifier");
         }

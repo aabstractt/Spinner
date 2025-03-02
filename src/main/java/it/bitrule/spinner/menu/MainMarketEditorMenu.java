@@ -2,8 +2,8 @@ package it.bitrule.spinner.menu;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
-import cn.nukkit.inventory.InventoryType;
-import cn.nukkit.inventory.PlayerInventory;
+import cn.nukkit.inventory.HumanInventory;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.inventory.InventoryClickable;
 import it.bitrule.menuapi.object.inventory.InventoryClosable;
@@ -26,7 +26,7 @@ import java.util.List;
 public final class MainMarketEditorMenu extends InventoryMenu implements InventoryClickable, InventoryClosable {
 
     public MainMarketEditorMenu() {
-        super(InventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
+        super(FakeInventoryType.DOUBLE_CHEST, Spinner.DEFAULT_TITLE);
     }
 
     /**
@@ -38,10 +38,10 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
      */
     public void adjustIntern(@Nullable String categoryName) {
         MarketSearchProductsEvent searchProductsEvent = new MarketSearchProductsEvent();
-        searchProductsEvent.call();
+        Server.getInstance().getPluginManager().callEvent(searchProductsEvent);
 
         MarketSearchCategoriesEvent searchCategoriesEvent = new MarketSearchCategoriesEvent();
-        searchCategoriesEvent.call();
+        Server.getInstance().getPluginManager().callEvent(searchCategoriesEvent);
 
         List<String> categoriesName = searchCategoriesEvent.getResults().stream()
                 .map(Category::getName)
@@ -80,7 +80,7 @@ public final class MainMarketEditorMenu extends InventoryMenu implements Invento
     @Override
     public void onInventoryClickEvent(@NonNull InventoryClickEvent ev) {
         if (!ev.getClick().isShiftClick()) return;
-        if (!(ev.getSourceInventory() instanceof PlayerInventory)) return;
+        if (!(ev.getSourceInventory() instanceof HumanInventory)) return;
 
         MarketCreateProductEvent event = new MarketCreateProductEvent(ev.getPlayer(), ev.getSourceItem());
         Server.getInstance().getPluginManager().callEvent(event);

@@ -1,7 +1,7 @@
 package it.bitrule.spinner.menu;
 
 import cn.nukkit.Server;
-import cn.nukkit.inventory.InventoryType;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.item.ItemBed;
 import cn.nukkit.utils.DyeColor;
 import cn.nukkit.utils.TextFormat;
@@ -18,12 +18,12 @@ import java.util.Objects;
 public final class MarketProductSelectorMenu extends InventoryMenu {
 
     public MarketProductSelectorMenu() {
-        super(InventoryType.DOUBLE_CHEST, "Black Market");
+        super(FakeInventoryType.DOUBLE_CHEST, "Black Market");
     }
 
     public void adjustIntern(@NonNull String categoryName) {
         MarketSearchProductsEvent ev = new MarketSearchProductsEvent();
-        ev.call();
+        Server.getInstance().getPluginManager().callEvent(ev);
 
         this.refresh(() -> {
             for (Product product : ev.getResults()) {
@@ -39,7 +39,7 @@ public final class MarketProductSelectorMenu extends InventoryMenu {
                     Spinner.getSlotAtRow(5, 4),
                     new ItemBed(DyeColor.RED.getWoolData())
                             .setCustomName(TextFormat.colorize("&r&c&lBack")),
-                    player -> Server.getInstance().dispatchCommand(Server.getInstance().getConsoleSender(), "spinner show " + player.getName())
+                    player -> Server.getInstance().executeCommand(Server.getInstance().getConsoleSender(), "spinner show " + player.getName())
             ));
         });
     }

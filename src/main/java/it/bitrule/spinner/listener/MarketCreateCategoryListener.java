@@ -4,7 +4,6 @@ import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
-import com.google.common.collect.ImmutableMap;
 import it.bitrule.spinner.MarketStorage;
 import it.bitrule.spinner.category.Category;
 import it.bitrule.spinner.event.category.MarketCreateCategoryEvent;
@@ -13,6 +12,8 @@ import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 
 @RequiredArgsConstructor
@@ -38,17 +39,16 @@ public final class MarketCreateCategoryListener implements Listener {
             return;
         }
 
-        Category category = new Category(ev.getName());
-        category.setItemId(item.getId());
+        Category category = new Category(ev.getName(), item.getId());
         category.setItemMeta(item.getDamage());
         category.setItemCount(item.getCount());
 
         for (Enchantment enchantment : item.getEnchantments()) {
-            category.getItemEnchantments().add(ImmutableMap.<String, Integer>builder()
-                    .put("id", enchantment.getId())
-                    .put("level", enchantment.getLevel())
-                    .build()
-            );
+            Map<String, Integer> enchantmentMap = new HashMap<>();
+            enchantmentMap.put("id", enchantment.getId());
+            enchantmentMap.put("level", enchantment.getLevel());
+
+            category.getItemEnchantments().add(enchantmentMap);
         }
 
         Promise.runAsync(() -> this.storage.saveCategory(category));

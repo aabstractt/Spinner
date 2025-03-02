@@ -1,6 +1,7 @@
 package it.bitrule.spinner.menu;
 
-import cn.nukkit.inventory.InventoryType;
+import cn.nukkit.Server;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
@@ -12,12 +13,12 @@ import it.bitrule.spinner.menu.button.DefaultCategoryButton;
 public final class MarketCategorySelectorMenu extends InventoryMenu {
 
     public MarketCategorySelectorMenu() {
-        super(InventoryType.DOUBLE_CHEST, "Black Market");
+        super(FakeInventoryType.DOUBLE_CHEST, "Black Market");
     }
 
     public void adjustIntern() {
         MarketSearchCategoriesEvent ev = new MarketSearchCategoriesEvent();
-        ev.call();
+        Server.getInstance().getPluginManager().callEvent(ev);
 
         this.refresh(() -> {
             for (Category category : ev.getResults()) {

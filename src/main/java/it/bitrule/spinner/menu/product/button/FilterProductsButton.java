@@ -3,6 +3,7 @@ package it.bitrule.spinner.menu.product.button;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.ItemClock;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
@@ -46,7 +47,7 @@ public final class FilterProductsButton implements Button, ButtonClickable {
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        return new Item(Item.CLOCK)
+        return new ItemClock()
                 .setCustomName(TextFormat.colorize("&r&b&lFilter Products"))
                 .setLore(TextFormat.colorize("&r" + String.join("\n", LORE).replace("<values>", OptionChooseItemTypeButton.adaptLore(
                         this.categories,
