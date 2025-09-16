@@ -5,7 +5,7 @@ stray = "2024.0301.1"
 shadow = "com.github.johnrengelman.shadow:8.1.1"
 spotless = "com.diffplug.spotless:6.17.0"
 bukkitPluginYAML = "net.minecrell.plugin-yml.bukkit:0.5.1"
-nukkitPluginYAML = "net.minecrell.plugin-yml.nukkit:0.5.1"
+nukkitPluginYAML = "net.minecrell.plugin-yml.nukkit:0.6.0"
 
 [libraries]
 lombok = "org.projectlombok:lombok:1.18.24"
