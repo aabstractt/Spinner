@@ -10,7 +10,7 @@ nukkitPluginYAML = "net.minecrell.plugin-yml.nukkit:0.5.1"
 [libraries]
 lombok = "org.projectlombok:lombok:1.18.24"
 mongodb = "org.mongodb:mongodb-driver-sync:5.2.0"
-gson = "com.google.code.gson:gson:2.10.1"
+gson = "com.google.code.gson:gson:2.15.0"
 jedis = "redis.clients:jedis:5.1.5"
 googleCollections = "com.google.collections:google-collections:1.0"
 apacheCommons = "org.apache.commons:commons-lang3:3.0"
